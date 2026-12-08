@@ -248,15 +248,16 @@ black themes. An idle Overview can become a dim, drifting clock. App lock protec
 interface with a PIN or biometrics.
 
 **Languages.** The phone app starts in English. Its Overview, Settings, shared chrome and app-lock
-screens are also available in Brazilian Portuguese, Arabic and Traditional Chinese (Taiwan).
+screens are also available in Brazilian Portuguese, Arabic, Traditional Chinese (Taiwan) and Simplified Chinese (Mainland).
 Arabic uses a right-to-left layout. Choose **Settings → Language** to switch languages or follow
 the phone. English is the source catalogue and fallback. Direct Share, module search, selected module dialogs and the
-Battery guard page follow the browser language in English, Brazilian Portuguese and Arabic. Most of
+Battery guard page follow the browser language in English, Brazilian Portuguese, Arabic and Simplified Chinese.
+The Homedroid Desktop control page is available in English and Simplified Chinese. Most of
 the dashboard, app library, widget content and in-app help remain in English. The website has
-English and Brazilian Portuguese routes; the [Traditional Chinese README](README.zh-TW.md) covers
+English, Brazilian Portuguese and Simplified Chinese routes; the [Traditional Chinese README](README.zh-TW.md) covers
 the shipped phone-app translation and its current limits.
-The website homepage, FAQ, and community gallery are available in English and
-Brazilian Portuguese through the language selector.
+The website homepage, FAQ, and community gallery are available in English,
+Brazilian Portuguese and Simplified Chinese through the language selector.
 Coverage and the translation rules are in [docs/i18n.md](docs/i18n.md).
 
 The dashboard ships inside the APK, so it works on your LAN without internet access. Pick

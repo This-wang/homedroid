@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安卓家用服务器常见问题：要求、Root 与隐私 | Homedroid</title>
+<meta name="description" content="Homedroid 安卓家用服务器常见问题：Android 9+ 要求、无需 Root 的设置、Jellyfin、远程访问、电池保养、摄像头支持、MacroPads 和隐私。">
+<link rel="canonical" href="https://homedroid.seltiv.com/faq/zh-cn/faq/">
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/faq/">
+<link rel="alternate" hreflang="pt-BR" href="https://homedroid.seltiv.com/pt-br/faq/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/faq/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/faq/">
+<link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/faq/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homedroid">
+<meta property="og:title" content="安卓家用服务器常见问题：要求、Root 与隐私 | Homedroid">
+<meta property="og:description" content="Homedroid 安卓家用服务器常见问题：Android 9+ 要求、无需 Root 的设置、Jellyfin、远程访问、电池保养、摄像头支持、MacroPads 和隐私。">
+<meta property="og:url" content="https://homedroid.seltiv.com/faq/zh-cn/faq/">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Homedroid 1.0.0: an old Android phone running a home server and web dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="安卓家用服务器常见问题：要求、Root 与隐私 | Homedroid">
+<meta name="twitter:description" content="Homedroid 安卓家用服务器常见问题：Android 9+ 要求、无需 Root 的设置、Jellyfin、远程访问、电池保养、摄像头支持、MacroPads 和隐私。">
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta name="twitter:image:alt" content="Homedroid 手机应用与网页控制台">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer>
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "安卓家用服务器常见问题：要求、Root 与隐私 | Homedroid",
+  "description": "Homedroid runs a home server on Android 9 or newer without root. This FAQ covers phone requirements, remote access, battery care, Jellyfin, webcam support, MacroPads and privacy.",
+  "url": "https://homedroid.seltiv.com/faq/",
+  "dateModified": "2026-12-01",
+  "isPartOf": {
+    "@id": "https://homedroid.seltiv.com/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Homedroid",
+      "item": "https://homedroid.seltiv.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "安卓家用服务器常见问题：要求、Root 与隐私 | Homedroid",
+      "item": "https://homedroid.seltiv.com/faq/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Homedroid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Homedroid is a free, open-source Android home server app. Install one APK on an old Android phone to run Jellyfin, file storage, web apps and other services, then manage them from a browser on port 8800."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Homedroid need root or Termux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Homedroid runs as an ordinary Android app. It bundles its own tools and uses proot for apps that need Alpine Linux. You do not need root, Termux or a replacement Android ROM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Homedroid collect any data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Homedroid has no analytics, tracking, crash reporting or accounts, and sends nothing about you, your phone or your files anywhere. It only connects to the internet for features you turn on, such as downloading apps or models, your own tunnel, Tailscale or dynamic DNS, and checking GitHub's public release list for updates. The source code is open, so you can verify every connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which phones can run Homedroid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Android 9 or newer is required. APKs are available for arm64-v8a, armeabi-v7a and x86_64, plus a universal build. A 64-bit phone is recommended; Immich and local llama.cpp models need one. Leave storage for the apps and media you install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much RAM does Homedroid need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Homedroid itself uses about 75 MB. Each module adds its own share: SSH about 10 MB, Jellyfin 200–450 MB, Radarr and Sonarr about 200–300 MB each, Immich 0.8–1.5 GB. A 3 GB phone runs the file server, Jellyfin, qBittorrent and a few small services; the media automation set wants 4 GB, and Immich or a local AI model 6 GB or more. Modules you turn off use nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I install other Linux software?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Homedroid includes Alpine Linux, so you can install packages from Alpine's repository with apk. Open Terminal in the dashboard, choose Alpine Linux and run, for example, apk add python3 git. Over SSH, type alpine first. Packages stay installed through restarts and Homedroid updates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I leave an old phone plugged in as a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a phone with a healthy battery and keep it ventilated. Stop using a swollen or damaged battery. Watch temperature under load, reduce heavy jobs if it gets hot, and use the manufacturer’s charge limit if available. Homedroid does not add charge limiting without root. Dock mode’s OLED care reduces static screen exposure; it cannot guarantee against burn-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I access the server away from home?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use Tailscale for private access from your own devices, or Cloudflare Tunnel to publish a service at an HTTPS hostname. Both work behind CGNAT without router port forwarding. The direct LAN dashboard uses plain HTTP, so use it only on a trusted network."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does an old phone compare with a Raspberry Pi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A phone you already own includes a screen, camera, Wi-Fi and battery. A Raspberry Pi is a better fit for GPIO, USB radios and full Linux administration. Homedroid runs inside Android’s app sandbox, with proot overhead for Linux apps and no privileged ports or raw hardware access."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Homedroid free and open source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Homedroid and Homedroid Desktop are free software under GPL-3.0. There is no Homedroid subscription. Optional cloud services, domains and hardware may have their own costs. Source and release downloads are on GitHub."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use my phone as a webcam on Linux, Windows or macOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pair Homedroid Desktop with the phone and enable Desktop webcam access on the phone. Linux uses v4l2loopback; Windows 11 has an experimental virtual camera. All platforms can send the local MJPEG stream at http://127.0.0.1:8891/stream to OBS. macOS and Windows 10 use OBS for virtual camera output."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do MacroPads work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MacroPads is a customizable button grid on the phone. The paired Homedroid Desktop program receives actions and runs hotkeys, media controls, text, apps and URLs on the computer. Shell commands are refused until you enable Allow commands on the computer. Phone-side HTTP buttons can call Home Assistant webhooks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does my data stay on the phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Files and local AI inference stay on your hardware. Cloud AI sends the prompts you choose to the configured provider; tunnels and remote access use the services you enable. The dashboard password, tunnel keys and other stored secrets are encrypted with Android Keystore. LAN HTTP is not encrypted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Jellyfin use hardware transcoding on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Homedroid connects Jellyfin to Android MediaCodec for H.264 and HEVC encoding where the phone supports them. Decoding, scaling, subtitle burn-in and HDR tone mapping still run in software. Performance depends on the phone and video format."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can AdGuard Home use the normal DNS port?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Android does not let an unrooted app bind port 53, so AdGuard Home listens on 1053. Homedroid’s Tailscale integration forwards tailnet DNS port 53 to it. A router that supports a custom upstream DNS port can also use it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run a mail server on an Android phone with Homedroid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with caveats. Install Mail server (Stalwart) from the app catalog and follow the guided setup in the dashboard. It lists the DNS records to copy, runs health checks and shows the IMAP and SMTP settings for your mail apps. Many home internet providers block port 25, and some give you no public address, so you may need to send through a relay such as Mailgun or Amazon SES, or receive through a small VPS. Phones with 2 GB of RAM or less may struggle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the phone share its internet connection like a Wi-Fi repeater?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Partly. The Wi-Fi repeater creates a Wi-Fi Direct network and runs a built-in proxy: HTTP and HTTPS on port 8282, SOCKS5 on 8284 and a PAC file on 8283. Join by scanning a QR code, then point the device's proxy setting at the phone. It is proxy-based, so browsers and many apps work, but games, calls, VPN clients and apps that ignore proxy settings do not. Speed is a fraction of your line speed."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到正文</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/" aria-label="Homedroid 首页">
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+<nav aria-label="主导航">
+<a href="/guides/">使用指南</a>
+<a href="/#features">功能</a>
+<a href="/#tour">界面导览</a>
+<a href="/desktop/">桌面伴侣</a>
+<a href="/faq/">常见问题</a>
+<details class="nav-language">
+<summary aria-label="语言：简体中文">简体中文</summary>
+<div class="nav-language-options">
+<a href="/" lang="en">English</a>
+<a href="/pt-br/" lang="pt-BR">Português (Brasil)</a>
+<a href="/zh-cn/faq/" lang="zh-CN" aria-current="page">简体中文</a>
+</div>
+</details>
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="在 GitHub 上给 Homedroid 加星"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"/></svg><span class="star-label">加星</span><span class="star-count" data-stars hidden></span></a>
+<a class="nav-download" href="/#download">下载 APK <span aria-hidden="true">↗</span>
+</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="wrap article">
+<nav class="breadcrumb" aria-label="面包屑导航">
+<a href="/">Homedroid</a>
+<span>/</span>安卓家用服务器常见问题：要求、Root 与隐私</nav>
+<span class="eyebrow">HOMEDROID / 1.0.0</span>
+<h1>Homedroid 安卓家用服务器常见问题。</h1>
+<p class="lead">Homedroid 可在 Android 9 或更高版本上无需 Root 运行家用服务器。本页涵盖手机要求、远程访问、电池保养、Jellyfin、摄像头支持、MacroPads 和隐私。</p>
+<h2>安卓家用服务器要求与解答</h2>
+<details>
+<summary>Homedroid 是什么？</summary>
+<p>Homedroid 是一款免费开源的安卓家用服务器应用。在旧安卓手机上安装一个 APK，即可运行 Jellyfin、文件存储、Web 应用等服务，并通过端口 8800 的浏览器管理它们。</p>
+</details>
+<details>
+<summary>Homedroid 需要 Root 或 Termux 吗？</summary>
+<p>不需要。Homedroid 作为普通安卓应用运行。它自带所需工具，并为需要 Alpine Linux 的应用使用 proot。无需 Root、Termux 或替换安卓 ROM。</p>
+</details>
+<details>
+<summary>Homedroid 会收集数据吗？</summary>
+<p>不会。Homedroid 没有分析、追踪、崩溃上报或账号，也不会把你、你的手机或你的文件发送到任何地方。只有你开启的功能才会联网，例如下载应用或模型、你自己的隧道、Tailscale 或动态 DNS，以及检查 GitHub 的公开版本列表。源代码开放，你可以核查每一次连接。 <a href="/#privacy">了解更多隐私信息</a>.</p>
+</details>
+<details>
+<summary>哪些手机可以运行 Homedroid？</summary>
+<p>需要 Android 9 或更高版本。提供 arm64-v8a、armeabi-v7a、x86_64 的 APK，以及通用版。推荐 64 位手机；Immich 和本地 llama.cpp 模型需要 64 位。请为安装的应用和媒体留出存储空间。</p>
+</details>
+<details>
+<summary>Homedroid 需要多少内存？</summary>
+<p>Homedroid 本身约占 75 MB。每个模块另有占用：SSH 约 10 MB，Jellyfin 200–450 MB，Radarr 和 Sonarr 各约 200–300 MB，Immich 0.8–1.5 GB。3 GB 手机可运行文件服务器、Jellyfin、qBittorrent 和几个小服务；媒体自动化套件需要 4 GB，Immich 或本地 AI 模型需要 6 GB 或更多。关闭的模块不占用资源。 <a href="/#requirements">查看所有模块</a>.</p>
+</details>
+<details>
+<summary>我可以安装其他 Linux 软件吗？</summary>
+<p>可以。Homedroid 内置 Alpine Linux，因此可用以下命令从 Alpine 仓库安装软件包： <code>apk</code>。在控制台打开“终端”，选择 Alpine Linux，然后运行例如 <code>apk add python3 git</code>。通过 SSH 时，请先输入 <code>alpine</code> 。软件包在重启和 Homedroid 更新后仍会保留。 <a href="/#packages">观看演示</a>.</p>
+</details>
+<details>
+<summary>可以让旧手机一直插电当服务器吗？</summary>
+<p>请使用电池状态良好的手机并保持通风。鼓包或损坏的电池请停止使用。关注负载下的温度，过热时减少重任务，并使用厂商提供的充电上限（如有）。没有 Root 时 Homedroid 不会添加充电限制。Dock 模式的 OLED 保护可减少静态画面停留，但不能保证避免烧屏。</p>
+</details>
+<details>
+<summary>外出时如何访问服务器？</summary>
+<p>用 Tailscale 从自己的设备私密访问，或用 Cloudflare Tunnel 以 HTTPS 域名发布服务。两者都可在 CGNAT 后工作，无需路由器端口转发。局域网控制台使用明文 HTTP，请仅在可信网络中使用。</p>
+</details>
+<details>
+<summary>旧手机和树莓派相比如何？</summary>
+<p>你已有的手机自带屏幕、摄像头、Wi-Fi 和电池。树莓派更适合 GPIO、USB 无线设备和完整的 Linux 管理。Homedroid 运行在安卓应用沙盒内，Linux 应用有 proot 开销，且没有特权端口或裸硬件访问。</p>
+</details>
+<details>
+<summary>Homedroid 免费且开源吗？</summary>
+<p>是的。Homedroid 和 Homedroid 桌面伴侣都是 GPL-3.0 免费软件。Homedroid 没有订阅。可选的云服务、域名和硬件可能有各自费用。源码和发布包均在 GitHub 上。</p>
+</details>
+<details>
+<summary>如何用手机在 Linux、Windows 或 macOS 上当摄像头？</summary>
+<p>将 Homedroid 桌面伴侣与手机配对，并在手机上启用“桌面摄像头访问”。Linux 使用 v4l2loopback；Windows 11 提供实验性虚拟摄像头。所有平台都可将 http://127.0.0.1:8891/stream 的本地 MJPEG 视频流交给 OBS。macOS 和 Windows 10 通过 OBS 输出虚拟摄像头。</p>
+</details>
+<details>
+<summary>MacroPads 如何工作？</summary>
+<p>MacroPads 是手机上的可自定义按键网格。已配对的 Homedroid 桌面伴侣接收动作，并在电脑上执行快捷键、媒体控制、文本、应用和网址。Shell 命令需要在电脑上启用“允许执行命令”后才会执行。手机端 HTTP 按钮可调用 Home Assistant Webhook。</p>
+</details>
+<details>
+<summary>我的数据会留在手机上吗？</summary>
+<p>文件和本地 AI 推理都留在你的硬件上。云端 AI 会把你选择的提示发送给配置的提供商；隧道和远程访问使用你启用的服务。控制台密码、隧道密钥和其他存储的密钥均使用 Android Keystore 加密。局域网 HTTP 不加密。</p>
+</details>
+<details>
+<summary>Jellyfin 在安卓上会使用硬件转码吗？</summary>
+<p>在手机支持的范围内，Homedroid 会让 Jellyfin 使用 Android MediaCodec 进行 H.264 和 HEVC 编码。解码、缩放、字幕压制和 HDR 色调映射仍由软件完成。性能取决于手机和视频格式。</p>
+</details>
+<details>
+<summary>AdGuard Home 能用标准 DNS 端口吗？</summary>
+<p>安卓不允许未 Root 应用绑定 53 端口，因此 AdGuard Home 监听 1053。Homedroid 的 Tailscale 集成会把 tailnet 的 DNS 53 端口转发到它。支持自定义上游 DNS 端口的路由器也可使用它。</p>
+</details>
+<details>
+<summary>能用 Homedroid 在安卓手机上跑邮件服务器吗？</summary>
+<p>可以，但有一些限制。从应用目录安装邮件服务器（Stalwart），并按控制台中的引导完成设置。它会列出需要复制的 DNS 记录、运行健康检查并显示邮件应用的 IMAP 和 SMTP 设置。许多家庭宽带会封锁 25 端口，有些还不提供公网地址，因此可能需要通过 Mailgun 或 Amazon SES 等中继发送，或通过小型 VPS 接收。内存为 2 GB 或更少的手机可能吃力。</p>
+</details>
+<details>
+<summary>手机能像 Wi-Fi 中继器那样共享网络吗？</summary>
+<p>部分可以。Wi-Fi 中继器会建立 Wi-Fi Direct 网络并运行内置代理：HTTP 和 HTTPS 使用 8282 端口，SOCKS5 使用 8284 端口，PAC 文件使用 8283 端口。扫描二维码加入，然后把这个设备的代理设置指向手机。它是基于代理的方案，浏览器和许多应用可用，但游戏、通话、VPN 客户端和忽略代理设置的应用不行。速度会低于你的线路带宽。</p>
+</details>
+<h2>默认端口</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th scope="col">服务</th>
+<th scope="col">端口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">控制台 / MCP / IPCam</th>
+<td>8800</td>
+</tr>
+<tr>
+<th scope="row">SSH / SFTP（可配置）</th>
+<td>8022</td>
+</tr>
+<tr>
+<th scope="row">Caddy 网站托管</th>
+<td>8080</td>
+</tr>
+<tr>
+<th scope="row">Jellyfin</th>
+<td>8096</td>
+</tr>
+<tr>
+<th scope="row">Audiobookshelf</th>
+<td>13378</td>
+</tr>
+<tr>
+<th scope="row">Immich</th>
+<td>2283</td>
+</tr>
+<tr>
+<th scope="row">qBittorrent</th>
+<td>8081</td>
+</tr>
+<tr>
+<th scope="row">Prowlarr</th>
+<td>9696</td>
+</tr>
+<tr>
+<th scope="row">Radarr / Sonarr</th>
+<td>7878 / 8989</td>
+</tr>
+<tr>
+<th scope="row">Jellyseerr (Seerr)</th>
+<td>5055</td>
+</tr>
+<tr>
+<th scope="row">Home Assistant</th>
+<td>8123</td>
+</tr>
+<tr>
+<th scope="row">AI API</th>
+<td>8090</td>
+</tr>
+<tr>
+<th scope="row">AdGuard 界面 / DNS</th>
+<td>3000 / 1053</td>
+</tr>
+<tr>
+<th scope="row">Syncthing 界面 / 同步</th>
+<td>8384 / 22000</td>
+<th scope="row">Vaultwarden</th>
+<td>8000</td>
+</tr>
+<tr>
+<th scope="row">filex（Web 界面与 WebDAV）</th>
+<td>5212</td>
+</tr>
+<tr>
+<th scope="row">n8n（工作流编辑器与 Webhook）</th>
+<td>5678</td>
+</tr>
+<tr>
+<th scope="row">集群双向 TLS</th>
+<td>8801</td>
+</tr>
+<tr>
+<th scope="row">桌面伴侣本地控制 / MJPEG</th>
+<td>127.0.0.1:8891</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="article-cta">
+<h2>从你手上的手机开始。</h2>
+<a class="button primary" href="/#download">下载 Homedroid</a>
+<a href="/faq/">要求与常见问题</a>
+</aside>
+</article>
+</main>
+<footer class="wrap">
+<div class="footer-top">
+<a class="brand" href="/">
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+<p>由以下作者制作 <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>献给还有工作可做的手机。</p>
+</div>
+<nav aria-label="页脚">
+<a href="/guides/">使用指南</a>
+<a href="https://github.com/sudiptacmd/homedroid">GitHub 源码</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">1.0.0 发布说明</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0 许可证</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">第三方致谢</a>
+<a href="/dock/">Dock 模式</a>
+<a href="/mail/">邮件服务器</a>
+<a href="/macropads/">MacroPads</a>
+<a href="/compare/">手机与树莓派对比</a>
+<a href="/llms.txt">llms.txt</a>
+</nav>
+<p class="fine">最后更新 <time datetime="2026-12-07">2026 年 12 月 7 日</time> · 1.0.0 · 手机截图来自模拟器；控制台截图使用演示数据。</p>
+</footer>
+</body>
+</html>

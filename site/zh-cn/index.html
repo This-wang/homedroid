@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homedroid：把旧安卓手机变成家用服务器，无需 Root</title>
+<meta name="description" content="用 Homedroid 把旧安卓手机变成家用服务器。无需 Root 即可运行个人文件服务器、家庭 NAS 或轻量内部 Web 应用。">
+<link rel="canonical" href="https://homedroid.seltiv.com/zh-cn/">
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://homedroid.seltiv.com/pt-br/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/">
+<link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homedroid">
+<meta property="og:title" content="Homedroid：把旧安卓手机变成家用服务器，无需 Root">
+<meta property="og:description" content="用 Homedroid 把旧安卓手机变成家用服务器。无需 Root 即可运行个人文件服务器、家庭 NAS 或轻量内部 Web 应用。">
+<meta property="og:url" content="https://homedroid.seltiv.com/zh-cn/">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Homedroid 1.0.0：旧安卓手机运行家用服务器和网页控制台">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Homedroid：把旧安卓手机变成家用服务器，无需 Root">
+<meta name="twitter:description" content="用 Homedroid 把旧安卓手机变成家用服务器。无需 Root 即可运行个人文件服务器、家庭 NAS 或轻量内部 Web 应用。">
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta name="twitter:image:alt" content="Homedroid 手机应用与网页控制台">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="image" href="/media/dashboard-overview.webp" fetchpriority="high">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer>
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Homedroid：把旧安卓手机变成家用服务器，无需 Root",
+  "description": "用 Homedroid 把旧安卓手机变成家用服务器。无需 Root 即可运行个人文件服务器、家庭 NAS 或轻量内部 Web 应用。",
+  "url": "https://homedroid.seltiv.com/",
+  "dateModified": "2026-12-06",
+  "isPartOf": {
+    "@id": "https://homedroid.seltiv.com/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://homedroid.seltiv.com/#app",
+  "name": "Homedroid",
+  "url": "https://homedroid.seltiv.com/",
+  "softwareVersion": "1.0.0",
+  "operatingSystem": "Android 9 or newer",
+  "applicationCategory": "UtilitiesApplication",
+  "license": "https://github.com/sudiptacmd/homedroid/blob/main/LICENSE",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0",
+  "screenshot": "https://homedroid.seltiv.com/media/dashboard-overview.webp",
+  "author": {
+    "@id": "https://homedroid.seltiv.com/#author"
+  },
+  "featureList": [
+    "No root Android home server",
+    "Jellyfin hardware encoding",
+    "USB and SD storage via browser and SFTP",
+    "Peer-to-peer folder sync with Syncthing",
+    "Dock mode: five clock faces",
+    "MacroPads",
+    "Six dashboard layouts and 13 themes",
+    "Local AI with OpenAI-compatible API",
+    "MCP server for AI assistants",
+    "SQLite browser, SQL console and JSON document store",
+    "Domains, dynamic DNS, firewall and request logs",
+    "Build pipelines for deployments",
+    "Mail server (Stalwart) with guided setup",
+    "Wi-Fi repeater through a built-in proxy",
+    "Phone clusters"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://homedroid.seltiv.com/desktop/#app",
+  "name": "Homedroid Desktop",
+  "url": "https://homedroid.seltiv.com/desktop/",
+  "softwareVersion": "1.0.0",
+  "operatingSystem": [
+    "Linux",
+    "Windows",
+    "macOS"
+  ],
+  "applicationCategory": "UtilitiesApplication",
+  "license": "https://github.com/sudiptacmd/homedroid/blob/main/LICENSE",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0",
+  "screenshot": "https://homedroid.seltiv.com/media/phone-macropads-oled.webp",
+  "author": {
+    "@id": "https://homedroid.seltiv.com/#author"
+  },
+  "featureList": [
+    "Wireless phone webcam",
+    "Linux v4l2loopback output",
+    "Experimental Windows 11 virtual camera",
+    "Local MJPEG stream for OBS",
+    "MacroPads desktop actions"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Install Alpine Linux packages on an Android phone with Homedroid",
+  "description": "Open the Homedroid dashboard terminal, choose Alpine Linux and install git and htop with apk add. No root needed.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/dashboard-alpine-packages.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/dashboard-alpine-packages.webm",
+  "uploadDate": "2026-11-26",
+  "duration": "PT15S",
+  "width": 1280,
+  "height": 800,
+  "embedUrl": "https://homedroid.seltiv.com/#packages"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Set up Homedroid on an old Android phone",
+  "description": "Install Homedroid and open its home server dashboard.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Install the APK",
+      "text": "Download the 1.0.0 APK for your phone. Allow installation from your browser or file manager, then open Homedroid.",
+      "url": "https://homedroid.seltiv.com/#start"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Start the server",
+      "text": "Tap Start server. Copy the dashboard address and find the password under Dashboard login.",
+      "url": "https://homedroid.seltiv.com/#start"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Open the dashboard",
+      "text": "On the same trusted network, open http://<phone-ip>:8800 in a browser and sign in. Install only the modules you need.",
+      "url": "https://homedroid.seltiv.com/#start"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Let Android keep it running",
+      "text": "Allow background battery use. Follow the in-app guidance for vendor battery savers and Android 12+ process limits. Keep the phone cool.",
+      "url": "https://homedroid.seltiv.com/#start"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://homedroid.seltiv.com/#author",
+  "name": "Sudipta Goswami",
+  "url": "https://github.com/sudiptacmd"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://homedroid.seltiv.com/#website",
+  "name": "Homedroid",
+  "url": "https://homedroid.seltiv.com/"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到正文</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/" aria-label="Homedroid 首页">
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+<nav aria-label="主导航">
+<a href="/guides/">使用指南</a>
+<a href="/#features">功能</a>
+<a href="/#tour">界面导览</a>
+<a href="/desktop/">桌面伴侣</a>
+<a href="/faq/">常见问题</a>
+<details class="nav-language">
+<summary aria-label="语言：简体中文">简体中文</summary>
+<div class="nav-language-options">
+<a href="/" lang="en">English</a>
+<a href="/pt-br/" lang="pt-BR">Português (Brasil)</a>
+<a href="/zh-cn/" lang="zh-CN" aria-current="page">简体中文</a>
+</div>
+</details>
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="在 GitHub 上给 Homedroid 加星"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"/></svg><span class="star-label">加星</span><span class="star-count" data-stars hidden></span></a>
+<a class="nav-download" href="/#download">下载 APK <span aria-hidden="true">↗</span>
+</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="hero wrap">
+<div class="hero-copy">
+<a class="release-pill" href="#new">
+<span class="status-dot">
+</span> 1.0.0 已发布 <span aria-hidden="true">↗</span>
+</a>
+<h1>让你的旧<br>安卓手机<br>变成一台 <em>家用服务器。</em>
+</h1>
+<p class="lead">在家庭网络中分享文件，无需让电脑 24 小时开机；备份照片，或为团队托管轻量 Web 应用。只需一个 APK 和一个网页控制台，无需 Root。</p>
+<div class="actions">
+<a class="button primary" href="#download">下载 Android 版 <span aria-hidden="true">↓</span>
+</a>
+<a class="button" href="#tour">查看控制台 <span aria-hidden="true">↗</span>
+</a>
+</div>
+<p class="fine">Android 9+ · 免费开源 · 无需 Termux · <a href="#privacy">零遥测</a></p>
+</div>
+<div class="hero-visual">
+<div class="browser-frame">
+<div class="browser-bar">
+<span>● ● ●</span>
+<span>homedroid.local:8800</span>
+<span>↗</span>
+</div>
+<img src="/media/dashboard-overview.webp" alt="Homedroid 网页控制台管理一台作为家用服务器的旧安卓手机" width="1440" height="900" class="" fetchpriority="high">
+</div>
+<div class="phone-frame">
+<img src="/media/phone-overview-oled.webp" alt="Homedroid 0.9.6 安卓应用，OLED 黑色主题与服务器状态" width="540" height="1200" class="" fetchpriority="high">
+</div>
+<div class="visual-note">
+<span class="status-dot">
+</span> 手机就是服务器。</div>
+</div>
+</section>
+<div class="app-strip">
+<div class="wrap">
+<span id="runs-label">运行在你的手机上</span>
+<ul class="app-logos" aria-labelledby="runs-label">
+<li><img src="/img/apps/jellyfin.svg" alt="Jellyfin" title="Jellyfin" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/audiobookshelf.svg" alt="Audiobookshelf" title="Audiobookshelf" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/qbittorrent.svg" alt="qBittorrent" title="qBittorrent" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/prowlarr.svg" alt="Prowlarr" title="Prowlarr" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/radarr.svg" alt="Radarr" title="Radarr" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/sonarr.svg" alt="Sonarr" title="Sonarr" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/seerr.svg" alt="Jellyseerr (Seerr)" title="Jellyseerr (Seerr)" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/immich.svg" alt="Immich" title="Immich" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/homeassistant.svg" alt="Home Assistant" title="Home Assistant" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/adguard.svg" alt="AdGuard Home" title="AdGuard Home" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/stalwart.svg" alt="Stalwart mail server" title="Stalwart mail server" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/syncthing.svg" alt="Syncthing" title="Syncthing" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/vaultwarden.svg" alt="Vaultwarden" title="Vaultwarden" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/filex.svg" alt="filex" title="filex" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/llamacpp.svg" alt="llama.cpp" title="llama.cpp" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/caddy.svg" alt="Caddy" title="Caddy" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/cloudflare.svg" alt="Cloudflare Tunnel" title="Cloudflare Tunnel" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/tailscale.svg" alt="Tailscale" title="Tailscale" width="28" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/img/apps/alpinelinux.svg" alt="Alpine Linux" title="Alpine Linux" width="28" height="28" loading="lazy" decoding="async"></li>
+</ul>
+</div>
+</div>
+<section class="wrap section" aria-labelledby="use-cases-heading">
+<div class="section-head"><h2 id="use-cases-heading">把旧安卓手机用作文件服务器、媒体服务器或应用宿主</h2></div>
+<div class="feature-grid">
+<article class="feature">
+<h3>无需 24 小时开机的个人文件服务器</h3>
+<p>把旧安卓手机变成文档、照片和备份的家庭 NAS。在家庭网络中访问文件，无需让台式电脑全天候耗电。</p>
+</article>
+<article class="feature">
+<h3>让闲置安卓手机重获新生</h3>
+<p>让抽屉里落灰的手机承担新工作：文件共享、Jellyfin 或照片备份的家用服务器。</p>
+</article>
+<article class="feature">
+<h3>适合小团队的自我托管工具</h3>
+<p>在闲置安卓手机上运行轻量内部 Web 应用、团队仪表盘和内网页面。团队成员可在办公网络的浏览器中打开。</p>
+</article>
+</div>
+</section>
+<section class="wrap community-preview" id="community" aria-labelledby="community-heading">
+<img src="/media/community/basicdadtech.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
+<div>
+<h2 id="community-heading">社区中的 Homedroid</h2>
+<p>看看创作者如何用闲置安卓手机搭建家用服务器。</p>
+<a href="/community/">查看全部创作者视频 <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<section class="wrap privacy-band" id="privacy">
+<div>
+<span class="eyebrow">零遥测</span>
+<h2>你的服务器只向你<br>汇报，也只有你能看到。</h2>
+</div>
+<div class="privacy-points">
+<p><strong>不收集任何数据。</strong> Homedroid 没有分析、没有追踪、没有崩溃上报，也无需注册账号。它不会把你、你的手机或你的文件相关的任何信息发送给我们或其他任何人。也不存在可以接收这些信息的“我们”的服务器。</p>
+<p><strong>只有你开启的功能才会联网。</strong> 下载你选择的应用或 AI 模型、你自己的 Cloudflare Tunnel、Tailscale 或动态 DNS、你设置的通知，以及控制台显示更新时向 GitHub 查询新版本。该查询只是请求公开的版本列表，不附带任何标识符。</p>
+<p><strong>你可以自行核查。</strong> Homedroid 是 GPL-3.0 软件，应用内不含第三方库。它建立的每一次连接都在 <a href="https://github.com/sudiptacmd/homedroid">源代码</a>中。你安装的应用保留各自的设置：Homedroid 会替你关闭 Radarr、Sonarr、Prowlarr 和 Syncthing 的使用情况上报。</p>
+</div>
+</section>
+<section class="wrap new-band" id="new">
+<div>
+<span class="eyebrow">新功能 / 1.0</span>
+<h2>在桌面上更好用。<br>在桌下更强大。</h2>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/docs/releases/v1.0.0.md">阅读发布说明 <span aria-hidden="true">↗</span>
+</a>
+</div>
+<div class="new-items">
+<p>
+<strong>电影和剧集自动打理。</strong> 0.9.6 新增 Prowlarr、Radarr、Sonarr 和 Jellyseerr。想要一部电影或剧集，手机会找到它、用 qBittorrent 下载并由 Jellyfin 归档。Homedroid 会替你打通这些应用。</p>
+<p>
+<strong>全新的应用和控制台。</strong> Material 3、Android 12+ 壁纸取色、OLED 黑色与烧屏防护。六种控制台布局和 13 种主题。</p>
+<p>
+<strong>Dock、MacroPads、桌面伴侣。</strong> 待机时钟、自定义按键面板和无线摄像头。你的服务器手机现在有了正经工作。</p>
+<p>
+<strong>更多托管与控制。</strong> 添加自己的域名、保持动态 DNS 更新、设置防火墙规则、查看请求日志、运行构建流水线并浏览 SQLite 数据库。AI 助手可通过 MCP 管理服务器。支持 PIN/生物识别应用锁和 Keystore 加密的密钥。</p>
+<p>
+<strong>你自己的邮件服务器。</strong> 安装 Stalwart，按引导完成设置，复制 DNS 记录并检查结果。家庭宽带常会封锁 25 端口，因此可能需要中继。</p>
+<p>
+<strong>Wi-Fi 信号中继器。</strong> 手机建立 Wi-Fi Direct 网络，设备通过内置的 HTTP、SOCKS5 或 PAC 代理连接。用二维码加入。忽略代理设置的应用将无法使用。</p>
+<p class="fine">0.9.6.1 至 1.0.0 修订版：本地 AI 可在 Android 17 上启动；删除应用媒体库需要手动输入“delete”；已安装应用会显示是否真的有更新，并提供“检查更新”和“全部更新”；Tailscale 现在可在屏蔽网络接口列表的 Android 11+ 手机上启动；控制台侧边栏滚动不再有粗重滚动条，也更适配宽屏。</p>
+<p class="fine">0.9.6 还修复了：DNS 导致的应用安装失败、可配置的 SSH 端口，以及从控制台更新应用。电脑摄像头增加了相机控制（变焦、手电筒、对焦、曝光），MacroPads 可使用自己的背景、字体和图标。</p>
+</div>
+</section>
+<section class="wrap section" id="features">
+<div class="section-head">
+<div>
+<span class="eyebrow">服务器部分</span>
+<h2>一台自我托管的服务器，<br>由旧手机打造。</h2>
+</div>
+<p>从文件服务器开始。再加一个影片库或小网站。关闭的模块不会继续在后台运行。</p>
+</div>
+<div class="feature-grid">
+<article class="feature">
+<span class="eyebrow">01 / 媒体与存储</span>
+<h3>在安卓手机上运行 Jellyfin</h3>
+<p>通过 MediaCodec 硬件编码串流你的媒体库。加入 qBittorrent、Radarr 和 Sonarr，新电影和剧集会自动入库；Jellyseerr 是请求页面。Immich 可备份照片，并默认关闭机器学习。</p>
+<p>用 Audiobookshelf 收听有声书和播客，在另一台设备上从上次的位置继续。</p>
+<span class="feature-meta">Jellyfin · Radarr · Sonarr · Immich · Audiobookshelf</span>
+</article>
+<article class="feature">
+<span class="eyebrow">02 / 你的文件</span>
+<h3>USB 硬盘和 SD 卡的 NAS</h3>
+<p>在控制台中浏览、上传和串流文件，通过 SFTP 挂载存储，或用 Syncthing 在多台设备间同步文件夹。可为每个应用选择存储位置；数据库保留在内部存储中。</p>
+<p>在“直接分享”中选择接收方、挑选文件，接收方只需接受一次。文件通过加密连接直接在浏览器之间传输。在 Safari 中接收大文件时请使用可信的 HTTPS 地址。</p>
+<p>在 64 位手机上用 Paper 搭建 Minecraft Java Edition 服务器。选择 Paper 版本，在模块卡片接受 Minecraft EULA，服务器便会自动启动。用 Minecraft 通过端口 25565 连接。</p>
+<span class="feature-meta">USB OTG · microSD · SFTP · Syncthing</span>
+</article>
+<article class="feature">
+<span class="eyebrow">03 / 家庭与网络</span>
+<h3>照看家里的状况</h3>
+<p>运行 Home Assistant 和 Eclipse Mosquitto MQTT 代理，用 IPCam 查看实时视频和移动侦测录像，发送 Wake on LAN 包，并用 DNS、ping 和端口扫描诊断连接。</p>
+<span class="feature-meta">Home Assistant · Mosquitto · IPCam · Wake on LAN</span>
+</article>
+<article class="feature">
+<span class="eyebrow">04 / 远程访问</span>
+<h3>随时随地访问家里</h3>
+<p>Tailscale 用于私密访问，Cloudflare Tunnel 用于公开服务。AdGuard Home 在 1053 端口过滤 DNS，并桥接到 tailnet 的 53 端口。</p>
+<span class="feature-meta">Tailscale · Cloudflare Tunnel · AdGuard</span>
+</article>
+<article class="feature">
+<span class="eyebrow">05 / 托管</span>
+<h3>部署真实项目</h3>
+<p>从 GitHub 拉取或上传压缩包。运行 Node.js、Python、Go、PHP、Bun、Deno 或静态站点。添加自己的域名、保持 DDNS 更新、设置防火墙规则、查看请求日志并运行构建流水线。</p>
+<span class="feature-meta">GitHub · 部署钩子 · 滚动部署</span>
+</article>
+<article class="feature">
+<span class="eyebrow">06 / 计算与控制</span>
+<h3>本地 AI、数据库和手机集群</h3>
+<p>在 :8090/v1 上运行兼容 OpenAI API 的 llama.cpp。配对手机、迁移应用或对部署做负载均衡。用架构图和 SQL 控制台浏览 SQLite 数据库，让 AI 助手通过 MCP 管理服务器。</p>
+<span class="feature-meta">llama.cpp · SQLite · MCP · 集群</span>
+</article>
+<article class="feature">
+<span class="eyebrow">07 / 邮件</span>
+<h3>你自己的邮件服务器</h3>
+<p>安装 Stalwart 并按引导完成设置。控制台会列出需要复制的 DNS 记录、运行健康检查并显示邮件应用的设置。家庭网络通常封锁 25 端口，请考虑使用中继。</p>
+<span class="feature-meta">Stalwart · SMTP · IMAP · <a href="/mail/">邮件指南</a></span>
+</article>
+<article class="feature">
+<span class="eyebrow">08 / 分享</span>
+<h3>通过代理实现 Wi-Fi 中继</h3>
+<p>手机建立 Wi-Fi Direct 网络。用二维码加入，然后把设备设置为使用手机的 HTTP、SOCKS5 或 PAC 代理。并非所有应用都遵循代理设置。</p>
+<span class="feature-meta">Wi-Fi Direct · 端口 8282–8284</span>
+</article>
+<article class="feature">
+<span class="eyebrow">09 / 桌面</span>
+<h3>Dock、MacroPads 和电脑摄像头</h3>
+<p>待机时钟、控制电脑的按键面板和无线摄像头。摄像头支持相机控制，MacroPads 面板也可自定义外观。</p>
+<span class="feature-meta">Dock · MacroPads · Homedroid 桌面伴侣</span>
+</article>
+</div>
+<p class="fine">指南： <a href="https://github.com/sudiptacmd/homedroid/blob/main/docs/guides/deploy-hooks.md">部署钩子与流水线</a>, <a href="https://github.com/sudiptacmd/homedroid/blob/main/docs/guides/mcp.md">MCP 设置</a>, <a href="https://github.com/sudiptacmd/homedroid/blob/main/docs/guides/mail.md">邮件服务器</a> 以及 <a href="https://github.com/sudiptacmd/homedroid/blob/main/docs/guides/wifi-repeater.md">Wi-Fi 中继器</a>.</p>
+</section>
+<section class="wrap section" id="packages">
+<div class="section-head">
+<div>
+<span class="eyebrow">超越应用库</span>
+<h2>还需要其他工具？<br>用 apk add 安装。</h2>
+</div>
+<p>Homedroid 运行完整的 Alpine Linux，Alpine 仓库中的数千个软件包只需一条命令即可安装：Python、Node.js、git、ffmpeg、rclone、htop。在控制台打开 <strong>终端</strong> ，选择 <strong>Alpine Linux</strong> 并安装所需内容。通过 SSH 时，请先输入 <code>alpine</code> 。软件包在重启和 Homedroid 更新后仍会保留。</p>
+</div>
+<figure class="packages-video">
+<video controls playsinline preload="none" poster="/media/dashboard-alpine-packages.webp" width="1280" height="800" aria-label="在 Homedroid 控制台终端中从 Alpine Linux 安装 git 和 htop">
+<source src="/media/dashboard-alpine-packages.webm" type="video/webm">
+</video>
+<figcaption>在控制台终端中用 <code>apk add</code> 安装 git 和 htop · 录制于 Homedroid 模拟器 · 无声音</figcaption>
+</figure>
+<p class="fine">用以下命令查找软件包： <code>apk search name</code>，或浏览 <a href="https://pkgs.alpinelinux.org/packages">pkgs.alpinelinux.org</a>。用以下命令删除： <code>apk del name</code>.</p>
+</section>
+<section class="wrap section" id="requirements">
+<div class="section-head">
+<div>
+<span class="eyebrow">资源需求</span>
+<h2>每台模块需要<br>多少手机资源。</h2>
+</div>
+<p>3 GB 内存的手机可流畅运行文件服务器、Jellyfin、qBittorrent 和几个小服务。完整的媒体自动化套件需要 4 GB；Immich 或本地 AI 模型需要 6 GB 或更多。关闭的模块不占用资源。</p>
+</div>
+<details class="homepage-details">
+<summary>查看各模块内存与 CPU 占用</summary>
+<div class="table-scroll">
+<table class="needs">
+<caption>典型运行内存与繁忙时 CPU 占用。空闲数据测于模拟器；Homedroid 本身约占 75 MB。</caption>
+<thead>
+<tr>
+<th scope="col">模块</th>
+<th scope="col">内存</th>
+<th scope="col">CPU</th>
+<th scope="col">负载最高时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">SSH &amp; SFTP</th>
+<td>约 10 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>通过 SFTP 复制文件时略高。</td>
+</tr>
+<tr>
+<th scope="row">网站托管（Caddy）</th>
+<td>40–60 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>随网站流量增长。</td>
+</tr>
+<tr>
+<th scope="row">Cloudflare Tunnel</th>
+<td>30–60 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>随承载的流量增长。</td>
+</tr>
+<tr>
+<th scope="row">Tailscale</th>
+<td>40–80 MB</td>
+<td><span class="cpu medium">中</span></td>
+<td>软件加密流量，大文件传输时会占用一个核心。</td>
+</tr>
+<tr>
+<th scope="row">IPCam</th>
+<td>50–120 MB</td>
+<td><span class="cpu medium">中</span></td>
+<td>仅在串流或录像时占用。更耗电且会让手机发热。</td>
+</tr>
+<tr>
+<th scope="row">本地 AI（llama.cpp）</th>
+<td>模型大小 + 0.3–1 GB</td>
+<td><span class="cpu high">高</span></td>
+<td>回答时占用所有核心，其余时间不占用。1.5B 模型总共约需 1.5 GB，3B 模型约 2.5 GB。</td>
+</tr>
+<tr>
+<th scope="row">Wake on LAN</th>
+<td>不足 1 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>仅在发送唤醒包时运行。</td>
+</tr>
+<tr>
+<th scope="row">电池守护</th>
+<td>不足 1 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>每分钟检查一次电量，需要切换插座时发送一次请求。</td>
+</tr>
+<tr>
+<th scope="row">Wi-Fi 中继器</th>
+<td>10–30 MB</td>
+<td><span class="cpu medium">中</span></td>
+<td>随网络中设备的流量增长。</td>
+</tr>
+<tr>
+<th scope="row">网络工具</th>
+<td>约 5 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>仅在你启动扫描和测速时运行。</td>
+</tr>
+<tr>
+<th scope="row">Jellyfin</th>
+<td>200–450 MB</td>
+<td><span class="cpu high">高</span></td>
+<td>设备直接播放原文件时占用很低。转码会软件解码视频，可能占满所有核心。</td>
+</tr>
+<tr>
+<th scope="row">Audiobookshelf</th>
+<td>115–125 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>直接播放占用 CPU 很少；扫描和音频转换可能占用更多。</td>
+</tr>
+<tr>
+<th scope="row">qBittorrent</th>
+<td>40–150 MB</td>
+<td><span class="cpu medium">中</span></td>
+<td>随活动种子数增长。校验完成的下载时会短暂繁忙。</td>
+</tr>
+<tr>
+<th scope="row">aria2</th>
+<td>10–30 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>随活动任务数增长；没有自己的网页需要常驻内存。</td>
+</tr>
+<tr>
+<th scope="row">Prowlarr</th>
+<td>150–200 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>每次搜索时繁忙几秒。</td>
+</tr>
+<tr>
+<th scope="row">Cloudflare 求解器</th>
+<td>空闲 20–40 MB，检查时 100–250 MB</td>
+<td><span class="cpu medium">中</span></td>
+<td>仅在 Prowlarr 需要通过 Cloudflare 检查时，才在这台手机的 WebView 中打开页面。</td>
+</tr>
+<tr>
+<th scope="row">Radarr</th>
+<td>180–300 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>导入下载或重新扫描大型媒体库时更繁忙。</td>
+</tr>
+<tr>
+<th scope="row">Sonarr</th>
+<td>200–300 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>导入下载或重新扫描大型媒体库时更繁忙。</td>
+</tr>
+<tr>
+<th scope="row">Jellyseerr (Seerr)</th>
+<td>190–300 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>大部分时间空闲；浏览时查询电影和剧集。</td>
+</tr>
+<tr>
+<th scope="row">Home Assistant</th>
+<td>300–500 MB</td>
+<td><span class="cpu medium">中</span></td>
+<td>取决于你的集成；大多数家庭环境下较低。</td>
+</tr>
+<tr>
+<th scope="row">Immich</th>
+<td>0.8–1.5 GB</td>
+<td><span class="cpu high">高</span></td>
+<td>上传后生成缩略图和转换视频会占满所有核心，之后恢复平稳。人脸和物体识别保持关闭。</td>
+</tr>
+<tr>
+<th scope="row">AdGuard Home</th>
+<td>40–100 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>更大的拦截列表会占用更多内存。</td>
+</tr>
+<tr>
+<th scope="row">Eclipse Mosquitto</th>
+<td>5–15 MB（估算）</td>
+<td><span class="cpu low">低</span></td>
+<td>运行在 18830 端口、带密码保护的 MQTT 代理，供 Home Assistant 和其他智能家居设备使用。</td>
+</tr>
+<tr>
+<th scope="row">邮件（Stalwart）</th>
+<td>80–200 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>每封邮件的垃圾邮件检查会略微增加占用。</td>
+</tr>
+<tr>
+<th scope="row">Syncthing</th>
+<td>40–150 MB</td>
+<td><span class="cpu medium">中</span></td>
+<td>随同步文件数量增长。扫描和校验新增或修改的文件会让一个核心繁忙一段时间。</td>
+<th scope="row">Vaultwarden</th>
+<td>30–90 MB</td>
+<td><span class="cpu low">低</span></td>
+<td>空闲约 32 MB；Argon2 登录或密码库同步时短暂上升。</td>
+</tr>
+<tr>
+<th scope="row">filex</th>
+<td>70–200 MB</td>
+<td><span class="cpu medium">中</span></td>
+<td>空闲约 70 MB。大量上传后，搜索索引和生成缩略图会让一个核心繁忙一段时间。</td>
+</tr>
+<tr>
+<th scope="row">Minecraft（Paper）</th>
+<td>最高 1 GB 堆内存 + Java 开销</td>
+<td><span class="cpu high">高</span></td>
+<td>生成世界会提高 CPU 占用。Java 堆内存默认限制为 1 GB。</td>
+</tr>
+<tr>
+<th scope="row">n8n</th>
+<td>400–650 MB</td>
+<td><span class="cpu medium">中</span></td>
+<td>空闲约 400 MB；运行工作流和代码节点时上升。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="fine">控制台在每个模块卡片上显示相同数值，手机应用在每个应用上显示。</p>
+</details>
+</section>
+<section class="tour-section" id="tour">
+<div class="wrap section">
+<div class="section-head"><div><span class="eyebrow">网页控制台</span><h2>所有页面，一个浏览器。</h2></div><p>查看手机状态、安装应用并管理服务器。跟随 <a href="/guides/">视频设置指南</a> ，或打开下方的完整控制台导览。</p></div>
+<details class="homepage-details">
+<summary>浏览全部 21 个控制台页面</summary>
+<nav class="tour-jump" aria-label="控制台导览分组"><a href="#tour-overview">总览</a><a href="#tour-apps">应用与服务</a><a href="#tour-data">文件与数据</a><a href="#tour-network">网络与访问</a><a href="#tour-devices">设备</a><a href="#tour-assistants">AI 与助手</a><a href="#tour-settings">设置</a></nav>
+<section class="tour-group" aria-labelledby="tour-overview"><h3 id="tour-overview">总览</h3>
+<div class="gallery" data-gallery>
+<div class="tablist" aria-label="总览页面" hidden>
+<button type="button" data-tab="overview" aria-controls="panel-overview">总览</button>
+</div>
+<figure id="panel-overview" data-panel="overview">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-overview-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-overview.webp" alt="Homedroid 控制台：总览页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>总览</strong><p>查看 CPU 负载、内存、存储、电量和温度，以及服务状态。用“自定义”选择布局、主题和总览小组件。</p><a href="/guides/getting-started/">视频指南：总览</a></figcaption>
+</figure>
+</div>
+</section>
+<section class="tour-group" aria-labelledby="tour-apps"><h3 id="tour-apps">应用与服务</h3>
+<div class="gallery" data-gallery>
+<div class="tablist" aria-label="应用与服务页面" hidden>
+<button type="button" data-tab="modules" aria-controls="panel-modules">模块</button>
+<button type="button" data-tab="deploys" aria-controls="panel-deploys">部署</button>
+<button type="button" data-tab="mail" aria-controls="panel-mail">邮件</button>
+</div>
+<figure id="panel-modules" data-panel="modules">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-modules-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-modules.webp" alt="Homedroid 控制台：模块页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>模块</strong><p>查看已安装应用、运行状态、端口以及典型内存和 CPU 占用。安装或更新应用、开关服务，并打开它们的界面。</p><a href="/guides/apps/">视频指南：模块</a></figcaption>
+</figure>
+<figure id="panel-deploys" data-panel="deploys">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-deploys-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-deploys.webp" alt="Homedroid 控制台：部署页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>部署</strong><p>从 Git 或上传的压缩包创建部署，并设置运行环境、命令和环境变量。打开部署的“流水线”标签查看步骤输出，或用“部署钩子”配置 CI 和 Webhook。</p><a href="/guides/deploy/">视频指南：部署</a></figcaption>
+</figure>
+<figure id="panel-mail" data-panel="mail">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-mail-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-mail.webp" alt="Homedroid 控制台：邮件页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>邮件</strong><p>按引导完成 Stalwart 设置、复制 DNS 记录并检查投递设置。添加邮箱、更换证书，并复制 IMAP 和 SMTP 设置到邮件应用。</p><a href="/guides/mail/">视频指南：邮件</a></figcaption>
+</figure>
+</div>
+</section>
+<section class="tour-group" aria-labelledby="tour-data"><h3 id="tour-data">文件与数据</h3>
+<div class="gallery" data-gallery>
+<div class="tablist" aria-label="文件与数据页面" hidden>
+<button type="button" data-tab="files" aria-controls="panel-files">文件</button>
+<button type="button" data-tab="databases" aria-controls="panel-databases">数据库</button>
+<button type="button" data-tab="documents" aria-controls="panel-documents">文档</button>
+</div>
+<figure id="panel-files" data-panel="files">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-files-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-files.webp" alt="Homedroid 控制台：文件页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>文件</strong><p>浏览手机和可访问的可移动存储，预览文件并查看剩余空间。上传文件或整个文件夹，创建文件夹，或将文件夹下载为 ZIP。</p><a href="/guides/files/">视频指南：文件</a></figcaption>
+</figure>
+<figure id="panel-databases" data-panel="databases">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-databases-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-databases.webp" alt="Homedroid 控制台：数据库页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>数据库</strong><p>查看 SQLite 表、行和架构关系，或在 SQL 控制台中查询。写入需要确认，且所属应用运行时会被拒绝。</p></figcaption>
+</figure>
+<figure id="panel-documents" data-panel="documents">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-documents-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-documents.webp" alt="Homedroid 控制台：文档页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>文档</strong><p>浏览 JSON 文档集合并查看内容。创建集合、添加或编辑文档，删除不再需要的记录。</p></figcaption>
+</figure>
+</div>
+</section>
+<section class="tour-group" aria-labelledby="tour-network"><h3 id="tour-network">网络与访问</h3>
+<div class="gallery" data-gallery>
+<div class="tablist" aria-label="网络与访问页面" hidden>
+<button type="button" data-tab="network" aria-controls="panel-network">网络</button>
+<button type="button" data-tab="wol" aria-controls="panel-wol">Wake on LAN</button>
+<button type="button" data-tab="domains" aria-controls="panel-domains">域名</button>
+<button type="button" data-tab="request-logs" aria-controls="panel-request-logs">请求日志</button>
+<button type="button" data-tab="ddns" aria-controls="panel-ddns">动态 DNS</button>
+<button type="button" data-tab="firewall" aria-controls="panel-firewall">防火墙</button>
+<button type="button" data-tab="repeater" aria-controls="panel-repeater">Wi-Fi 中继器</button>
+</div>
+<figure id="panel-network" data-panel="network">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-network-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-network.webp" alt="Homedroid 控制台：网络页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>网络</strong><p>查看网络接口并扫描局域网设备。需要诊断链路缓慢时，可运行连接测试或测速。</p></figcaption>
+</figure>
+<figure id="panel-wol" data-panel="wol">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-wol-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-wol.webp" alt="Homedroid 控制台：Wake on LAN 页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>Wake on LAN</strong><p>查看已保存的电脑及其在网络上的响应情况。添加设备的 MAC 和网络信息，然后发送唤醒包。</p></figcaption>
+</figure>
+<figure id="panel-domains" data-panel="domains">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-domains-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-domains.webp" alt="Homedroid 控制台：域名页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>域名</strong><p>查看哪些自定义主机名已验证，以及它们把访客导向何处。添加名称，选择对应的应用、部署、文件夹或端口，并编辑路径路由或请求头。</p><a href="/guides/domains/">视频指南：域名</a></figcaption>
+</figure>
+<figure id="panel-request-logs" data-panel="request-logs">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-request-logs-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-request-logs.webp" alt="Homedroid 控制台：请求日志页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>请求日志</strong><p>查看 Web 请求的路径和响应状态。筛选条目以缩小错误范围或查看特定站点的流量。</p></figcaption>
+</figure>
+<figure id="panel-ddns" data-panel="ddns">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-ddns-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-ddns.webp" alt="Homedroid 控制台：动态 DNS 页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>动态 DNS</strong><p>查看每条 DuckDNS 或 Cloudflare 记录的最近更新结果。添加记录和提供商令牌，让地址跟随公网 IP 变化。</p><a href="/guides/domains/">视频指南：动态 DNS</a></figcaption>
+</figure>
+<figure id="panel-firewall" data-panel="firewall">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-firewall-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-firewall.webp" alt="Homedroid 控制台：防火墙页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>防火墙</strong><p>查看所列服务的允许和拒绝规则，并测试某个地址会如何处理。编辑规则并保存；出现会阻断控制台访问的更改时会给出警告。</p><a href="/guides/domains/">视频指南：防火墙</a></figcaption>
+</figure>
+<figure id="panel-repeater" data-panel="repeater">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-repeater-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-repeater.webp" alt="Homedroid 控制台：Wi-Fi 中继器页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>Wi-Fi 中继器</strong><p>查看网络二维码、代理设置、已连接客户端和流量统计。修改网络设置，并在加入的设备上使用显示的代理地址。</p><a href="/guides/wifi-repeater/">视频指南：Wi-Fi 中继器</a></figcaption>
+</figure>
+</div>
+</section>
+<section class="tour-group" aria-labelledby="tour-devices"><h3 id="tour-devices">设备</h3>
+<div class="gallery" data-gallery>
+<div class="tablist" aria-label="设备页面" hidden>
+<button type="button" data-tab="camera" aria-controls="panel-camera">IPCam</button>
+<button type="button" data-tab="cluster" aria-controls="panel-cluster">集群</button>
+<button type="button" data-tab="desktop" aria-controls="panel-desktop">桌面与 MacroPads</button>
+</div>
+<figure id="panel-camera" data-panel="camera">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-camera-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-camera.webp" alt="Homedroid 控制台：IPCam 页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>IPCam</strong><p>查看手机摄像头、拍摄内容、录像和监控状态。在手机上启用相机访问后，可调整支持的相机控制、监控设置和拍摄存储上限。</p></figcaption>
+</figure>
+<figure id="panel-cluster" data-panel="cluster">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-cluster-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-cluster.webp" alt="Homedroid 控制台：集群页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>集群</strong><p>查看已配对的手机及应用运行位置。配对另一台手机、选择要管理的手机，或在手机间迁移应用及其媒体库。</p></figcaption>
+</figure>
+<figure id="panel-desktop" data-panel="desktop">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-desktop-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-desktop.webp" alt="Homedroid 控制台：桌面与 MacroPads 页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>桌面与 MacroPads</strong><p>查看已配对的电脑及其连接状态，或生成配对码。编辑配置文件、页面、按键动作和 MacroPads 面板外观，然后保存到手机。</p><a href="/guides/desktop/">视频指南：桌面与 MacroPads</a></figcaption>
+</figure>
+</div>
+</section>
+<section class="tour-group" aria-labelledby="tour-assistants"><h3 id="tour-assistants">AI 与助手</h3>
+<div class="gallery" data-gallery>
+<div class="tablist" aria-label="AI 与助手页面" hidden>
+<button type="button" data-tab="ai" aria-controls="panel-ai">AI</button>
+<button type="button" data-tab="mcp" aria-controls="panel-mcp">MCP</button>
+</div>
+<figure id="panel-ai" data-panel="ai">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-ai-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-ai.webp" alt="Homedroid 控制台：AI 页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>AI</strong><p>与本地或已配置的云端模型聊天，并查看本地运行环境状态。下载模型、修改上下文和线程设置，或复制 API 连接信息给其他应用。</p><a href="/guides/ai/">视频指南：AI</a></figcaption>
+</figure>
+<figure id="panel-mcp" data-panel="mcp">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-mcp-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-mcp.webp" alt="Homedroid 控制台：MCP 页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>MCP</strong><p>复制助手连接设置，查看可用工具和审计记录。开启服务器、轮换令牌或允许更改；控制台代理会把自己的写入操作留待审批。</p><a href="/guides/mcp/">视频指南：MCP</a></figcaption>
+</figure>
+</div>
+</section>
+<section class="tour-group" aria-labelledby="tour-settings"><h3 id="tour-settings">设置</h3>
+<div class="gallery" data-gallery>
+<div class="tablist" aria-label="设置页面" hidden>
+<button type="button" data-tab="ssh" aria-controls="panel-ssh">终端与 SSH</button>
+<button type="button" data-tab="settings" aria-controls="panel-settings">设置</button>
+</div>
+<figure id="panel-ssh" data-panel="ssh">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-terminal-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-terminal.webp" alt="Homedroid 控制台：终端与 SSH 页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>终端与 SSH</strong><p>在浏览器中打开手机 Shell 或 Alpine Linux 会话，并查看会话历史。添加或删除 SSH 公钥以允许电脑访问。</p><a href="/guides/alpine-packages/">视频指南：终端与 SSH</a></figcaption>
+</figure>
+<figure id="panel-settings" data-panel="settings">
+<picture><source media="(max-width:600px)" srcset="/media/dashboard-settings-mobile.webp" width="390" height="844">
+<img src="/media/dashboard-settings.webp" alt="Homedroid 控制台：设置页面" width="1440" height="900" loading="lazy" decoding="async"></picture>
+<figcaption><strong>设置</strong><p>查看服务器设置和应用更新可用性。修改配置值并保存，或检查是否有更新的 Homedroid 版本。</p><a href="/guides/getting-started/">视频指南：设置</a></figcaption>
+</figure>
+</div>
+</section>
+<div class="clip-grid">
+<figure>
+<video controls playsinline preload="none" poster="/media/dashboard-overview.webp" width="1280" height="800" aria-label="控制台导览：总览、应用、部署、文件和终端">
+<source src="/media/dashboard-tour.webm" type="video/webm">
+</video>
+<figcaption>控制台导览 · 演示数据 · 无声录屏</figcaption>
+</figure>
+<figure>
+<video controls playsinline preload="none" poster="/media/guide-customize.webp" width="1280" height="800" aria-label="全部控制台布局与预设">
+<source src="/media/guide-customize.webm" type="video/webm">
+</video>
+<figcaption>六种布局和五种预设 · <a href="/guides/customize/">主题、字体与操作说明</a></figcaption>
+</figure>
+<figure>
+<video controls playsinline preload="none" poster="/media/guide-customize-themes.webp" width="1280" height="800" aria-label="全部 13 种控制台主题和界面字体">
+<source src="/media/guide-customize-themes.webm" type="video/webm">
+</video>
+<figcaption>全部 13 种主题，以及界面字体 · 无声录屏</figcaption>
+</figure>
+</div>
+<p class="fine">控制台截图使用演示数据。视频指南包含文字步骤和要求。</p>
+</details>
+</div>
+</section>
+<section class="wrap section">
+<div class="section-head">
+<div>
+<span class="eyebrow">在手机上</span>
+<h2>一台在安卓上<br>如鱼得水的家用服务器。</h2>
+</div>
+<p>重新设计的手机应用会跟随壁纸配色，也可切换 OLED 黑色。查看状态、安装应用和修改设置，无需找笔记本电脑。</p>
+</div>
+<div class="phone-gallery">
+<figure>
+<img src="/media/phone-overview-light.webp" alt="Material 3 风格的 Homedroid 安卓家用服务器总览" width="540" height="1200" class="" loading="lazy" decoding="async">
+<figcaption>总览 / 壁纸取色</figcaption>
+</figure>
+<figure>
+<img src="/media/phone-apps-light.webp" alt="Homedroid 应用库：Jellyfin 和 qBittorrent 正在运行，每个应用显示典型内存与 CPU 占用" width="540" height="1200" class="" loading="lazy" decoding="async">
+<figcaption>应用 / 安装与更新</figcaption>
+</figure>
+<figure>
+<img src="/media/phone-settings-oled.webp" alt="OLED 黑色主题下的 Homedroid 手机设置" width="540" height="1200" class="" loading="lazy" decoding="async">
+<figcaption>设置 / OLED 黑色</figcaption>
+</figure>
+<figure>
+<video controls playsinline preload="none" poster="/media/phone-overview-light.webp" width="1080" height="2400" aria-label="重新设计的安卓应用导览">
+<source src="/media/new/phone-tour.mp4" type="video/mp4">
+</video>
+<figcaption>观看手机导览</figcaption>
+</figure>
+</div>
+</section>
+<details class="homepage-details">
+<summary class="wrap">探索 Dock 模式、MacroPads 和电脑摄像头</summary>
+<section class="wrap section dock-show" id="dock">
+<div class="section-head">
+<div>
+<span class="eyebrow">新功能 / DOCK 模式</span>
+<h2>一台安卓待机时钟。<br>背后还有一台服务器。</h2>
+</div>
+<div>
+<p>五种表盘、实时服务器磁贴和红色夜间模式。充电时打开 Dock 模式，或将其设为安卓屏保。</p>
+<a href="/dock/">探索 Dock 模式和 OLED 保护 <span aria-hidden="true">↗</span>
+</a>
+</div>
+</div>
+<div class="dock-frame">
+<video controls playsinline preload="none" poster="/media/phone-dock.webp" width="2400" height="1080" aria-label="Dock 模式时钟，带实时服务器、电池和内存磁贴">
+<source src="/media/new/phone-dock.mp4" type="video/mp4">
+</video>
+</div>
+<div class="inline-facts">
+<span>5 种表盘</span>
+<span>像素偏移与布局轮换</span>
+<span>状态与时钟小组件</span>
+<span>熄屏时段</span>
+</div>
+</section>
+<section class="wrap section macro-show" id="macropads">
+<div class="macro-visual">
+<img src="/media/phone-macropads-oled.webp" alt="MacroPads：安卓按键面板替代方案，带自定义快捷键和媒体按钮" width="540" height="1200" class="" loading="lazy" decoding="async">
+</div>
+<div>
+<span class="eyebrow">新功能 / MACROPADS</span>
+<h2>一台安卓按键面板<br>装下你常用的快捷操作。</h2>
+<p class="lead">静音通话、粘贴常用文本、启动脚本。MacroPads 在手机上放置自定义按钮，并把动作发送到电脑。</p>
+<p>建立配置文件和页面，选择图标和颜色，或把多个动作串成序列。Homedroid 桌面伴侣负责执行按键、文本、应用和网址。命令需要在电脑上单独授权。</p>
+<a class="button" href="/macropads/">了解 MacroPads 的工作方式 <span aria-hidden="true">↗</span>
+</a>
+<p class="fine">也支持手机端 HTTP 请求，用于 Home Assistant Webhook。</p>
+</div>
+</section>
+<section class="desktop-section" id="desktop">
+<div class="wrap section">
+<div class="section-head">
+<div>
+<span class="eyebrow">新功能 / HOMEDROID 桌面伴侣</span>
+<h2>把手机当作摄像头，<br>用于 Linux、Windows 或 macOS。</h2>
+</div>
+<p>一个小型 Rust 伴侣程序，在 Linux 上约 1 MB。用六位配对码连接，即可运行 MacroPads，并把手机摄像头带到电脑上。</p>
+</div>
+<div class="desktop-flow">
+<span>安卓摄像头<br>
+<strong>Homedroid</strong>
+</span>
+<span aria-hidden="true">→</span>
+<span>你的电脑<br>
+<strong>Homedroid 桌面伴侣</strong>
+</span>
+<span aria-hidden="true">→</span>
+<span>通话与录音<br>
+<strong>虚拟摄像头 / OBS</strong>
+</span>
+</div>
+<p>Linux 使用 v4l2loopback。Windows 11 虚拟摄像头支持为实验性功能。在 macOS 和 Windows 10 上，可在 OBS 中使用本地视频流并启动 OBS 虚拟摄像头。macOS 输入为实验性功能，尚未在真机上验证。</p>
+<div class="downloads">
+<a class="download" data-os="linux" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-linux-x86_64.tar.gz">
+<span>Linux</span>
+<strong>x86_64 <span aria-hidden="true">↗</span>
+</strong>
+<small>tar.gz · <span class="os-hint">1.0.0</span>
+</small>
+</a>
+<a class="download" data-os="linux" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-linux-aarch64.tar.gz">
+<span>Linux</span>
+<strong>ARM64 <span aria-hidden="true">↗</span>
+</strong>
+<small>tar.gz · <span class="os-hint">1.0.0</span>
+</small>
+</a>
+<a class="download" data-os="windows" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-windows-x86_64.zip">
+<span>Windows</span>
+<strong>x86_64 <span aria-hidden="true">↗</span>
+</strong>
+<small>zip · <span class="os-hint">1.0.0</span>
+</small>
+</a>
+<a class="download" data-os="macos" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-macos-universal.tar.gz">
+<span>macOS</span>
+<strong>通用版 <span aria-hidden="true">↗</span>
+</strong>
+<small>tar.gz · <span class="os-hint">1.0.0</span>
+</small>
+</a>
+</div>
+<p class="fine" id="os-note">选择你的操作系统和 CPU。四种下载均可用。</p>
+<div class="actions">
+<a class="button primary" href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">获取 Homedroid 桌面伴侣 <span aria-hidden="true">↓</span>
+</a>
+<a href="/desktop/">摄像头设置与平台说明 <span aria-hidden="true">↗</span>
+</a>
+</div>
+</div>
+</section>
+</details>
+<section class="wrap section" id="compare">
+<div class="section-head">
+<div>
+<span class="eyebrow">用你现有的设备</span>
+<h2>旧手机还是树莓派？</h2>
+</div>
+<p>如果你已有一台状态良好的闲置手机，不妨试试。如果项目需要 GPIO、USB 无线设备或不受限制的 Linux，树莓派更合适。</p>
+</div>
+<a href="/compare/">阅读家用服务器对比 <span aria-hidden="true">↗</span>
+</a>
+</section>
+<section class="wrap section" id="start">
+<span class="eyebrow">开始使用</span>
+<h2>从抽屉到控制台。</h2>
+<ol class="steps">
+<li>
+<span>01</span>
+<h3>安装 APK</h3>
+<p>下载适合你手机的 1.0.0 APK。允许从浏览器或文件管理器安装，然后打开 Homedroid。</p>
+</li>
+<li>
+<span>02</span>
+<h3>启动服务器</h3>
+<p>点按“启动服务器”。复制控制台地址，并在“控制台登录”下找到密码。</p>
+</li>
+<li>
+<span>03</span>
+<h3>打开控制台</h3>
+<p>在同一可信网络中，用浏览器打开 http://&lt;手机IP&gt;:8800 并登录。只安装你需要的模块。</p>
+</li>
+<li>
+<span>04</span>
+<h3>让安卓保持运行</h3>
+<p>允许后台电池使用。按应用内指南处理厂商省电策略和 Android 12+ 进程限制。保持手机散热良好。</p>
+</li>
+</ol>
+<div class="command">
+<span>控制台</span>
+<code>http://&lt;phone-ip&gt;:8800</code>
+<span>SSH / SFTP</span>
+<code>ssh -p 8022 &lt;手机IP&gt;</code>
+</div>
+</section>
+<section class="wrap section download-section" id="download">
+<span class="eyebrow">HOMEDROID 1.0.0</span>
+<h2>让旧手机<br>有点事可做。</h2>
+<p>Android 9+，无需 Root。按 ABI 划分的 APK 约 50 至 60 MB，通用版更大。应用和 AI 模型需单独下载。</p>
+<div class="actions">
+<a class="button primary" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-1.0.0-arm64-v8a.apk">下载 APK · ARM64 <span aria-hidden="true">↓</span>
+</a>
+<a class="button star-button" href="https://github.com/sudiptacmd/homedroid">★ 在 GitHub 上加星<span class="star-count" data-stars hidden></span>
+</a>
+</div>
+<p class="fine" data-release-downloads hidden><strong></strong> GitHub 上的应用总下载量</p>
+<div class="apk-alternatives">
+<a href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-1.0.0-armeabi-v7a.apk">32 位 ARM</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-1.0.0-x86_64.apk">x86_64 / 模拟器</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-1.0.0-universal.apk">通用 APK</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/SHA256SUMS">SHA256SUMS</a>
+</div>
+<p class="fine star-ask">Homedroid 免费且开源。如果它让旧手机有了新工作，在 GitHub 上加星能帮助更多人发现它。</p>
+<p class="fine">已经安装？在控制台中使用设置 → 应用更新。查看 <a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">发布版本</a> 了解可用性和发布说明。</p>
+</section>
+<section class="wrap section faq-section" id="faq">
+<div>
+<span class="eyebrow">安装之前</span>
+<h2>需要了解的事。</h2>
+<p>真机各有特点。<br>以下是有用的说明。</p>
+<a href="/faq/">阅读完整的 Homedroid 常见问题 <span aria-hidden="true">↗</span>
+</a>
+</div>
+<div>
+<details>
+<summary>Homedroid 是什么？</summary>
+<p>Homedroid 是一款免费开源的安卓家用服务器应用。在旧安卓手机上安装一个 APK，即可运行 Jellyfin、文件存储、Web 应用等服务，并通过端口 8800 的浏览器管理它们。</p>
+</details>
+<details>
+<summary>Homedroid 需要 Root 或 Termux 吗？</summary>
+<p>不需要。Homedroid 作为普通安卓应用运行。它自带所需工具，并为需要 Alpine Linux 的应用使用 proot。无需 Root、Termux 或替换安卓 ROM。</p>
+</details>
+<details>
+<summary>Homedroid 会收集数据吗？</summary>
+<p>不会。Homedroid 没有分析、追踪、崩溃上报或账号，也不会把你、你的手机或你的文件发送到任何地方。只有你开启的功能才会联网，例如下载应用或模型、你自己的隧道、Tailscale 或动态 DNS，以及检查 GitHub 的公开版本列表。源代码开放，你可以核查每一次连接。 <a href="#privacy">了解更多隐私信息</a>.</p>
+</details>
+<details>
+<summary>哪些手机可以运行 Homedroid？</summary>
+<p>需要 Android 9 或更高版本。提供 arm64-v8a、armeabi-v7a、x86_64 的 APK，以及通用版。推荐 64 位手机；Immich 和本地 llama.cpp 模型需要 64 位。请为安装的应用和媒体留出存储空间。</p>
+</details>
+</div>
+</section>
+</main>
+<footer class="wrap">
+<div class="footer-top">
+<a class="brand" href="/">
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+<p>由以下作者制作 <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>献给还有工作可做的手机。</p>
+</div>
+<nav aria-label="页脚">
+<a href="/community/">社区</a>
+<a href="/guides/">使用指南</a>
+<a href="https://github.com/sudiptacmd/homedroid">GitHub 源码</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">1.0.0 发布说明</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0 许可证</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">第三方致谢</a>
+<a href="/dock/">Dock 模式</a>
+<a href="/mail/">邮件服务器</a>
+<a href="/macropads/">MacroPads</a>
+<a href="/compare/">手机与树莓派对比</a>
+<a href="/llms.txt">llms.txt</a>
+</nav>
+<p class="fine">最后更新 <time datetime="2026-12-07">2026 年 12 月 7 日</time> · 1.0.0 · 手机截图来自模拟器；控制台截图使用演示数据。</p>
+</footer>
+</body>
+</html>

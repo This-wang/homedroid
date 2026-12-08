@@ -262,13 +262,15 @@ test('version switcher handles fresh switch, world upgrade, and dangerous downgr
   assert.equal(downgradeCancelled.calls.length, 0);
 });
 
-test('all three locales carry matching Minecraft keys with Western digits only in Arabic', () => {
+test('all locales carry matching Minecraft keys with Western digits only in Arabic', () => {
   const {M} = setup();
   const en = M.minecraftServerCopy.en, pt = M.minecraftServerCopy['pt-BR'], ar = M.minecraftServerCopy.ar;
+  const zh = M.minecraftServerCopy['zh-CN'];
   assert.deepEqual(Object.keys(pt).sort(), Object.keys(en).sort());
   assert.deepEqual(Object.keys(ar).sort(), Object.keys(en).sort());
+  assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort());
   const untranslated = new Set(['edition']);
-  for (const [locale, copy] of [['pt-BR', pt], ['ar', ar]]) {
+  for (const [locale, copy] of [['pt-BR', pt], ['ar', ar], ['zh-CN', zh]]) {
     for (const [key, value] of Object.entries(copy)) {
       assert.ok(value && value.trim(), `${locale}.${key} is empty`);
       if (!untranslated.has(key)) assert.notEqual(value, en[key], `${locale}.${key} is still English`);

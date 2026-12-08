@@ -109,6 +109,42 @@ const shareCopy = {
     saveError: 'تعذّر فتح الملف الوجهة. اختر موقعًا آخر وحاول مجددًا.',
     progress: '{bytes} من {total} · {rate}/ث',
   },
+  'zh-CN': {
+    title: '直接分享',
+    lead: '在两台设备上打开此页面，然后选择要发送给谁。',
+    devices: '可用设备', thisDevice: '这台设备：{name}',
+    looking: '正在查找设备…', none: '请在此网络的另一台设备上打开“直接分享”。',
+    busyPeer: '{name} 正忙', choosePeer: '连接到 {name}', peerLeft: '该设备正忙或已离开，请重试。',
+    computer: '电脑 {code}', phone: '手机 {code}', tablet: '平板 {code}', browser: '浏览器 {code}',
+    lanHttp: '文件在传输过程中已加密。在此 HTTP 页面上无法验证设备身份，请仅在可信网络中使用。',
+    lanOnly: '请在局域网的两台设备上打开相同的“直接分享”地址。',
+    create: '创建邀请', join: '加入传输', disconnect: '断开连接', dashboard: '打开控制台',
+    inviteLabel: '一次性邀请链接', copy: '复制链接', copied: '邀请链接已复制。',
+    copyManually: '请选择并复制邀请链接。',
+    https: '请通过可信的 HTTPS 地址打开此页面。使用现有的 HTTPS 反向代理，或通过 Tailscale 启用控制台的私有 HTTPS 地址。',
+    unsupported: '此浏览器不支持直接文件传输，请使用较新的浏览器。',
+    signIn: '请先在此地址登录控制台，然后返回创建邀请。',
+    inviteReady: '请私下将此链接发送给另一台设备，链接将在五分钟后过期。',
+    inviteReceived: '接受此邀请即可连接到另一个浏览器。',
+    expired: '此邀请已过期或已被使用，请索取新链接。',
+    busy: '打开的邀请过多，请等待一个邀请过期后重试。',
+    connecting: '正在寻找设备之间的直连通道…',
+    connected: '已建立直连加密通道。', connectedTo: '已连接到 {name}。',
+    noPath: '无法建立直接连接，请确认两台设备在同一网络且能互相访问。',
+    closed: '连接已关闭。',
+    offline: '无法连接 Homedroid 完成配对，请尝试新的邀请。',
+    protocol: '传输被中断，请重新连接再试。',
+    sendTitle: '发送文件', receiveTitle: '收到的传输', choose: '选择文件', send: '发送',
+    batchName: '{count} 个文件', selectionLimit: '每次传输最多选择 {limit} 个文件。',
+    accept: '接受', decline: '拒绝', download: '下载 {name}',
+    awaiting: '等待另一台设备接受…', finishing: '等待另一台设备完成保存…',
+    sent: '另一台设备已接收。', declined: '另一台设备拒绝了传输。',
+    saved: '传输已保存。', ready: '传输已接收，可以下载。', clearDownloads: '清除下载记录',
+    downloadFirst: '保存完成后请清除之前的下载记录。',
+    tooLarge: '要接收超过 {limit} 的内容，请在支持磁盘存储的浏览器中通过可信 HTTPS 地址打开“直接分享”。',
+    saveError: '无法打开目标文件，请选择其他位置后重试。',
+    progress: '{bytes} / {total} · {rate}/秒',
+  },
 };
 
 const channelName = 'homedroid-direct-share-v1';
@@ -468,7 +504,9 @@ async function signalRequest(action, body = {}, {keepalive = false, signal} = {}
 }
 
 function directShare() {
-  const locale = /^pt(?:-|$)/i.test(navigator.language) ? 'pt-BR' : /^ar(?:-|$)/i.test(navigator.language) ? 'ar' : 'en';
+  const browser = navigator.language;
+  const locale = /^pt(?:-|$)/i.test(browser) ? 'pt-BR' : /^ar(?:-|$)/i.test(browser) ? 'ar' :
+    /^zh(?:-|$)/i.test(browser) && !/^zh-(?:tw|hk|mo|hant)(?:-|$)/i.test(browser) ? 'zh-CN' : 'en';
   const copy = (key, values = {}) => shareCopy[locale][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
   const number = new Intl.NumberFormat(locale, {maximumFractionDigits: 1, numberingSystem: 'latn'});
   const byId = id => document.getElementById(id);

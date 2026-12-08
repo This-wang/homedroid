@@ -1,4 +1,18 @@
 // Progressive enhancement: content and downloads work without JavaScript.
+// Dynamic copy follows the page language; English is the fallback for other routes.
+const SITE_COPY = {
+  en: {
+    yourOs: 'Your OS',
+    osNote: os => `Highlighted for ${ {linux:'Linux',windows:'Windows',macos:'macOS'}[os] }. Check your CPU architecture before downloading.`,
+    stars: n => `${n.toLocaleString()} stars`,
+  },
+  'zh-CN': {
+    yourOs: '你的系统',
+    osNote: os => `已为 ${ {linux:'Linux',windows:'Windows',macos:'macOS'}[os] } 高亮。下载前请确认 CPU 架构。`,
+    stars: n => `${n.toLocaleString()} 个星标`,
+  },
+};
+const siteCopy = SITE_COPY[document.documentElement.lang] || SITE_COPY.en;
 for (const gallery of document.querySelectorAll('[data-gallery]')) {
   const tabs = [...gallery.querySelectorAll('[data-tab]')];
   const panels = [...gallery.querySelectorAll('[data-panel]')];
@@ -48,10 +62,10 @@ const os = /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(platform) && nav
 if (os) {
   document.querySelectorAll(`[data-os="${os}"]`).forEach(a => {
     a.classList.add('detected');
-    a.querySelector('.os-hint').textContent = 'Your OS';
+    a.querySelector('.os-hint').textContent = siteCopy.yourOs;
   });
   const note = document.getElementById('os-note');
-  if (note) note.textContent = `Highlighted for ${ {linux:'Linux',windows:'Windows',macos:'macOS'}[os] }. Check your CPU architecture before downloading.`;
+  if (note) note.textContent = siteCopy.osNote(os);
 }
 // Media starts only on request, including for reduced-motion users.
 for (const video of document.querySelectorAll('video')) video.addEventListener('play', () => {
@@ -80,7 +94,7 @@ document.addEventListener('visibilitychange', () => {
     } catch { return; }
   }
   const text = n >= 1000 ? (n / 1000).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n);
-  slots.forEach(s => { s.textContent = text; s.hidden = false; s.title = `${n.toLocaleString()} stars`; });
+  slots.forEach(s => { s.textContent = text; s.hidden = false; s.title = siteCopy.stars(n); });
 })();
 
 // Language switcher: close the menu on outside click or Escape. Works without JS as a plain <details>.

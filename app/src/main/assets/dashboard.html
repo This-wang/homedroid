@@ -2387,6 +2387,7 @@ const localizedModules = {
     en: {name: 'Battery guard', description: 'For a phone that stays plugged in: switches a smart plug so the battery stays between two levels instead of sitting at 100%.', note: 'Checks the battery once a minute and sends one request when the plug has to switch.', open: 'Open', setUp: 'Set up'},
     'pt-BR': {name: 'Proteção da bateria', description: 'Para um telefone que fica sempre na tomada: liga e desliga uma tomada inteligente para a bateria ficar entre dois níveis, em vez de parada em 100%.', note: 'Verifica a bateria uma vez por minuto e envia uma requisição quando a tomada precisa alternar.', open: 'Abrir', setUp: 'Configurar'},
     ar: {name: 'حماية البطارية', description: 'لهاتف يبقى موصولًا بالشاحن دائمًا: تشغّل مقبسًا ذكيًا وتطفئه لتبقى البطارية بين مستويين بدل أن تبقى عند 100%.', note: 'تفحص البطارية مرة كل دقيقة وترسل طلبًا واحدًا عندما يجب أن يبدّل المقبس حالته.', open: 'فتح', setUp: 'إعداد'},
+    'zh-CN': {name: '电池守护', description: '适合一直插着电的手机：通过智能插座控制充电器，让电量保持在两个阈值之间，而不是长期停在 100%。', note: '每分钟检查一次电量，需要切换插座时发送一次请求。', open: '打开', setUp: '设置'},
   },
   audiobookshelf: {
     en: {
@@ -2407,21 +2408,30 @@ const localizedModules = {
       noticeSetup: 'الإعداد الأولي مطلوب — يبقى المنفذ 13378 مغلقًا حتى تُعدّ تسجيل دخول المسؤول في Homedroid.',
       noticeReady: 'تم إنشاء حساب المسؤول؛ أصبح Audiobookshelf متاحًا الآن على شبكتك.',
     },
+    'zh-CN': {
+      description: '在线播放有声书和播客，并在设备之间同步收听进度。',
+      note: '直接播放占用 CPU 很少；媒体库扫描和音频转换可能占用更多。',
+      noticeSetup: '需要首次设置 —— 在 Homedroid 中创建管理员登录前，端口 13378 保持关闭。',
+      noticeReady: '管理员账号已创建；现在可以通过局域网访问 Audiobookshelf。',
+    },
   },
   filex: {
     en: {description: 'Share files with links and file requests, manage accounts with per-folder access, and use WebDAV.', note: 'Indexing and thumbnail generation increase CPU use after large uploads.'},
     'pt-BR': {description: 'Compartilhe arquivos por links e solicitações, gerencie contas com acesso por pasta e use WebDAV.', note: 'A indexação e a criação de miniaturas aumentam o uso da CPU após envios grandes.'},
     ar: {description: 'شارك الملفات عبر الروابط والطلبات، وأدر الحسابات بصلاحيات لكل مجلد، واستخدم WebDAV.', note: 'تزداد حمولة المعالج أثناء الفهرسة وإنشاء الصور المصغّرة بعد رفع ملفات كبيرة.'},
+    'zh-CN': {description: '通过链接和文件请求分享文件，管理按文件夹授权的账户，并使用 WebDAV。', note: '大量上传后，建立索引和生成缩略图会增加 CPU 占用。'},
   },
   minecraft: {
     en: {description: 'Host a Minecraft Java Edition server with Paper. Pick a Paper version, accept the Minecraft EULA from the module card, turn it on, and join this phone on TCP port 25565 with a matching Java Edition client.', note: 'World generation raises CPU use. The Java heap is 1 GB by default; change it in the server settings.'},
     'pt-BR': {description: 'Hospede um servidor de Minecraft Java Edition com Paper. Escolha a versão do Paper, aceite o EULA do Minecraft no cartão do módulo, ligue-o e conecte-se a este telefone na porta TCP 25565 com um cliente Java Edition compatível.', note: 'A geração do mundo aumenta o uso da CPU. Por padrão, o heap do Java é de 1 GB; mude nas configurações do servidor.'},
     ar: {description: 'استضف خادم Minecraft Java Edition باستخدام Paper. اختر إصدار Paper، واقبل اتفاقية ترخيص Minecraft من بطاقة الوحدة، شغّله، واتصل بهذا الهاتف عبر منفذ TCP 25565 باستخدام عميل Java Edition متوافق.', note: 'يزداد استخدام المعالج عند إنشاء العوالم. ذاكرة كومة Java هي 1 GB افتراضيًا؛ ويمكن تغييرها من إعدادات الخادم.'},
+    'zh-CN': {description: '使用 Paper 搭建 Minecraft Java Edition 服务器。选择 Paper 版本，在模块卡片接受 Minecraft EULA，启用后使用兼容的 Java Edition 客户端通过 TCP 端口 25565 连接这台手机。', note: '生成世界会提高 CPU 占用。Java 堆内存默认为 1 GB，可在服务器设置中修改。'},
   },
   n8n: {
     en: {description: 'Visual workflow automation platform. Connect apps, webhooks, APIs and schedules with a drag-and-drop editor. Open with the initial login under Connection details and change that password after first sign-in.', note: 'About 400 MB idle; rises while running workflows and code nodes.'},
     'pt-BR': {description: 'Plataforma visual de automação de fluxos. Conecte apps, webhooks, APIs e agendamentos em um editor visual. Entre com o login inicial em Dados de conexão e troque a senha após o primeiro acesso.', note: 'Cerca de 400 MB ocioso; sobe ao executar fluxos e nós de código.'},
     ar: {description: 'منصة بصرية لأتمتة سير العمل. اربط التطبيقات والـ webhooks وواجهات API والجداول الزمنية عبر محرر السحب والإفلات. سجّل الدخول أول مرة بالبيانات الظاهرة في بيانات الاتصال وغيّر كلمة المرور بعدها.', note: 'نحو 400 MB في وضع الخمول؛ ويرتفع أثناء تشغيل التدفقات وعُقد البرمجة.'},
+    'zh-CN': {description: '可视化工作流自动化平台。通过拖放编辑器连接应用、Webhook、API 和定时任务。先在“连接信息”中使用初始登录信息，首次登录后请修改密码。', note: '空闲时约 400 MB；运行工作流和代码节点时会增加。'},
   },
 };
 const APP_LOGIN_COPY = {
@@ -2473,15 +2483,36 @@ const APP_LOGIN_COPY = {
     savedReady: name => `تم حفظ تسجيل دخول ${name} — جاري الفتح على شبكتك`,
     savedRestart: name => `تم حفظ تسجيل دخول ${name}؛ بانتظار إعادة التشغيل على الشبكة`,
   },
+  'zh-CN': {
+    button: '设置登录',
+    title: name => `设置 ${name} 登录`,
+    hintPort: (name, port) => `在创建登录信息前，端口 ${port} 保持关闭。在此创建管理员用户名和密码后，Homedroid 会自动在局域网开放 ${name}。`,
+    hintPlain: name => `为 ${name} 创建初始用户名和密码。`,
+    username: '用户名',
+    password: '密码',
+    confirm: '确认密码',
+    submit: '创建登录',
+    cancel: '取消',
+    errUser: '请输入用户名',
+    errPassLen: '密码至少 8 个字符',
+    errMismatch: '两次输入的密码不一致',
+    savedReady: name => `${name} 登录信息已保存 —— 正在局域网开放`,
+    savedRestart: name => `${name} 登录信息已保存；等待网络重启`,
+  },
 };
 const moduleConnectionCopy = {
   en: {mosquitto: 'MQTT broker for Home Assistant, Zigbee2MQTT and other smart home devices.', mosquittoNote: 'Memory use grows with connected devices and queued messages.', connection: 'Connection details', host: 'Host', port: 'Port', user: 'Username', password: 'Default password', failed: 'Connection details are unavailable', close: 'Close'},
   'pt-BR': {mosquitto: 'Broker MQTT para Home Assistant, Zigbee2MQTT e outros dispositivos de automação residencial.', mosquittoNote: 'O uso de memória aumenta com a quantidade de dispositivos conectados e mensagens na fila.', connection: 'Dados de conexão', host: 'Servidor', port: 'Porta', user: 'Usuário', password: 'Senha padrão', failed: 'Os dados de conexão não estão disponíveis', close: 'Fechar'},
   ar: {mosquitto: 'وسيط MQTT لأنظمة Home Assistant وZigbee2MQTT وأجهزة المنزل الذكي الأخرى.', mosquittoNote: 'يزداد استخدام الذاكرة مع عدد الأجهزة المتصلة والرسائل في قائمة الانتظار.', connection: 'بيانات الاتصال', host: 'الخادم', port: 'المنفذ', user: 'اسم المستخدم', password: 'كلمة المرور الافتراضية', failed: 'بيانات الاتصال غير متاحة', close: 'إغلاق'},
+  'zh-CN': {mosquitto: 'MQTT 消息代理，适用于 Home Assistant、Zigbee2MQTT 和其他智能家居设备。', mosquittoNote: '内存占用会随连接设备数和排队消息数增加。', connection: '连接信息', host: '主机', port: '端口', user: '用户名', password: '默认密码', failed: '无法获取连接信息', close: '关闭'},
 };
 function moduleConnectionLocale() {
   const language = typeof navigator !== 'undefined' ? navigator.language : '';
-  return /^pt(?:-|$)/i.test(language) ? 'pt-BR' : /^ar(?:-|$)/i.test(language) ? 'ar' : 'en';
+  if (/^pt(?:-|$)/i.test(language)) return 'pt-BR';
+  if (/^ar(?:-|$)/i.test(language)) return 'ar';
+  // Simplified Chinese browsers; Traditional Chinese keeps the English fallback for now.
+  if (/^zh(?:-|$)/i.test(language) && !/^zh-(?:tw|hk|mo|hant)(?:-|$)/i.test(language)) return 'zh-CN';
+  return 'en';
 }
 function appLoginText() {
   const locale = moduleConnectionLocale();
@@ -2603,6 +2634,36 @@ const minecraftServerCopy = {
     restartTitle: 'هل تريد إعادة تشغيل الخادم الآن؟',
     restartText: 'يحتفظ الخادم قيد التشغيل بالذاكرة وحد اللاعبين والاسم السابقين حتى يُعاد تشغيله. يمكن للاعبين الانضمام مجددًا بعد بضع ثوانٍ.',
     restartNow: 'إعادة التشغيل الآن', restarting: 'جاري إعادة تشغيل خادم Minecraft',
+  },
+  'zh-CN': {
+    eula: '查看并接受 EULA', settings: '服务器设置',
+    eulaTitle: '接受 Minecraft EULA',
+    eulaIntro: 'Paper 会作为你自己的 Minecraft 服务器运行，因此 Mojang 要求你先接受 Minecraft EULA。它规定了你可以运行的内容以及服务器数据的使用方式。',
+    eulaLink: '阅读 Minecraft EULA', eulaAgree: '我已阅读并接受 Minecraft EULA',
+    eulaTick: '请先勾选以接受 Minecraft EULA', eulaConfirm: '接受 EULA',
+    eulaDone: 'EULA 已接受：服务器将自动启动',
+    settingsTitle: 'Minecraft 服务器设置', joinTitle: '如何加入',
+    joinHint: '在 Minecraft: Java Edition 中打开“多人游戏”，再选择“添加服务器”。大家都通过你的局域网或 Tailscale 游玩。',
+    host: '主机', port: '端口', edition: 'Java Edition',
+    versionLabel: 'Paper 版本', installedTag: '已安装', switchBtn: '切换版本',
+    versionLoading: '正在从 PaperMC 加载 Paper 版本…',
+    versionHint: '可选择任意 Paper 版本（1.17.1+）；所需的 Java 17/21/25 会自动安装，世界和设置会保留。',
+    versionFailed: '离线：无法从 PaperMC 加载 Paper 版本。',
+    switchTitle: '切换 Paper 版本？',
+    switchText: 'Homedroid 会下载 Paper %1 和所需的 Java 运行环境，同时保留现有的世界和设置。',
+    downgradeTitle: '降级 Paper 版本？',
+    downgradeText: '在 Minecraft 文件夹中发现了现有世界。从 %1 降级到 %2 后，保存的世界可能无法正常使用。',
+    switchConfirm: '切换版本',
+    switching: '正在把 Minecraft 服务器切换到 Paper %1…',
+    memory: '服务器内存', memoryHint: 'Paper 可以使用的 Java 堆内存。内存越大，越适合多玩家和大型世界。',
+    players: '最大玩家数', onlineMode: '在线模式',
+    onlineHint: '只有使用正版 Microsoft 账号登录的玩家才能加入。请仅在可信网络中关闭此选项。',
+    name: '服务器名称', nameHint: '显示在多人游戏列表中，最多 59 个字符。',
+    save: '保存', cancel: '取消', saved: '服务器设置已保存', unchanged: '没有更改',
+    failed: '无法读取服务器设置',
+    restartTitle: '现在重启服务器？',
+    restartText: '正在运行的服务器会继续使用旧的内存、玩家上限和名称，直到重启为止。玩家可在几秒后重新加入。',
+    restartNow: '立即重启', restarting: '正在重启 Minecraft 服务器',
   },
 };
 function minecraftBaseVersion(stamp) {
@@ -5898,10 +5959,11 @@ const moduleSearchCopy = {
   en: {label: 'Search modules', empty: 'No matching modules'},
   'pt-BR': {label: 'Buscar módulos', empty: 'Nenhum módulo encontrado'},
   ar: {label: 'البحث في الوحدات', empty: 'لا توجد وحدات مطابقة'},
+  'zh-CN': {label: '搜索模块', empty: '没有匹配的模块'},
 };
 const moduleSearchLocale = moduleConnectionLocale();
 const moduleSearchText = moduleSearchCopy[moduleSearchLocale];
-const directShareLabel = {en: 'Direct Share', 'pt-BR': 'Compartilhamento direto', ar: 'المشاركة المباشرة'}[moduleSearchLocale];
+const directShareLabel = {en: 'Direct Share', 'pt-BR': 'Compartilhamento direto', ar: 'المشاركة المباشرة', 'zh-CN': '直接分享'}[moduleSearchLocale];
 const directShareLink = $('#directShareLink');
 directShareLink.lang = moduleSearchLocale;
 directShareLink.title = directShareLabel;
@@ -8033,6 +8095,48 @@ const batteryGuardCopy = {
     errOnUrl: 'يجب أن يكون عنوان «تشغيل» عنوان ويب، مثل {example}', errOffUrl: 'يجب أن يكون عنوان «إطفاء» عنوان ويب، مثل {example}',
     errAction: 'اختبر «تشغيل» أو «إطفاء».', errNoOn: 'احفظ عنوان «تشغيل» أولًا.', errNoOff: 'احفظ عنوان «إطفاء» أولًا.',
     errBusy: 'ما زال المقبس يردّ على طلب سابق. حاول مجددًا بعد لحظات.', errStopped: 'حماية البطارية لا تعمل. شغّل الخادم أولًا.',
+  },
+  'zh-CN': {
+    nav: '电池守护', title: '电池守护',
+    sub: '适合一直插着电的手机：通过智能插座控制充电器，让电量保持在两个阈值之间，而不是长期停在 100%。',
+    stOff: '已关闭', stNeedsSetup: '需要设置', stCharging: '充电中', stHolding: '使用电池', stWaiting: '切换中',
+    headline: '将电量保持在 {low}% 到 {high}% 之间', switchLabel: '开启电池守护',
+    sumNeedsSetup: '请在下方填写智能插座的两个网址以开始使用。',
+    sumCharging: '正在充电，当前 {level}%。电量达到 {high}% 时会关闭插座。',
+    sumHolding: '正在使用电池，当前 {level}%。电量降到 {low}% 时会重新打开插座。',
+    sumWaitingOff: '正在充电，当前 {level}%：正在请求插座断电。',
+    sumWaitingOn: '正在使用电池，当前 {level}%：正在请求插座通电。',
+    sumOff: '已关闭。当前电量 {level}%；不会切换插座。',
+    sumOffCharging: '已关闭。当前电量 {level}% 且正在充电；不会切换插座。',
+    lastOn: '上次请求：通电，时间 {time}。{result}', lastOff: '上次请求：断电，时间 {time}。{result}',
+    outAnswered: '插座返回 HTTP {status}。', outRefused: '插座返回 HTTP {status}，因此没有切换。',
+    outRedirect: '插座返回重定向（HTTP {status}），但不会跟随。请输入最终地址。',
+    outTimeout: '插座未在规定时间内响应。', outTls: '与插座的安全连接失败。', outUnreachable: '无法连接插座。',
+    plugTitle: '智能插座', plugHint: '控制充电器所在插座的两个网址。手机会向它们发送 {method} 请求。',
+    addrOn: '通电', addrOff: '断电', notSet: '未设置',
+    addrHidden: '只显示已保存网址的开头。其余部分可能包含令牌，因此保留在手机上。',
+    setUp: '设置', change: '更改', remove: '移除', testOn: '测试“通电”', testOff: '测试“断电”',
+    howTitle: '工作原理',
+    how1: 'Android 不 Root 无法自行停止充电，因此把充电器接入智能插座，由手机请求插座切换。',
+    how2: '服务器运行时，手机每分钟检查一次电量。正在充电且到达上限：请求插座断电。使用电池且降到下限：请求插座通电。',
+    how3: '任何具有本地网址的插座都可以使用。例如：', howHa: '两条 Webhook 自动化，使用 POST',
+    how4: '如果插座没有响应，手机会每两分钟重试一次，直到成功。插座断电后无法访问会让电池耗尽，因此优先选择局域网内的插座，而不是依赖互联网的插座。',
+    how5: '不会跟随重定向，除了你输入的两个网址外不会访问其他地址。',
+    toastOn: '电池守护已开启', toastOff: '电池守护已关闭', toastSaved: '已保存', toastRemoved: '地址已移除',
+    toastTestOn: '插座已接受“通电”', toastTestOff: '插座已接受“断电”',
+    askOffTitle: '现在关闭插座？', askOffText: '充电器将断电，手机会靠电池运行，直到插座重新通电。', askOffConfirm: '断电',
+    removeTitle: '移除插座地址？', removeText: '电池守护将关闭，两个地址都会从手机中删除。',
+    cancel: '取消', save: '保存',
+    dlgTitle: '智能插座和电量阈值', fOn: '插座通电地址', fOff: '插座断电地址',
+    fKeep: '留空可保留已保存的地址（{masked}）。',
+    fMethod: '请求方式', mGet: 'GET（Shelly、Tasmota）', mPost: 'POST（Home Assistant Webhook）',
+    fLow: '开始充电的电量（%）', fHigh: '停止充电的电量（%）', fHint: '30 和 80 适合一直插着电的手机。',
+    errLow: '开始充电电量需在 5% 到 90% 之间。', errHigh: '停止充电电量需在 20% 到 100% 之间。',
+    errGap: '两个阈值至少相差 {gap}%，避免插座每隔几分钟就切换一次。',
+    errMethod: '请求方式必须是 GET 或 POST。',
+    errOnUrl: '“通电”地址应为网址，例如 {example}', errOffUrl: '“断电”地址应为网址，例如 {example}',
+    errAction: '请测试“通电”或“断电”。', errNoOn: '请先保存“通电”地址。', errNoOff: '请先保存“断电”地址。',
+    errBusy: '插座仍在处理上一次请求，请稍后再试。', errStopped: '电池守护未运行，请先启动服务器。',
   },
 };
 /** Puts {name} values into a catalogue sentence. */

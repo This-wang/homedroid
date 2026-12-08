@@ -12,6 +12,7 @@ const EN = path.join(root, "app/src/main/res/values/strings.xml");
 const PT = path.join(root, "app/src/main/res/values-pt-rBR/strings.xml");
 const AR = path.join(root, "app/src/main/res/values-ar/strings.xml");
 const ZH_TW = path.join(root, "app/src/main/res/values-zh-rTW/strings.xml");
+const ZH_CN = path.join(root, "app/src/main/res/values-zh-rCN/strings.xml");
 
 function read(file) {
   return fs.readFileSync(file, "utf8");
@@ -130,6 +131,25 @@ test("Traditional Chinese plurals use the locale's single category", () => {
   assertPluralCatalog(catalog(read(EN)).plurals, catalog(read(ZH_TW)).plurals, "zh-TW");
 });
 
+test("Simplified Chinese translates every English string", () => {
+  const en = catalog(read(EN)).strings;
+  const zh = catalog(read(ZH_CN)).strings;
+  const missing = [...en.keys()].filter((k) => !zh.has(k));
+  const extra = [...zh.keys()].filter((k) => !en.has(k));
+  assert.deepEqual(missing, [], `missing zh-CN strings: ${missing.join(", ")}`);
+  assert.deepEqual(extra, [], `unknown zh-CN strings: ${extra.join(", ")}`);
+  for (const [key, body] of zh) {
+    assert.ok(body.trim().length > 0, `${key} is empty`);
+    assert.deepEqual(placeholders(body), placeholders(en.get(key)), `${key} changed its placeholders`);
+  }
+  // The two Chinese catalogues must stay distinct: simplified devices get Simplified Chinese.
+  assert.notDeepEqual([...zh.values()], [...catalog(read(ZH_TW)).strings.values()]);
+});
+
+test("Simplified Chinese plurals use the locale's single category", () => {
+  assertPluralCatalog(catalog(read(EN)).plurals, catalog(read(ZH_CN)).plurals, "zh-CN");
+});
+
 test("Arabic is laid out right to left with digits that can be typed elsewhere", () => {
   const manifest = read(path.join(root, "app/src/main/AndroidManifest.xml"));
   const core = read(path.join(root, "app/src/main/java/dev/homedroid/LocaleCore.kt"));
@@ -150,13 +170,15 @@ test("navigation uses the target activity as the selected tab identity", () => {
 test("language preference only offers shipped catalogues", () => {
   const core = read(path.join(root, "app/src/main/java/dev/homedroid/LocaleCore.kt"));
   const config = read(path.join(root, "app/src/main/java/dev/homedroid/Config.kt"));
-  assert.match(core, /val offered = listOf\(SYSTEM, ENGLISH, PORTUGUESE_BRAZIL, ARABIC, TRADITIONAL_CHINESE\)/);
+  assert.match(core, /val offered = listOf\(SYSTEM, ENGLISH, PORTUGUESE_BRAZIL, ARABIC, TRADITIONAL_CHINESE, SIMPLIFIED_CHINESE\)/);
   assert.match(core, /const val DEFAULT = ENGLISH/);
   assert.match(config, /prefs\.getString\("language", LocaleCore\.DEFAULT\)/);
   assert.ok(fs.existsSync(PT), "values-pt-rBR/strings.xml is missing");
   assert.ok(fs.existsSync(AR), "values-ar/strings.xml is missing");
   assert.ok(fs.existsSync(ZH_TW), "values-zh-rTW/strings.xml is missing");
+  assert.ok(fs.existsSync(ZH_CN), "values-zh-rCN/strings.xml is missing");
   assert.match(core, /const val TRADITIONAL_CHINESE = "zh-TW"/);
+  assert.match(core, /const val SIMPLIFIED_CHINESE = "zh-CN"/);
 });
 
 test("migrated screens carry no hardcoded UI text", () => {
@@ -202,6 +224,9 @@ test("website locale routes expose a scalable language selector", () => {
     ["site/pt-br/faq/index.html", 'lang="pt-BR"', 'href="/faq/"'],
     ["site/community/index.html", 'lang="en"', 'href="/pt-br/community/"'],
     ["site/pt-br/community/index.html", 'lang="pt-BR"', 'href="/community/"'],
+    ["site/zh-cn/index.html", 'lang="zh-CN"', 'href="/"'],
+    ["site/zh-cn/faq/index.html", 'lang="zh-CN"', 'href="/faq/"'],
+    ["site/zh-cn/community/index.html", 'lang="zh-CN"', 'href="/"'],
   ];
   for (const [file, language, alternate] of pages) {
     const html = read(path.join(root, file));
@@ -209,6 +234,18 @@ test("website locale routes expose a scalable language selector", () => {
     assert.match(html, /class="nav-language"/, `${file} has no language selector`);
     assert.ok(html.includes(alternate), `${file} does not link to its alternate locale`);
   }
+  // Every locale offers the same routes, including Simplified Chinese.
+  for (const file of ["site/index.html", "site/faq/index.html", "site/community/index.html",
+    "site/pt-br/index.html", "site/pt-br/faq/index.html", "site/pt-br/community/index.html"]) {
+    assert.match(read(path.join(root, file)), /href="\/zh-cn\/[^"]*" lang="zh-CN"/, `${file} has no Simplified Chinese route`);
+  }
+  for (const file of ["site/zh-cn/index.html", "site/zh-cn/faq/index.html", "site/zh-cn/community/index.html"]) {
+    assert.match(read(path.join(root, file)), /hreflang="zh-CN"/, `${file} has no hreflang tag`);
+    assert.match(read(path.join(root, file)), /lang="zh-CN" aria-current="page"/, `${file} has no active language option`);
+  }
+  const sitemap = read(path.join(root, "site/sitemap.xml"));
+  assert.match(sitemap, /\/zh-cn\/faq\//);
+  assert.match(sitemap, /\/zh-cn\/community\//);
   const englishFaq = read(path.join(root, "site/faq/index.html"));
   const portugueseFaq = read(path.join(root, "site/pt-br/faq/index.html"));
   assert.doesNotMatch(englishFaq, /Is Homedroid available in Portuguese/i);

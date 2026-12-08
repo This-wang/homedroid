@@ -442,6 +442,14 @@ test('pending loginSetup shows Set up login, hides Open on both LAN and loopback
   assert.match(ptCard, /a porta 13378 fica fechada/);
   assert.match(ptCard, /Configurar login/);
 
+  // zh-CN card copy follows the browser language as well
+  const zhCtx = makeCtx('zh-CN');
+  zhCtx.exports.setModules({job: {running: false}, core: [], apps: [absPending]});
+  const zhCard = zhCtx.exports.modCard(absPending);
+  assert.match(zhCard, /在线播放有声书和播客/);
+  assert.match(zhCard, /端口 13378 保持关闭/);
+  assert.match(zhCard, /设置登录/);
+
   const dlgSlice = script.slice(script.indexOf('function appLoginDialog(x)'), script.indexOf('async function setupAppLogin(b)'));
   const form = {
     innerHTML: '',
