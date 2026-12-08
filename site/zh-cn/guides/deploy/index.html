@@ -1,0 +1,291 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>如何在Android手机上部署GitHub网站 | Homedroid</title>
+
+<meta name="description" content="使用 Homedroid 在安卓手机上部署 GitHub 网站。设置构建命令、查看流水线并连接部署钩子。包含视频指南和文字步骤。">
+
+<link rel="canonical" href="https://homedroid.seltiv.com/zh-cn/guides/deploy/">
+
+<meta name="theme-color" content="#0a100f">
+
+<meta property="og:type" content="website">
+
+<meta property="og:site_name" content="Homedroid">
+
+<meta property="og:title" content="如何在Android手机上部署GitHub网站 | Homedroid">
+
+<meta property="og:description" content="使用 Homedroid 在安卓手机上部署 GitHub 网站。设置构建命令、查看流水线并连接部署钩子。包含视频指南和文字步骤。">
+
+<meta property="og:url" content="https://homedroid.seltiv.com/zh-cn/guides/deploy/">
+
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta property="og:image:width" content="1280">
+
+<meta property="og:image:height" content="640">
+
+<meta property="og:image:alt" content="Homedroid 1.0.0：一台运行家用服务器和 Web 控制台的旧安卓手机">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="如何在Android手机上部署GitHub网站 | Homedroid">
+
+<meta name="twitter:description" content="使用 Homedroid 在安卓手机上部署 GitHub 网站。设置构建命令、查看流水线并连接部署钩子。包含视频指南和文字步骤。">
+
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta name="twitter:image:alt" content="Homedroid 手机应用和 Web 控制台">
+
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+
+
+
+<link rel="stylesheet" href="/styles.css">
+
+<script src="/main.js" defer>
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to deploy a GitHub website on an Android phone",
+  "description": "Deploy a website from GitHub to an old Android phone with Homedroid. Enter the repository and build commands, follow the deployment log, then use a deploy hook to publish later pushes.",
+  "url": "https://homedroid.seltiv.com/guides/deploy/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/deploy/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Create the deployment",
+      "text": "Open Deployments → New deployment. Select From Git. Enter Name, Port, Repository URL and Branch.",
+      "url": "https://homedroid.seltiv.com/guides/deploy/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Set the runtime and commands",
+      "text": "Choose Runtime and enter the project’s Build command, Start command and Environment variables as needed. Select Create to start deployment.",
+      "url": "https://homedroid.seltiv.com/guides/deploy/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Save the one-time secrets",
+      "text": "Copy the Deploy token and GitHub webhook secret to a safe place when shown. They are shown once; you can replace them from the deployment’s Deploy hooks tab.",
+      "url": "https://homedroid.seltiv.com/guides/deploy/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Check the build and pipeline",
+      "text": "Open the deployment and follow its log. The Pipelines tab shows step results and output. Define any checks your project needs before relying on an automatic deployment.",
+      "url": "https://homedroid.seltiv.com/guides/deploy/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Connect GitHub pushes",
+      "text": "Open Deploy hooks to find the webhook address. In the GitHub repository, add a webhook with that URL, application/json, the saved webhook secret and push events. Pushes to the configured branch redeploy it.",
+      "url": "https://homedroid.seltiv.com/guides/deploy/#step-5"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Test a change",
+      "text": "Push a small change, watch the deployment finish, then open the site at its port or configured domain. For a CI script, the token-authenticated deploy hook with ?wait=1 waits for the result.",
+      "url": "https://homedroid.seltiv.com/guides/deploy/#step-6"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/deploy/#video",
+  "name": "Deploy a website or app from GitHub",
+  "description": "Point a deployment at a repository, watch the build pipeline, and redeploy on every push with a deploy hook.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-deploy.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-deploy.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/guides/deploy/#video"
+}
+</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/deploy/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/guides/deploy/">
+</head>
+
+<body>
+
+<a class="skip" href="#main">跳转到文章内容</a>
+
+<header class="header">
+
+<div class="nav wrap">
+
+<a class="brand" href="/zh-cn/" aria-label="Homedroid 主页">
+
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+
+<nav aria-label="主导航">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="/zh-cn/#features">特点</a>
+
+<a href="/zh-cn/#tour">界面导览</a>
+
+<a href="/zh-cn/desktop/">桌面</a>
+
+<a href="/zh-cn/faq/">常见问题FAQ</a>
+
+<details class="nav-language">
+<summary aria-label="语言：简体中文">简体中文</summary>
+<div class="nav-language-options">
+<a href="/guides/deploy/" lang="en">English</a>
+<a href="/zh-cn/guides/deploy/" lang="zh-CN" aria-current="page">简体中文</a>
+</div>
+</details>
+
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="在 GitHub 上给 Homedroid 加星"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"/></svg><span class="star-label">加星</span><span class="star-count" data-stars hidden></span></a>
+
+<a class="nav-download" href="/zh-cn/#download">获取 APK <span aria-hidden="true">↗</span>
+
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<article class="wrap article guide-article">
+
+<nav class="breadcrumb" aria-label="面包 屑"><a href="/zh-cn/">Homedroid</a><span>/</span><a href="/zh-cn/guides/">导向</a><span>/</span>从 GitHub 部署网站或应用</nav>
+
+<span class="eyebrow">视频指南 / 控制台</span>
+
+<h1>如何在安卓手机上部署 GitHub 网站</h1>
+
+<p class="lead">使用 Homedroid 将网站从 GitHub 部署到旧款安卓手机。输入代码仓库和构建命令，跟踪部署日志，然后使用部署钩子发布后续推送。</p>
+
+<figure class="guide-video" id="video">
+
+<video controls playsinline preload="none" poster="/media/guide-deploy.webp" width="1280" height="800" aria-label="从 GitHub 部署网站或应用">
+
+<source src="/media/guide-deploy.webm" type="video/webm">
+
+<p><a href="/media/guide-deploy.webm">下载设置视频</a>，或按照以下书面步骤操作。</p>
+
+</video>
+
+<figcaption>仪表板设置 · 静音屏幕录制 · 演示数据。以下步骤说明了具体操作。</figcaption>
+
+</figure>
+
+<h2>开始之前</h2>
+
+<ul><li>一台正在运行的 Homedroid 服务器、互联网接入以及一个使用受支持运行时构建的代码仓库。</li><li>1024 或以上的空闲端口。对于 CI 或 GitHub Webhook，Runner 或 GitHub 必须能够通过您设置的访问路由访问手机。</li></ul>
+
+<h2>如何在安卓手机上部署 GitHub 网站：分步指南</h2>
+
+<ol class="guide-steps">
+
+<li id="step-1"><h3>创建部署</h3><p>打开“部署 → 新建部署”。选择“从 Git”。输入名称、端口、仓库 URL 和分支。</p></li>
+
+<li id="step-2"><h3>设置运行时和命令</h3><p>选择“运行时”，然后根据需要输入项目的“构建命令”、“启动命令”和“环境变量”。选择“创建”以开始部署。</p></li>
+
+<li id="step-3"><h3>保存一次性密钥</h3><p>显示部署令牌和 GitHub Webhook 密钥时，请将其复制到安全的位置。它们仅显示一次；您可以从部署的“部署钩子”选项卡中替换它们。</p></li>
+
+<li id="step-4"><h3>检查构建和管道</h3><p>打开部署并查看日志。“流水线”标签页显示步骤结果和输出。在依赖自动部署前，请定义项目需要的检查。</p></li>
+
+<li id="step-5"><h3>关联 GitHub 推送</h3><p>打开“部署钩子”找到 Webhook 地址。在 GitHub 仓库中添加 Webhook，使用该 URL、application/json、保存的 Webhook 密钥和 push 事件。推送到配置的分支会重新部署。</p></li>
+
+<li id="step-6"><h3>测试更改</h3><p>推送一个小改动，观察部署完成，然后通过端口或配置的域名打开站点。对于 CI 脚本，带 ?wait=1 的令牌认证部署钩子会等待结果。</p></li>
+
+</ol>
+
+<h2>典型内存与 CPU</h2>
+
+<p>这些是 Homedroid 根据模块资源数据显示的估算值。内存是进程常驻内存；CPU 描述繁忙时的占用。实际占用取决于手机和工作负载。</p>
+
+<div class="table-scroll"><table class="needs"><caption>典型运行资源，不是下载或磁盘大小</caption><thead><tr><th scope="col">模块</th><th scope="col">内存</th><th scope="col">CPU</th><th scope="col">影响因素</th></tr></thead><tbody><tr><th scope="row">网站托管</th><td>40–60 MB</td><td><span class="cpu low">低</span></td><td>随着您网站的流量增长而增长。</td></tr></tbody></table></div>
+
+<h2>须知事项和故障排除</h2>
+
+<ul><li>下面的网站托管估算仅涵盖 Web 服务器；构建工具和运行中的应用还需要额外的内存和 CPU。</li><li>如果某个管道步骤失败，则会停止部署并使上一个版本继续运行。在重试之前，请检查失败步骤的输出。</li><li>“分支更改时重新部署”每五分钟轮询一次；GitHub Webhook 是独立触发器。私有 Tailscale 访问适用于已连接的 CI Runner，但 GitHub Webhook 需要可公开访问的端点。</li></ul>
+
+<p><a href="https://github.com/sudiptacmd/homedroid/blob/main/docs/guides/deploy-hooks.md">阅读 GitHub 上的文字指南</a> 了解更多。</p>
+
+<aside class="article-cta"><h2>相关指南</h2><ul><li><a href="/zh-cn/guides/domains/">使用自己的域名</a></li>
+
+<li><a href="/zh-cn/guides/remote-access/">随时随地访问服务器</a></li>
+
+<li><a href="/zh-cn/guides/alpine-packages/">使用 APK 安装其他 Linux 软件</a></li></ul><a href="/zh-cn/guides/">  视频指南  </a></aside>
+
+</article>
+
+</main>
+
+<footer class="wrap">
+
+<div class="footer-top">
+
+<a class="brand" href="/zh-cn/">
+
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+
+<p>建造者： <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>适用于仍有工作要完成的手机。</p>
+
+</div>
+
+<nav aria-label="页脚">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="https://github.com/sudiptacmd/homedroid">GitHub 源码</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">更新说明</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0 许可证</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">第三方致谢</a>
+
+<a href="/zh-cn/dock/">扩展坞模式</a>
+
+<a href="/zh-cn/mail/">邮件服务器</a>
+
+<a href="/zh-cn/macropads/">宏按键</a>
+
+<a href="/zh-cn/compare/">手机与树莓派对比</a>
+
+<a href="/llms.txt">llms.txt</a>
+
+</nav>
+
+<p class="fine">上次更新时间 <time datetime="2026-12-07">12月7日</time> · 1.0.0 · 手机截图来自模拟器；控制台截图使用演示数据。</p>
+
+</footer>
+
+</body>
+
+</html>
+

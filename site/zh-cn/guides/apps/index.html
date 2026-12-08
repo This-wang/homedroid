@@ -1,0 +1,283 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>如何在 Android 上安装 Jellyfin 和其他服务器应用 | Homedroid</title>
+
+<meta name="description" content="使用 Homedroid 在 Android 上安装 Jellyfin 和其他服务器应用。查看内存和 CPU 需求，选择媒体存储位置，并从控制台管理应用。">
+
+<link rel="canonical" href="https://homedroid.seltiv.com/zh-cn/guides/apps/">
+
+<meta name="theme-color" content="#0a100f">
+
+<meta property="og:type" content="website">
+
+<meta property="og:site_name" content="Homedroid">
+
+<meta property="og:title" content="如何在 Android 上安装 Jellyfin 和其他服务器应用 | Homedroid">
+
+<meta property="og:description" content="使用 Homedroid 在 Android 上安装 Jellyfin 和其他服务器应用。查看内存和 CPU 需求，选择媒体存储位置，并从控制台管理应用。">
+
+<meta property="og:url" content="https://homedroid.seltiv.com/zh-cn/guides/apps/">
+
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta property="og:image:width" content="1280">
+
+<meta property="og:image:height" content="640">
+
+<meta property="og:image:alt" content="Homedroid 1.0.0：一台运行家用服务器和 Web 控制台的旧安卓手机">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="如何在 Android 上安装 Jellyfin 和其他服务器应用 | Homedroid">
+
+<meta name="twitter:description" content="使用 Homedroid 在 Android 上安装 Jellyfin 和其他服务器应用。查看内存和 CPU 需求，选择媒体存储位置，并从控制台管理应用。">
+
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta name="twitter:image:alt" content="Homedroid 手机应用和 Web 控制台">
+
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+
+
+
+<link rel="stylesheet" href="/styles.css">
+
+<script src="/main.js" defer>
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to install Jellyfin and other server apps on Android",
+  "description": "Install Jellyfin and other server apps on an old Android phone from Homedroid’s Modules page. Check the memory estimate first, then choose where the app’s media lives.",
+  "url": "https://homedroid.seltiv.com/guides/apps/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/apps/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Choose an app in Modules",
+      "text": "Open Modules. Each card shows the app’s state, port and typical memory and CPU use. Jellyfin is a useful first choice for a media library.",
+      "url": "https://homedroid.seltiv.com/guides/apps/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Install and open it",
+      "text": "Select Install on the app’s card. Wait for it to show running, then select Open. Finish the app’s own first-run setup and create its login.",
+      "url": "https://homedroid.seltiv.com/guides/apps/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Choose the library location on the phone",
+      "text": "Use the app’s storage location picker in the phone app to select internal storage, a microSD card or a USB drive. Follow the picker’s explanation of what moves and the permissions it needs.",
+      "url": "https://homedroid.seltiv.com/guides/apps/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Check the location and add files",
+      "text": "Back in the dashboard, check the storage location shown on the module card. Open Files to upload media to that location. Jellyfin and qBittorrent share the Media folder.",
+      "url": "https://homedroid.seltiv.com/guides/apps/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Manage the app",
+      "text": "Use the card’s switch to turn the app off or on. Use Update when a newer app version is supplied by Homedroid. Clear data and Remove are destructive; read their confirmation before proceeding.",
+      "url": "https://homedroid.seltiv.com/guides/apps/#step-5"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/apps/#video",
+  "name": "Install apps and choose where their data lives",
+  "description": "Install Jellyfin or any app from the library, see what it needs in memory and CPU, and move its library to an SD card or USB drive.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-apps.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-apps.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/guides/apps/#video"
+}
+</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/apps/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/guides/apps/">
+</head>
+
+<body>
+
+<a class="skip" href="#main">跳转到文章内容</a>
+
+<header class="header">
+
+<div class="nav wrap">
+
+<a class="brand" href="/zh-cn/" aria-label="Homedroid 主页">
+
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+
+<nav aria-label="主导航">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="/zh-cn/#features">特点</a>
+
+<a href="/zh-cn/#tour">界面导览</a>
+
+<a href="/zh-cn/desktop/">桌面</a>
+
+<a href="/zh-cn/faq/">常见问题FAQ</a>
+
+<details class="nav-language">
+<summary aria-label="语言：简体中文">简体中文</summary>
+<div class="nav-language-options">
+<a href="/guides/apps/" lang="en">English</a>
+<a href="/zh-cn/guides/apps/" lang="zh-CN" aria-current="page">简体中文</a>
+</div>
+</details>
+
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="在 GitHub 上给 Homedroid 加星"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"/></svg><span class="star-label">加星</span><span class="star-count" data-stars hidden></span></a>
+
+<a class="nav-download" href="/zh-cn/#download">获取 APK <span aria-hidden="true">↗</span>
+
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<article class="wrap article guide-article">
+
+<nav class="breadcrumb" aria-label="面包 屑"><a href="/zh-cn/">Homedroid</a><span>/</span><a href="/zh-cn/guides/">导向</a><span>/</span>安装应用程序并选择其数据的存储位置</nav>
+
+<span class="eyebrow">视频指南 / 控制台</span>
+
+<h1>如何在 Android 上安装 Jellyfin 和其他服务器应用</h1>
+
+<p class="lead">从 Homedroid 的“模块”页面，在旧款安卓手机上安装 Jellyfin 和其他服务器应用。请先查看内存估算，然后选择应用程序媒体的存储位置。</p>
+
+<figure class="guide-video" id="video">
+
+<video controls playsinline preload="none" poster="/media/guide-apps.webp" width="1280" height="800" aria-label="安装应用程序并选择其数据的存储位置">
+
+<source src="/media/guide-apps.webm" type="video/webm">
+
+<p><a href="/media/guide-apps.webm">下载设置视频</a>，或按照以下书面步骤操作。</p>
+
+</video>
+
+<figcaption>仪表板设置 · 静音屏幕录制 · 演示数据。以下步骤说明了具体操作。</figcaption>
+
+</figure>
+
+<h2>开始之前</h2>
+
+<ul><li>正在运行的Homedroid服务器和仪表板登录。</li><li>需要空间存放应用下载和媒体库。可移动存储可连接支持的 USB OTG 驱动器或插入 microSD 卡。</li></ul>
+
+<h2>如何在 Android 上安装 Jellyfin 和其他服务器应用：分步指南</h2>
+
+<ol class="guide-steps">
+
+<li id="step-1"><h3>在“模块”中选择一个应用</h3><p>打开“模块”。每张卡片显示应用状态、端口以及典型内存和 CPU 占用。Jellyfin 是媒体库的不错起点。</p></li>
+
+<li id="step-2"><h3>安装并打开</h3><p>在应用卡片上选择“安装”。等待显示“运行中”，然后选择“打开”。完成应用自己的首次设置并创建登录。</p></li>
+
+<li id="step-3"><h3>在手机上选择库的位置</h3><p>在手机应用中使用存储位置选择器，选择内部存储、microSD 卡或 USB 驱动器。按照选择器的说明了解会移动哪些内容以及需要哪些权限。</p></li>
+
+<li id="step-4"><h3>检查位置并添加文件</h3><p>返回仪表板，查看模块卡上显示的存储位置。打开“文件”，将媒体上传到该位置。Jellyfin 和 qBittorrent 共享“媒体”文件夹。</p></li>
+
+<li id="step-5"><h3>管理应用</h3><p>使用卡片上的开关关闭或开启应用。Homedroid 提供新版本时使用“更新”。“清除数据”和“移除”具有破坏性；继续前请阅读确认提示。</p></li>
+
+</ol>
+
+<h2>典型内存与 CPU</h2>
+
+<p>这些是 Homedroid 根据模块资源数据显示的估算值。内存是进程常驻内存；CPU 描述繁忙时的占用。实际占用取决于手机和工作负载。</p>
+
+<div class="table-scroll"><table class="needs"><caption>典型运行资源，不是下载或磁盘大小</caption><thead><tr><th scope="col">模块</th><th scope="col">内存</th><th scope="col">CPU</th><th scope="col">影响因素</th></tr></thead><tbody><tr><th scope="row">Jellyfin</th><td>200–450 MB</td><td><span class="cpu high">高</span></td><td>当您的设备按原样播放文件时，为浅色。转换视频时，会在软件中对其进行解码，并且可以使用每个核心。</td></tr><tr><th scope="row">qBittorrent</th><td>40–150 MB</td><td><span class="cpu medium">中</span></td><td>随着活动种子数量的增加而增加。正在检查已完成的下载，请稍候。</td></tr></tbody></table></div>
+
+<h2>须知事项和故障排除</h2>
+
+<ul><li>控制台会显示媒体库位置；本指南使用手机的选择器更改它。媒体移到可移动存储时，设置和数据库通常仍保留在内部存储。</li><li>FAT32 无法存储超过 4 GB 的文件。在 Android 10 上，卸载 Homedroid 时，可移动存储设备上归属应用程序的文件夹将被删除。</li><li>如果驱动器消失，受影响的应用程序将等待驱动器。请先重新连接驱动器，然后再对应用程序本身进行故障排除。</li></ul>
+
+<p><a href="https://github.com/sudiptacmd/homedroid/blob/main/README.md#usb-drives-and-sd-cards-as-a-nas">阅读 GitHub 上的文字指南</a> 了解更多。</p>
+
+<aside class="article-cta"><h2>相关指南</h2><ul><li><a href="/zh-cn/guides/media-automation/">使用 Radarr、Sonarr 和 Jellyseerr 自动化电影和电视节目</a></li>
+
+<li><a href="/zh-cn/guides/files/">把手机当作 NAS</a></li>
+
+<li><a href="/zh-cn/guides/alpine-packages/">使用 APK 安装其他 Linux 软件</a></li></ul><a href="/zh-cn/guides/">  视频指南  </a></aside>
+
+</article>
+
+</main>
+
+<footer class="wrap">
+
+<div class="footer-top">
+
+<a class="brand" href="/zh-cn/">
+
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+
+<p>建造者： <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>适用于仍有工作要完成的手机。</p>
+
+</div>
+
+<nav aria-label="页脚">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="https://github.com/sudiptacmd/homedroid">GitHub 源码</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">更新说明</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0 许可证</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">第三方致谢</a>
+
+<a href="/zh-cn/dock/">扩展坞模式</a>
+
+<a href="/zh-cn/mail/">邮件服务器</a>
+
+<a href="/zh-cn/macropads/">宏按键</a>
+
+<a href="/zh-cn/compare/">手机与树莓派对比</a>
+
+<a href="/llms.txt">llms.txt</a>
+
+</nav>
+
+<p class="fine">上次更新时间 <time datetime="2026-12-07">12月7日</time> · 1.0.0 · 手机截图来自模拟器；控制台截图使用演示数据。</p>
+
+</footer>
+
+</body>
+
+</html>
+

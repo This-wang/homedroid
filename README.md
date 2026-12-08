@@ -13,7 +13,7 @@
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3ddc84)
 ![No root](https://img.shields.io/badge/root-not%20needed-00e5ff)
 
-**[English](README.md) | [العربية](README.ar.md) | [繁體中文（台灣）](README.zh-TW.md)**
+**[English](README.md) | [العربية](README.ar.md) | [繁體中文（台灣）](README.zh-TW.md) | [简体中文](README.zh-CN.md)**
 
 **[Website](https://homedroid.seltiv.com/) · [Video guides](https://homedroid.seltiv.com/guides/) · [Download 1.0.0](https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0) · [Desktop companion](#homedroid-desktop) · [Send feedback](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
 
@@ -250,14 +250,12 @@ interface with a PIN or biometrics.
 **Languages.** The phone app starts in English. Its Overview, Settings, shared chrome and app-lock
 screens are also available in Brazilian Portuguese, Arabic, Traditional Chinese (Taiwan) and Simplified Chinese (Mainland).
 Arabic uses a right-to-left layout. Choose **Settings → Language** to switch languages or follow
-the phone. English is the source catalogue and fallback. Direct Share, module search, selected module dialogs and the
-Battery guard page follow the browser language in English, Brazilian Portuguese, Arabic and Simplified Chinese.
-The Homedroid Desktop control page is available in English and Simplified Chinese. Most of
-the dashboard, app library, widget content and in-app help remain in English. The website has
-English, Brazilian Portuguese and Simplified Chinese routes; the [Traditional Chinese README](README.zh-TW.md) covers
-the shipped phone-app translation and its current limits.
-The website homepage, FAQ, and community gallery are available in English,
-Brazilian Portuguese and Simplified Chinese through the language selector.
+the phone. English is the source catalogue and fallback. Direct Share, the full web dashboard,
+the Battery guard page and the Homedroid Desktop control page follow the browser language in
+English, Brazilian Portuguese, Arabic and Simplified Chinese; the desktop page ships English and
+Simplified Chinese. The public website has complete English, Brazilian Portuguese and Simplified
+Chinese routes, including every guide page. The [Traditional Chinese README](README.zh-TW.md) and
+[Simplified Chinese README](README.zh-CN.md) document the shipped translations.
 Coverage and the translation rules are in [docs/i18n.md](docs/i18n.md).
 
 The dashboard ships inside the APK, so it works on your LAN without internet access. Pick

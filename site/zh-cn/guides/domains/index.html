@@ -1,0 +1,281 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>如何将自定义域名与 Android 家庭服务器配合使用 | Homedroid</title>
+
+<meta name="description" content="在安卓家用服务器上使用自定义域名。设置路由、验证主机名、保持动态 DNS 更新，并检查 Homedroid 防火墙规则。">
+
+<link rel="canonical" href="https://homedroid.seltiv.com/zh-cn/guides/domains/">
+
+<meta name="theme-color" content="#0a100f">
+
+<meta property="og:type" content="website">
+
+<meta property="og:site_name" content="Homedroid">
+
+<meta property="og:title" content="如何将自定义域名与 Android 家庭服务器配合使用 | Homedroid">
+
+<meta property="og:description" content="在安卓家用服务器上使用自定义域名。设置路由、验证主机名、保持动态 DNS 更新，并检查 Homedroid 防火墙规则。">
+
+<meta property="og:url" content="https://homedroid.seltiv.com/zh-cn/guides/domains/">
+
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta property="og:image:width" content="1280">
+
+<meta property="og:image:height" content="640">
+
+<meta property="og:image:alt" content="Homedroid 1.0.0：一台运行家用服务器和 Web 控制台的旧安卓手机">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="如何将自定义域名与 Android 家庭服务器配合使用 | Homedroid">
+
+<meta name="twitter:description" content="在安卓家用服务器上使用自定义域名。设置路由、验证主机名、保持动态 DNS 更新，并检查 Homedroid 防火墙规则。">
+
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta name="twitter:image:alt" content="Homedroid 手机应用和 Web 控制台">
+
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+
+
+
+<link rel="stylesheet" href="/styles.css">
+
+<script src="/main.js" defer>
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use a custom domain with an Android home server",
+  "description": "Point your own domain at a website on your Android home server. Homedroid’s Domains page routes names to apps or deployments and checks that the name reaches the phone; Dynamic DNS and Firewall handle address updates and access rules.",
+  "url": "https://homedroid.seltiv.com/guides/domains/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/domains/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Choose how the name reaches the phone",
+      "text": "For Cloudflare Tunnel, enable it and add your hostname with service http://localhost:8080. For direct access, point an A record at your public IP and forward router port 80 to phone port 8080.",
+      "url": "https://homedroid.seltiv.com/guides/domains/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Add the domain",
+      "text": "Open Domains → Add a domain. Enter the full Domain, such as blog.example.com. Under Send visitors to, choose the deployment, app, folder or port, then select Add domain.",
+      "url": "https://homedroid.seltiv.com/guides/domains/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Verify the route",
+      "text": "Select Verify on the domain card and follow the verification dialog, then Check now. If it fails, check the DNS or tunnel route and the selected destination before trying again.",
+      "url": "https://homedroid.seltiv.com/guides/domains/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Keep a changing public IP current",
+      "text": "If using direct DNS with a changing address, open Dynamic DNS and add a DuckDNS or Cloudflare entry. Enter the domain or record and the provider token. Check its update result.",
+      "url": "https://homedroid.seltiv.com/guides/domains/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Set access rules if needed",
+      "text": "In Firewall, add Allow or Deny rules for the intended addresses and scope. Test an address before saving. Keep your own dashboard address allowed; the page flags rules that would lock you out.",
+      "url": "https://homedroid.seltiv.com/guides/domains/#step-5"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/domains/#video",
+  "name": "Use your own domain",
+  "description": "Add a domain and prove you own it, keep dynamic DNS up to date, and limit who can reach your sites with the firewall.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-domains.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-domains.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/guides/domains/#video"
+}
+</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/domains/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/guides/domains/">
+</head>
+
+<body>
+
+<a class="skip" href="#main">跳转到文章内容</a>
+
+<header class="header">
+
+<div class="nav wrap">
+
+<a class="brand" href="/zh-cn/" aria-label="Homedroid 主页">
+
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+
+<nav aria-label="主导航">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="/zh-cn/#features">特点</a>
+
+<a href="/zh-cn/#tour">界面导览</a>
+
+<a href="/zh-cn/desktop/">桌面</a>
+
+<a href="/zh-cn/faq/">常见问题FAQ</a>
+
+<details class="nav-language">
+<summary aria-label="语言：简体中文">简体中文</summary>
+<div class="nav-language-options">
+<a href="/guides/domains/" lang="en">English</a>
+<a href="/zh-cn/guides/domains/" lang="zh-CN" aria-current="page">简体中文</a>
+</div>
+</details>
+
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="在 GitHub 上给 Homedroid 加星"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"/></svg><span class="star-label">加星</span><span class="star-count" data-stars hidden></span></a>
+
+<a class="nav-download" href="/zh-cn/#download">获取 APK <span aria-hidden="true">↗</span>
+
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<article class="wrap article guide-article">
+
+<nav class="breadcrumb" aria-label="面包 屑"><a href="/zh-cn/">Homedroid</a><span>/</span><a href="/zh-cn/guides/">导向</a><span>/</span>使用自己的域名</nav>
+
+<span class="eyebrow">视频指南 / 控制台</span>
+
+<h1>如何在 Android 家庭服务器上使用自定义域名</h1>
+
+<p class="lead">将自己的域名指向安卓家用服务器上的网站。Homedroid 的“域名”页面将名称路由到应用或部署，并检查名称是否能到达手机；“动态 DNS”和“防火墙”处理地址更新和访问规则。</p>
+
+<figure class="guide-video" id="video">
+
+<video controls playsinline preload="none" poster="/media/guide-domains.webp" width="1280" height="800" aria-label="使用自己的域名">
+
+<source src="/media/guide-domains.webm" type="video/webm">
+
+<p><a href="/media/guide-domains.webm">下载设置视频</a>，或按照以下书面步骤操作。</p>
+
+</video>
+
+<figcaption>仪表板设置 · 静音屏幕录制 · 演示数据。以下步骤说明了具体操作。</figcaption>
+
+</figure>
+
+<h2>开始之前</h2>
+
+<ul><li>一个您可以编辑其 DNS 的域名、一个正在运行的 Homedroid 服务器以及一个要提供服务的应用、部署或文件夹。</li><li>在“模块”中启用网站托管。使用 Cloudflare Tunnel 获得无需端口转发的公网 HTTPS，或配置直接 DNS 和路由器转发。</li></ul>
+
+<h2>如何在 Android 家庭服务器上使用自定义域名：分步指南</h2>
+
+<ol class="guide-steps">
+
+<li id="step-1"><h3>选择姓名在手机上显示的格式</h3><p>对于 Cloudflare Tunnel，请启用它，并使用服务 http://localhost:8080 添加您的主机名。要直接访问，请将 A 记录指向您的公用 IP，并将路由器端口 80 转发到手机端口 8080。</p></li>
+
+<li id="step-2"><h3>添加域名</h3><p>打开“域名 → 添加域名”。输入完整域名，例如 blog.example.com。在“将访客发送到”下选择部署、应用、文件夹或端口，然后选择“添加域名”。</p></li>
+
+<li id="step-3"><h3>验证路由</h3><p>在域名卡片上选择“验证”，按验证对话框操作，然后选择“立即检查”。如果失败，请检查 DNS 或隧道路由以及所选目标，再重试。</p></li>
+
+<li id="step-4"><h3>使不断变化的公用 IP 保持最新</h3><p>如果使用具有可变地址的直接 DNS，请打开“动态 DNS”，然后添加 DuckDNS 或 Cloudflare 条目。输入域名或记录以及提供商令牌。检查其更新结果。</p></li>
+
+<li id="step-5"><h3>如需要，设置访问规则</h3><p>在防火墙中，为目标地址和范围添加允许或拒绝规则。在保存之前测试地址。请保持允许您自己的仪表板地址；该页面会标记会导致您被锁定的规则。</p></li>
+
+</ol>
+
+<h2>典型内存与 CPU</h2>
+
+<p>这些是 Homedroid 根据模块资源数据显示的估算值。内存是进程常驻内存；CPU 描述繁忙时的占用。实际占用取决于手机和工作负载。</p>
+
+<div class="table-scroll"><table class="needs"><caption>典型运行资源，不是下载或磁盘大小</caption><thead><tr><th scope="col">模块</th><th scope="col">内存</th><th scope="col">CPU</th><th scope="col">影响因素</th></tr></thead><tbody><tr><th scope="row">网站托管</th><td>40–60 MB</td><td><span class="cpu low">低</span></td><td>随着您网站的流量增长而增长。</td></tr><tr><th scope="row">Cloudflare Tunnel</th><td>30–60 MB</td><td><span class="cpu low">低</span></td><td>随着所承载的流量而增长。</td></tr></tbody></table></div>
+
+<h2>须知事项和故障排除</h2>
+
+<ul><li>直接转发到端口8080，通过HTTP连接到电话。对于HTTPS，请使用隧道或单独的TLS端点。</li><li>动态 DNS 不会移除 CGNAT 或打开被阻止的端口。当入站连接无法到达家庭网络时，隧道是一种替代方案。</li><li>防火墙规则适用于仪表板和Caddy网站，而非所有Android流量。在手机上运行的隧道始终是允许的，因此请使用 Cloudflare Access 来限制通过该隧道访问的访客。验证检查域名是否到达手机。</li></ul>
+
+<aside class="article-cta"><h2>相关指南</h2><ul><li><a href="/zh-cn/guides/deploy/">从 GitHub 部署网站或应用</a></li>
+
+<li><a href="/zh-cn/guides/remote-access/">随时随地访问服务器</a></li>
+
+<li><a href="/zh-cn/guides/mail/">运行自己的邮件服务器</a></li></ul><a href="/zh-cn/guides/">  视频指南  </a></aside>
+
+</article>
+
+</main>
+
+<footer class="wrap">
+
+<div class="footer-top">
+
+<a class="brand" href="/zh-cn/">
+
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+
+<p>建造者： <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>适用于仍有工作要完成的手机。</p>
+
+</div>
+
+<nav aria-label="页脚">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="https://github.com/sudiptacmd/homedroid">GitHub 源码</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">更新说明</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0 许可证</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">第三方致谢</a>
+
+<a href="/zh-cn/dock/">扩展坞模式</a>
+
+<a href="/zh-cn/mail/">邮件服务器</a>
+
+<a href="/zh-cn/macropads/">宏按键</a>
+
+<a href="/zh-cn/compare/">手机与树莓派对比</a>
+
+<a href="/llms.txt">llms.txt</a>
+
+</nav>
+
+<p class="fine">上次更新时间 <time datetime="2026-12-07">12月7日</time> · 1.0.0 · 手机截图来自模拟器；控制台截图使用演示数据。</p>
+
+</footer>
+
+</body>
+
+</html>
+

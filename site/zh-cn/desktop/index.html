@@ -1,0 +1,399 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>在 Linux、Windows 或 macOS 上把安卓手机用作摄像头 | Homedroid</title>
+
+<meta name="description" content="使用 Homedroid Desktop 在 Linux、Windows 或 macOS 上把安卓手机用作摄像头。包含 Linux v4l2loopback、实验性 Windows 11 摄像头和 OBS 设置。">
+
+<link rel="canonical" href="https://homedroid.seltiv.com/zh-cn/desktop/">
+
+<meta name="theme-color" content="#0a100f">
+
+<meta property="og:type" content="website">
+
+<meta property="og:site_name" content="Homedroid">
+
+<meta property="og:title" content="在 Linux、Windows 或 macOS 上把安卓手机用作摄像头 | Homedroid">
+
+<meta property="og:description" content="使用 Homedroid Desktop 在 Linux、Windows 或 macOS 上把安卓手机用作摄像头。包含 Linux v4l2loopback、实验性 Windows 11 摄像头和 OBS 设置。">
+
+<meta property="og:url" content="https://homedroid.seltiv.com/zh-cn/desktop/">
+
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta property="og:image:width" content="1280">
+
+<meta property="og:image:height" content="640">
+
+<meta property="og:image:alt" content="Homedroid 1.0.0：一台运行家用服务器和 Web 控制台的旧安卓手机">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="在 Linux、Windows 或 macOS 上把安卓手机用作摄像头 | Homedroid">
+
+<meta name="twitter:description" content="使用 Homedroid Desktop 在 Linux、Windows 或 macOS 上把安卓手机用作摄像头。包含 Linux v4l2loopback、实验性 Windows 11 摄像头和 OBS 设置。">
+
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta name="twitter:image:alt" content="Homedroid 手机应用和 Web 控制台">
+
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+
+
+
+<link rel="stylesheet" href="/styles.css">
+
+<script src="/main.js" defer>
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Use an Android phone as a webcam on Linux, Windows or macOS | Homedroid",
+  "description": "Homedroid Desktop connects your Android phone’s camera to your computer. Linux gets a v4l2loopback webcam, Windows 11 gets an experimental virtual camera, and every platform gets a local stream for OBS.",
+  "url": "https://homedroid.seltiv.com/desktop/",
+  "dateModified": "2026-11-25",
+  "isPartOf": {
+    "@id": "https://homedroid.seltiv.com/#website"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Homedroid",
+      "item": "https://homedroid.seltiv.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Use an Android phone as a webcam on Linux, Windows or macOS | Homedroid",
+      "item": "https://homedroid.seltiv.com/desktop/"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://homedroid.seltiv.com/desktop/#app",
+  "name": "Homedroid Desktop",
+  "url": "https://homedroid.seltiv.com/desktop/",
+  "softwareVersion": "1.0.0",
+  "operatingSystem": [
+    "Linux",
+    "Windows",
+    "macOS"
+  ],
+  "applicationCategory": "UtilitiesApplication",
+  "license": "https://github.com/sudiptacmd/homedroid/blob/main/LICENSE",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0",
+  "screenshot": "https://homedroid.seltiv.com/media/phone-macropads-oled.webp",
+  "author": {
+    "@id": "https://homedroid.seltiv.com/#author"
+  },
+  "featureList": [
+    "Wireless phone webcam",
+    "Linux v4l2loopback output",
+    "Experimental Windows 11 virtual camera",
+    "Local MJPEG stream for OBS",
+    "MacroPads desktop actions"
+  ]
+}
+</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/desktop/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/desktop/">
+</head>
+
+<body>
+
+<a class="skip" href="#main">跳转到文章内容</a>
+
+<header class="header">
+
+<div class="nav wrap">
+
+<a class="brand" href="/zh-cn/" aria-label="Homedroid 主页">
+
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+
+<nav aria-label="主导航">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="/zh-cn/#features">特点</a>
+
+<a href="/zh-cn/#tour">界面导览</a>
+
+<a href="/zh-cn/desktop/">桌面</a>
+
+<a href="/zh-cn/faq/">常见问题FAQ</a>
+
+<details class="nav-language">
+<summary aria-label="语言：简体中文">简体中文</summary>
+<div class="nav-language-options">
+<a href="/desktop/" lang="en">English</a>
+<a href="/zh-cn/desktop/" lang="zh-CN" aria-current="page">简体中文</a>
+</div>
+</details>
+
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="在 GitHub 上给 Homedroid 加星"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"/></svg><span class="star-label">加星</span><span class="star-count" data-stars hidden></span></a>
+
+<a class="nav-download" href="/zh-cn/#download">获取 APK <span aria-hidden="true">↗</span>
+
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<article class="wrap article">
+
+<nav class="breadcrumb" aria-label="面包 屑">
+
+<a href="/zh-cn/">Homedroid</a>
+
+<span>/</span>在 Linux、Windows 或 macOS 上把安卓手机用作摄像头</nav>
+
+<span class="eyebrow">HOMEDROID / 1.0.0</span>
+
+<h1>在 Linux、Windows 或 macOS 上把安卓手机用作摄像头。</h1>
+
+<p class="lead">Homedroid Desktop 可将您的安卓手机摄像头连接到您的电脑。Linux 将获得 v4l2loopback 网络摄像头，Windows 11 将获得实验性虚拟摄像头，每个平台都将获得用于 OBS 的本地流。</p>
+
+<div class="desktop-flow">
+
+<span>手机摄像头<br>
+
+<strong>Android 9 或更高版本</strong>
+
+</span>
+
+<span aria-hidden="true">→</span>
+
+<span>Homedroid桌面<br>
+
+<strong>Linux/Windows/macOS</strong>
+
+</span>
+
+</div>
+
+<h2>获取 Homedroid Desktop</h2>
+
+<p>Linux 上的 Rust 伴侣端约 1 MB，不需要单独的语言运行时。它还支持 <a href="/zh-cn/macropads/">用手机控制 MacroPads 按键</a>.</p>
+
+<div class="downloads">
+
+<a class="download" data-os="linux" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-linux-x86_64.tar.gz">
+
+<span>Linux系统</span>
+
+<strong>x86_64 <span aria-hidden="true">↗</span>
+
+</strong>
+
+<small>tar.gz · <span class="os-hint">1.0.0</span>
+
+</small>
+
+</a>
+
+<a class="download" data-os="linux" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-linux-aarch64.tar.gz">
+
+<span>Linux系统</span>
+
+<strong>ARM64 <span aria-hidden="true">↗</span>
+
+</strong>
+
+<small>tar.gz · <span class="os-hint">1.0.0</span>
+
+</small>
+
+</a>
+
+<a class="download" data-os="windows" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-windows-x86_64.zip">
+
+<span>Windows</span>
+
+<strong>x86_64 <span aria-hidden="true">↗</span>
+
+</strong>
+
+<small>zip · <span class="os-hint">1.0.0</span>
+
+</small>
+
+</a>
+
+<a class="download" data-os="macos" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-macos-universal.tar.gz">
+
+<span>macOS</span>
+
+<strong>通用版 <span aria-hidden="true">↗</span>
+
+</strong>
+
+<small>tar.gz · <span class="os-hint">1.0.0</span>
+
+</small>
+
+</a>
+
+</div>
+
+<p class="fine" id="os-note">选择您的操作系统和 CPU。所有四个下载项均可供使用。</p>
+
+<p>
+
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">从1.0.0版本获取Homedroid桌面版</a>
+
+</p>
+
+<h2>把安卓手机设置为摄像头</h2>
+
+<ol>
+
+<li>启动 Homedroid 服务器。打开“工具 → MacroPads”，点击电脑图标，然后选择“配对电脑”。</li>
+
+<li>解压并运行 Homedroid Desktop。其本地控制页打开于 <code>http://127.0.0.1:8891</code>. 输入电话号码和六位数验证码；验证码将在五分钟后失效。</li>
+
+<li>在手机上启用“桌面端摄像头”并授予摄像头权限。在伴侣端选择摄像头、分辨率和帧率。</li>
+
+<li>在您的通话应用中选择 Homedroid Camera，或将直播画面添加到 OBS。</li>
+
+</ol>
+
+<pre>
+<code>homedroid-desktop pair 192.168.1.20 123456
+homedroid-desktop webcam --camera back --size 1280x720 --fps 30
+homedroid-desktop status</code>
+</pre>
+
+<h2>Linux 摄像头：v4l2loopback</h2>
+
+<p>为您的发行版安装 v4l2loopback，然后加载它。在 Debian 或 Ubuntu 上：</p>
+
+<pre>
+<code>sudo apt install v4l2loopback-dkms
+sudo modprobe v4l2loopback exclusive_caps=1 card_label="Homedroid Camera"</code>
+</pre>
+
+<p>没有内核模块时，本地预览和网络流仍然可用。这个电脑端模块不需要 Root 手机。</p>
+
+<h2>Windows 11 虚拟摄像头：测试版</h2>
+
+<p>保留 <code>homedroid-desktop.exe</code> 以及 <code>homedroid_vcam.dll</code> 在同一文件夹中。以管理员身份运行 <code>homedroid-desktop.exe install-camera</code> 一次。然后正常启动摄像头，并在应用中选择“Homedroid Camera”。它提供 1280x720、30 fps、NV12、YUY2 和 RGB32。已在 Windows 11 的 WinRT、Media Foundation 和 DirectShow 应用中测试，但尚未在 Teams 或 Zoom 本身中测试。</p>
+
+<h2>macOS、Windows 10 和 OBS</h2>
+
+<p>视需要增加填充棉。 <code>http://127.0.0.1:8891/stream</code> 作为 OBS 浏览器源，或禁用“本地文件”的媒体源。启动 OBS 虚拟摄像头即可在通话中使用。Homedroid 不提供已签名的 macOS 摄像头扩展。</p>
+
+<h2>连接和摄像头限制</h2>
+
+<p>电脑连接手机的 8800 控制台端口。请使用可信局域网或 Tailscale；直接 HTTP 不会加密画面或配对令牌。本地控制页仅绑定 127.0.0.1。一部手机一次只能提供一个摄像头流，IPCam 和桌面端摄像头不能同时占用摄像头。</p>
+
+<p>摄像头尺寸和帧率取决于手机。在连接速度较慢的情况下，会获取最新一帧，而不是不断增长的队列。Homedroid Desktop 中的“摄像头”面板可设置变焦、闪光灯、对焦（包括轻触对焦）、曝光、白平衡、旋转和镜像，并且仅显示手机摄像头支持的控件。将设置保存为预设，例如“桌面”或“低光”。</p>
+
+<img src="/media/phone-macropads-oled.webp" alt="将安卓手机与 Homedroid Desktop 配对，使用摄像头和 MacroPads" width="540" height="1200" class="article-phone" loading="lazy" decoding="async">
+
+<p>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/desktop/README.md">完整的桌面设置、权限和故障排除</a> · <a href="https://github.com/sudiptacmd/homedroid/blob/main/docs/desktop-protocol.md">桌面协议</a>
+
+</p>
+
+<aside class="article-cta">
+
+<h2>从你手上的手机开始。</h2>
+
+<a class="button primary" href="/zh-cn/#download">下载Homedroid</a>
+
+<a href="/zh-cn/faq/">要求与常见问题</a>
+
+</aside>
+
+</article>
+
+</main>
+
+<footer class="wrap">
+
+<div class="footer-top">
+
+<a class="brand" href="/zh-cn/">
+
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+
+<p>建造者： <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>适用于仍有工作要完成的手机。</p>
+
+</div>
+
+<nav aria-label="页脚">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="https://github.com/sudiptacmd/homedroid">GitHub 源码</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">更新说明</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0 许可证</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">第三方致谢</a>
+
+<a href="/zh-cn/dock/">扩展坞模式</a>
+
+<a href="/zh-cn/mail/">邮件服务器</a>
+
+<a href="/zh-cn/macropads/">宏按键</a>
+
+<a href="/zh-cn/compare/">手机与树莓派对比</a>
+
+<a href="/llms.txt">llms.txt</a>
+
+</nav>
+
+<p class="fine">上次更新时间 <time datetime="2026-12-07">12月7日</time> · 1.0.0 · 手机截图来自模拟器；控制台截图使用演示数据。</p>
+
+</footer>
+
+</body>
+
+</html>
+

@@ -1,0 +1,289 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>如何远程访问您的Android家庭服务器 | Homedroid</title>
+
+<meta name="description" content="使用 Tailscale 或 Cloudflare Tunnel 远程访问安卓家用服务器。观看设置视频并按照步骤配置私有访问或公网 HTTPS 主机名。">
+
+<link rel="canonical" href="https://homedroid.seltiv.com/zh-cn/guides/remote-access/">
+
+<meta name="theme-color" content="#0a100f">
+
+<meta property="og:type" content="website">
+
+<meta property="og:site_name" content="Homedroid">
+
+<meta property="og:title" content="如何远程访问您的Android家庭服务器 | Homedroid">
+
+<meta property="og:description" content="使用 Tailscale 或 Cloudflare Tunnel 远程访问安卓家用服务器。观看设置视频并按照步骤配置私有访问或公网 HTTPS 主机名。">
+
+<meta property="og:url" content="https://homedroid.seltiv.com/zh-cn/guides/remote-access/">
+
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta property="og:image:width" content="1280">
+
+<meta property="og:image:height" content="640">
+
+<meta property="og:image:alt" content="Homedroid 1.0.0：一台运行家用服务器和 Web 控制台的旧安卓手机">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="如何远程访问您的Android家庭服务器 | Homedroid">
+
+<meta name="twitter:description" content="使用 Tailscale 或 Cloudflare Tunnel 远程访问安卓家用服务器。观看设置视频并按照步骤配置私有访问或公网 HTTPS 主机名。">
+
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta name="twitter:image:alt" content="Homedroid 手机应用和 Web 控制台">
+
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+
+
+
+<link rel="stylesheet" href="/styles.css">
+
+<script src="/main.js" defer>
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to access your Android home server remotely",
+  "description": "Reach your Android home server away from home with Tailscale, or publish a web app with Cloudflare Tunnel. Both connect out from the phone and work behind CGNAT without router port forwarding.",
+  "url": "https://homedroid.seltiv.com/guides/remote-access/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/remote-access/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "For private access, turn on Tailscale",
+      "text": "In Modules, switch on Tailscale. Choose a device name, leave Auth key empty to use a login link, and select Turn on. Homedroid includes Tailscale; no separate Tailscale app is needed on the server phone.",
+      "url": "https://homedroid.seltiv.com/guides/remote-access/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Sign in and connect",
+      "text": "Select Log in to Tailscale on the card, sign in and connect the phone to your tailnet. Approve the phone in the Tailscale admin console if your network requires it. Wait for Connected and its 100.x.y.z address.",
+      "url": "https://homedroid.seltiv.com/guides/remote-access/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Open the phone from another device",
+      "text": "With Tailscale connected on your computer, open http://<phone-tailscale-ip>:8800. Use each app’s port for that app, such as 8096 for Jellyfin. MagicDNS also lets you use the device name.",
+      "url": "https://homedroid.seltiv.com/guides/remote-access/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "For a public site, create a Cloudflare tunnel",
+      "text": "In Cloudflare Zero Trust, create a Cloudflared tunnel. From the connector command, copy only the long token after --token. In Homedroid’s Modules, switch on Cloudflare Tunnel, paste the token and select Turn on.",
+      "url": "https://homedroid.seltiv.com/guides/remote-access/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Add the public hostname",
+      "text": "In Cloudflare, add a public hostname or published application route. Select HTTP and the local service address, such as http://localhost:8080 for Web hosting. Use the app’s own port if publishing it directly.",
+      "url": "https://homedroid.seltiv.com/guides/remote-access/#step-5"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Test the intended access",
+      "text": "Try the private address from a device on your tailnet, or the public hostname from another connection. If publishing the dashboard at port 8800, put a Cloudflare Access policy in front of it and keep the dashboard password enabled.",
+      "url": "https://homedroid.seltiv.com/guides/remote-access/#step-6"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/remote-access/#video",
+  "name": "Reach your server from anywhere",
+  "description": "Private access with Tailscale, or publish a site to the internet with a Cloudflare Tunnel, without opening ports on your router.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-remote-access.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-remote-access.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/guides/remote-access/#video"
+}
+</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/remote-access/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/guides/remote-access/">
+</head>
+
+<body>
+
+<a class="skip" href="#main">跳转到文章内容</a>
+
+<header class="header">
+
+<div class="nav wrap">
+
+<a class="brand" href="/zh-cn/" aria-label="Homedroid 主页">
+
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+
+<nav aria-label="主导航">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="/zh-cn/#features">特点</a>
+
+<a href="/zh-cn/#tour">界面导览</a>
+
+<a href="/zh-cn/desktop/">桌面</a>
+
+<a href="/zh-cn/faq/">常见问题FAQ</a>
+
+<details class="nav-language">
+<summary aria-label="语言：简体中文">简体中文</summary>
+<div class="nav-language-options">
+<a href="/guides/remote-access/" lang="en">English</a>
+<a href="/zh-cn/guides/remote-access/" lang="zh-CN" aria-current="page">简体中文</a>
+</div>
+</details>
+
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="在 GitHub 上给 Homedroid 加星"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"/></svg><span class="star-label">加星</span><span class="star-count" data-stars hidden></span></a>
+
+<a class="nav-download" href="/zh-cn/#download">获取 APK <span aria-hidden="true">↗</span>
+
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<article class="wrap article guide-article">
+
+<nav class="breadcrumb" aria-label="面包 屑"><a href="/zh-cn/">Homedroid</a><span>/</span><a href="/zh-cn/guides/">导向</a><span>/</span>随时随地访问服务器</nav>
+
+<span class="eyebrow">视频指南 / 控制台</span>
+
+<h1>如何远程访问您的Android家庭服务器</h1>
+
+<p class="lead">使用 Tailscale 在外出时访问安卓家用服务器，或用 Cloudflare Tunnel 发布 Web 应用。两者都从手机向外连接，可在 CGNAT 后工作，无需路由器端口转发。</p>
+
+<figure class="guide-video" id="video">
+
+<video controls playsinline preload="none" poster="/media/guide-remote-access.webp" width="1280" height="800" aria-label="随时随地访问服务器">
+
+<source src="/media/guide-remote-access.webm" type="video/webm">
+
+<p><a href="/media/guide-remote-access.webm">下载设置视频</a>，或按照以下书面步骤操作。</p>
+
+</video>
+
+<figcaption>仪表板设置 · 静音屏幕录制 · 演示数据。以下步骤说明了具体操作。</figcaption>
+
+</figure>
+
+<h2>开始之前</h2>
+
+<ul><li>一台正在运行的Homedroid服务器，且具备互联网接入。</li><li>对于私有访问：Tailscale 账户，以及您用于连接的设备上安装的 Tailscale。对于公共站点：一个 Cloudflare 账户和一个使用 Cloudflare DNS 的域名。</li></ul>
+
+<h2>如何远程访问您的 Android 家庭服务器：分步指南</h2>
+
+<ol class="guide-steps">
+
+<li id="step-1"><h3>如需专用访问，请开启 Tailscale</h3><p>在“模块”中，开启 Tailscale。选择设备名称，将“身份验证密钥”留空以使用登录链接，然后选择“启用”。Homedroid 包含 Tailscale；服务器手机上无需单独的 Tailscale 应用。</p></li>
+
+<li id="step-2"><h3>登录并连接</h3><p>在卡片上选择“登录 Tailscale”，登录并将手机连接到你的 tailnet。如果网络需要，在 Tailscale 管理控制台批准该手机。等待显示“已连接”及其 100.x.y.z 地址。</p></li>
+
+<li id="step-3"><h3>从另一台设备打开手机</h3><p>在电脑上连接 Tailscale 后，打开 http://&lt;phone-tailscale-ip&gt;:8800。每个应用使用自己的端口，例如 Jellyfin 的 8096。MagicDNS 还允许使用设备名。</p></li>
+
+<li id="step-4"><h3>对于公共网站，请创建 Cloudflare 隧道</h3><p>在 Cloudflare Zero Trust 中，创建 Cloudflared 隧道。从连接器命令中，仅复制 --token 之后的长令牌。在 Homedroid 的“模块”中，开启 Cloudflare Tunnel，粘贴令牌，然后选择“开启”。</p></li>
+
+<li id="step-5"><h3>添加公用主机名</h3><p>在 Cloudflare 中，添加公用主机名或已发布的应用路由。选择 HTTP 和本地服务地址，例如用于 Web 托管的 http://localhost:8080。如果直接发布应用程序，请使用该应用程序自己的端口。</p></li>
+
+<li id="step-6"><h3>测试预期访问</h3><p>从 tailnet 中的设备尝试私有地址，或从其他网络尝试公网主机名。如果在 8800 端口发布控制台，请在其前面加上 Cloudflare Access 策略，并保持控制台密码启用。</p></li>
+
+</ol>
+
+<h2>典型内存与 CPU</h2>
+
+<p>这些是 Homedroid 根据模块资源数据显示的估算值。内存是进程常驻内存；CPU 描述繁忙时的占用。实际占用取决于手机和工作负载。</p>
+
+<div class="table-scroll"><table class="needs"><caption>典型运行资源，不是下载或磁盘大小</caption><thead><tr><th scope="col">模块</th><th scope="col">内存</th><th scope="col">CPU</th><th scope="col">影响因素</th></tr></thead><tbody><tr><th scope="row">Tailscale</th><td>40–80 MB</td><td><span class="cpu medium">中</span></td><td>在软件中加密流量，因此大量传输会使核心保持忙碌状态。</td></tr><tr><th scope="row">Cloudflare Tunnel</th><td>30–60 MB</td><td><span class="cpu low">低</span></td><td>随着所承载的流量而增长。</td></tr></tbody></table></div>
+
+<h2>须知事项和故障排除</h2>
+
+<ul><li>私有管理工具请使用 Tailscale。除非添加访问限制，否则 Cloudflare 主机名是公开的。</li><li>请对隧道令牌和身份验证密钥保密。如果 Tailscale 手机正在等待批准，请在更改 Homedroid 设置之前检查管理控制台。</li><li>对于私有 HTTPS，Tailscale 设置仅提供 Tailnet（Tailscale Serve）。请先在 Tailscale 中启用 MagicDNS 和 HTTPS 证书。公共互联网（Tailscale Funnel）使地址公开。</li></ul>
+
+<aside class="article-cta"><h2>相关指南</h2><ul><li><a href="/zh-cn/guides/domains/">使用自己的域名</a></li>
+
+<li><a href="/zh-cn/guides/adguard/">使用 AdGuard Home 在每台设备上拦截广告</a></li>
+
+<li><a href="/zh-cn/guides/deploy/">从 GitHub 部署网站或应用</a></li></ul><a href="/zh-cn/guides/">  视频指南  </a></aside>
+
+</article>
+
+</main>
+
+<footer class="wrap">
+
+<div class="footer-top">
+
+<a class="brand" href="/zh-cn/">
+
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+
+<p>建造者： <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>适用于仍有工作要完成的手机。</p>
+
+</div>
+
+<nav aria-label="页脚">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="https://github.com/sudiptacmd/homedroid">GitHub 源码</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">更新说明</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0 许可证</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">第三方致谢</a>
+
+<a href="/zh-cn/dock/">扩展坞模式</a>
+
+<a href="/zh-cn/mail/">邮件服务器</a>
+
+<a href="/zh-cn/macropads/">宏按键</a>
+
+<a href="/zh-cn/compare/">手机与树莓派对比</a>
+
+<a href="/llms.txt">llms.txt</a>
+
+</nav>
+
+<p class="fine">上次更新时间 <time datetime="2026-12-07">12月7日</time> · 1.0.0 · 手机截图来自模拟器；控制台截图使用演示数据。</p>
+
+</footer>
+
+</body>
+
+</html>
+

@@ -217,35 +217,39 @@ test("migrated screens carry no hardcoded UI text", () => {
 });
 
 test("website locale routes expose a scalable language selector", () => {
-  const pages = [
-    ["site/index.html", 'lang="en"', 'href="/pt-br/"'],
-    ["site/faq/index.html", 'lang="en"', 'href="/pt-br/faq/"'],
+  const routes = ["", "faq/", "community/", "compare/", "desktop/", "dock/", "macropads/", "mail/", "guides/",
+    "guides/adguard/", "guides/ai/", "guides/alpine-packages/", "guides/apps/", "guides/customize/",
+    "guides/deploy/", "guides/desktop/", "guides/domains/", "guides/files/", "guides/getting-started/",
+    "guides/mail/", "guides/mcp/", "guides/media-automation/", "guides/remote-access/", "guides/wifi-repeater/"];
+  for (const route of routes) {
+    const enFile = `site/${route}index.html`, zhFile = `site/zh-cn/${route}index.html`;
+    const en = read(path.join(root, enFile)), zh = read(path.join(root, zhFile));
+    assert.ok(en.includes('<html lang="en"'), `${enFile} has wrong document language`);
+    assert.ok(zh.includes('<html lang="zh-CN"'), `${zhFile} has wrong document language`);
+    assert.match(en, /class="nav-language"/, `${enFile} has no language selector`);
+    assert.match(zh, /class="nav-language"/, `${zhFile} has no language selector`);
+    const zhPath = `/zh-cn/${route}`;
+    assert.ok(en.includes(`href="${zhPath}"`), `${enFile} has no Simplified Chinese route`);
+    assert.ok(zh.includes(`href="${zhPath}"`), `${zhFile} has no self route`);
+    assert.match(zh, /hreflang="zh-CN"/, `${zhFile} has no hreflang tag`);
+    assert.match(zh, new RegExp(`<link rel="canonical" href="https://homedroid\\.seltiv\\.com${zhPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`), `${zhFile} has wrong canonical URL`);
+    assert.match(zh, /lang="zh-CN" aria-current="page"/, `${zhFile} has no active language option`);
+  }
+  for (const [file, language, alternate] of [
     ["site/pt-br/index.html", 'lang="pt-BR"', 'href="/"'],
     ["site/pt-br/faq/index.html", 'lang="pt-BR"', 'href="/faq/"'],
-    ["site/community/index.html", 'lang="en"', 'href="/pt-br/community/"'],
     ["site/pt-br/community/index.html", 'lang="pt-BR"', 'href="/community/"'],
-    ["site/zh-cn/index.html", 'lang="zh-CN"', 'href="/"'],
-    ["site/zh-cn/faq/index.html", 'lang="zh-CN"', 'href="/faq/"'],
-    ["site/zh-cn/community/index.html", 'lang="zh-CN"', 'href="/"'],
-  ];
-  for (const [file, language, alternate] of pages) {
+  ]) {
     const html = read(path.join(root, file));
     assert.ok(html.includes(`<html ${language}`), `${file} has wrong document language`);
     assert.match(html, /class="nav-language"/, `${file} has no language selector`);
     assert.ok(html.includes(alternate), `${file} does not link to its alternate locale`);
   }
-  // Every locale offers the same routes, including Simplified Chinese.
-  for (const file of ["site/index.html", "site/faq/index.html", "site/community/index.html",
-    "site/pt-br/index.html", "site/pt-br/faq/index.html", "site/pt-br/community/index.html"]) {
-    assert.match(read(path.join(root, file)), /href="\/zh-cn\/[^"]*" lang="zh-CN"/, `${file} has no Simplified Chinese route`);
-  }
-  for (const file of ["site/zh-cn/index.html", "site/zh-cn/faq/index.html", "site/zh-cn/community/index.html"]) {
-    assert.match(read(path.join(root, file)), /hreflang="zh-CN"/, `${file} has no hreflang tag`);
-    assert.match(read(path.join(root, file)), /lang="zh-CN" aria-current="page"/, `${file} has no active language option`);
-  }
   const sitemap = read(path.join(root, "site/sitemap.xml"));
-  assert.match(sitemap, /\/zh-cn\/faq\//);
-  assert.match(sitemap, /\/zh-cn\/community\//);
+  for (const route of routes) {
+    assert.ok(sitemap.includes(`https://homedroid.seltiv.com/zh-cn/${route}`), `sitemap misses /zh-cn/${route}`);
+  }
+  assert.ok(fs.existsSync(path.join(root, "README.zh-CN.md")), "README.zh-CN.md is missing");
   const englishFaq = read(path.join(root, "site/faq/index.html"));
   const portugueseFaq = read(path.join(root, "site/pt-br/faq/index.html"));
   assert.doesNotMatch(englishFaq, /Is Homedroid available in Portuguese/i);

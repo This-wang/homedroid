@@ -1,6 +1,6 @@
 # Homedroid：讓舊 Android 手機變成家用伺服器
 
-**[English](README.md) | [العربية](README.ar.md) | 繁體中文（台灣）**
+**[English](README.md) | [العربية](README.ar.md) | 繁體中文（台灣） | [简体中文](README.zh-CN.md)**
 
 [![版本](https://img.shields.io/github/v/release/sudiptacmd/homedroid?include_prereleases&label=release&color=2ea043)](https://github.com/sudiptacmd/homedroid/releases)
 [![建置](https://img.shields.io/github/actions/workflow/status/sudiptacmd/homedroid/build.yml?branch=main)](https://github.com/sudiptacmd/homedroid/actions/workflows/build.yml)
@@ -145,7 +145,7 @@ Homedroid 本身約使用 75 MB。一般來說，3 GB RAM 的手機可舒適執�
 
 Android 12 以上版本可讓手機應用程式配合桌布色彩，也可使用淺色、深色和 OLED 黑色主題。閒置的總覽畫面可切換為緩慢移動的暗色時鐘。應用程式鎖定支援 PIN 碼或生物辨識。
 
-**語言支援：** 手機應用程式預設使用英文。**總覽、設定、共用導覽介面與應用程式鎖定畫面**另有巴西葡萄牙文、阿拉伯文和繁體中文（台灣）翻譯。阿拉伯文介面採用由右至左的版面。請前往 **設定 → 語言** 切換語言，或跟隨手機系統語言。英文是來源目錄和未翻譯內容的預設語言。Direct Share、模組搜尋和部分模組對話框會依瀏覽器語言顯示英文、巴西葡萄牙文或阿拉伯文；控制台大多數頁面、應用程式庫、Widget 內容和應用程式內說明目前仍為英文。網站首頁、FAQ 和社群展示頁提供英文與巴西葡萄牙文路徑，尚無繁體中文網站。翻譯涵蓋範圍及規則詳見 [docs/i18n.md](docs/i18n.md)。
+**語言支援：** 手機應用程式預設使用英文。**總覽、設定、共用導覽介面與應用程式鎖定畫面**另有巴西葡萄牙文、阿拉伯文、繁體中文（台灣）和簡體中文（中國大陸）翻譯。阿拉伯文介面採用由右至左的版面。請前往 **設定 → 語言** 切換語言，或跟隨手機系統語言。英文是來源目錄和未翻譯內容的預設語言。Direct Share、完整 Web 控制台、電池守護頁面和 Homedroid Desktop 控制頁會依瀏覽器語言顯示英文、巴西葡萄牙文、阿拉伯文和簡體中文；桌面控制頁提供英文和簡體中文。公開網站提供完整的英文、巴西葡萄牙文和簡體中文路徑，包括所有指南頁面。翻譯涵蓋範圍及規則詳見 [docs/i18n.md](docs/i18n.md)。
 
 控制台內建於 APK，因此無須網際網路即可在區域網路使用。可選擇側邊欄、導覽軌、頂端工具列、分割、專注或 Kiosk 版面；選擇主題、排列總覽 Widget，並用 Ctrl/Cmd+K 快速切換頁面。
 

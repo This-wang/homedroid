@@ -1,0 +1,331 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>旧安卓手机与 Raspberry Pi 家用服务器对比 | Homedroid</title>
+
+<meta name="description" content="对比旧安卓手机与 Raspberry Pi 作为家用服务器。在选择 Homedroid 或 Pi 之前，了解存储、硬件、Jellyfin 和 Linux 方面的取舍。">
+
+<link rel="canonical" href="https://homedroid.seltiv.com/zh-cn/compare/">
+
+<meta name="theme-color" content="#0a100f">
+
+<meta property="og:type" content="website">
+
+<meta property="og:site_name" content="Homedroid">
+
+<meta property="og:title" content="旧安卓手机与 Raspberry Pi 家用服务器对比 | Homedroid">
+
+<meta property="og:description" content="对比旧安卓手机与 Raspberry Pi 作为家用服务器。在选择 Homedroid 或 Pi 之前，了解存储、硬件、Jellyfin 和 Linux 方面的取舍。">
+
+<meta property="og:url" content="https://homedroid.seltiv.com/zh-cn/compare/">
+
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta property="og:image:width" content="1280">
+
+<meta property="og:image:height" content="640">
+
+<meta property="og:image:alt" content="Homedroid 1.0.0：一台运行家用服务器和 Web 控制台的旧安卓手机">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="旧安卓手机与 Raspberry Pi 家用服务器对比 | Homedroid">
+
+<meta name="twitter:description" content="对比旧安卓手机与 Raspberry Pi 作为家用服务器。在选择 Homedroid 或 Pi 之前，了解存储、硬件、Jellyfin 和 Linux 方面的取舍。">
+
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta name="twitter:image:alt" content="Homedroid 手机应用和 Web 控制台">
+
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+
+
+
+<link rel="stylesheet" href="/styles.css">
+
+<script src="/main.js" defer>
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Old Android phone vs Raspberry Pi home server | Homedroid",
+  "description": "An old Android phone is a useful home server if you already own one and want media, files or small web apps. A Raspberry Pi is a better fit for GPIO, USB radios and control over the whole Linux system.",
+  "url": "https://homedroid.seltiv.com/compare/",
+  "dateModified": "2026-11-25",
+  "isPartOf": {
+    "@id": "https://homedroid.seltiv.com/#website"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Homedroid",
+      "item": "https://homedroid.seltiv.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Old Android phone vs Raspberry Pi home server | Homedroid",
+      "item": "https://homedroid.seltiv.com/compare/"
+    }
+  ]
+}
+</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/compare/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/compare/">
+</head>
+
+<body>
+
+<a class="skip" href="#main">跳转到文章内容</a>
+
+<header class="header">
+
+<div class="nav wrap">
+
+<a class="brand" href="/zh-cn/" aria-label="Homedroid 主页">
+
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+
+<nav aria-label="主导航">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="/zh-cn/#features">特点</a>
+
+<a href="/zh-cn/#tour">界面导览</a>
+
+<a href="/zh-cn/desktop/">桌面</a>
+
+<a href="/zh-cn/faq/">常见问题FAQ</a>
+
+<details class="nav-language">
+<summary aria-label="语言：简体中文">简体中文</summary>
+<div class="nav-language-options">
+<a href="/compare/" lang="en">English</a>
+<a href="/zh-cn/compare/" lang="zh-CN" aria-current="page">简体中文</a>
+</div>
+</details>
+
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="在 GitHub 上给 Homedroid 加星"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"/></svg><span class="star-label">加星</span><span class="star-count" data-stars hidden></span></a>
+
+<a class="nav-download" href="/zh-cn/#download">获取 APK <span aria-hidden="true">↗</span>
+
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<article class="wrap article">
+
+<nav class="breadcrumb" aria-label="面包 屑">
+
+<a href="/zh-cn/">Homedroid</a>
+
+<span>/</span>旧安卓手机与 Raspberry Pi 家用服务器对比</nav>
+
+<span class="eyebrow">HOMEDROID / 1.0.0</span>
+
+<h1>旧安卓手机与 Raspberry Pi：哪种家用服务器更适合？</h1>
+
+<p class="lead">如果您已经拥有一部旧的Android手机，并且想要使用媒体、文件或小型Web应用，那么它就是一台实用的家用服务器。Raspberry Pi 更适合 GPIO、USB 无线电和对整个 Linux 系统的控制。</p>
+
+<h2>比较旧款安卓手机和 Raspberry Pi 5</h2>
+
+<div class="table-scroll">
+
+<table>
+
+<caption>装有 Homedroid 的旧安卓手机与 Raspberry Pi 5 对比</caption>
+
+<thead>
+
+<tr>
+
+<th scope="col">关键点</th>
+
+<th scope="col">旧手机 + Homedroid</th>
+
+<th scope="col">Raspberry Pi 5</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<th scope="row">起点</th>
+
+<td>复用 Android 9+ 手机；安装 APK</td>
+
+<td>一块主板、一个电源、一个存储设备和一个操作系统</td>
+
+</tr>
+
+<tr>
+
+<th scope="row">屏幕、摄像头、电池</th>
+
+<td>已经在电话里了，如果他还健康的话。</td>
+
+<td>独立配件</td>
+
+</tr>
+
+<tr>
+
+<th scope="row">存储与网络</th>
+
+<td>支持时可用 USB OTG / microSD；通常使用 Wi-Fi</td>
+
+<td>USB 3、microSD、千兆以太网、通过转接器使用 PCIe</td>
+
+</tr>
+
+<tr>
+
+<th scope="row">硬件访问</th>
+
+<td>Android 沙盒；无适用于 Home Assistant 的 GPIO 或 USB 无线电设备</td>
+
+<td>40 针插头和完整的 Linux 硬件访问权限</td>
+
+</tr>
+
+<tr>
+
+<th scope="row">Linux 应用</th>
+
+<td>proot 会增加系统调用开销</td>
+
+<td>原生 Linux；对系统有更多控制</td>
+
+</tr>
+
+<tr>
+
+<th scope="row">最適設定</th>
+
+<td>媒体、文件、小型 Web 应用、摄像头、桌面时钟</td>
+
+<td>硬件项目和通用 Linux 服务器</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p class="fine">硬件因手机而异。此处不作笼统的速度或功率声明。Raspberry Pi 详情： <a href="https://www.raspberrypi.com/products/raspberry-pi-5/">Raspberry Pi 5 官方规格</a>.</p>
+
+<h2>手机已有的东西</h2>
+
+<p>用于坞站模式的屏幕、用于IP摄像头或网络摄像头的摄像头以及Wi-Fi。其电池可以在短时停电期间使手机保持运行，但无法为您的路由器或外置硬盘供电。电池老化是一个需要维护的问题，而不是免费的UPS。</p>
+
+<h2>Android 会在哪里挡路</h2>
+
+<p>Homedroid无需Root权限即可运行。Linux 应用使用 proot，这会增加系统调用的开销。应用程序无法绑定 1024 以下的端口，也无法访问 GPIO、串行设备和 USB Zigbee/Z-Wave 无线电设备。Home Assistant 用于这里的网络和云集成。</p>
+
+<p>厂商省电模式和 Android 12+ 后台进程限制需要一次性设置。USB 存储取决于 OTG 支持、转接器和文件系统。FAT32 文件不能超过 4 GB。</p>
+
+<h2>Jellyfin 和本地 AI 取决于手机</h2>
+
+<p>Jellyfin 在支持的情况下使用手机的 MediaCodec 编码器；解码、缩放和字幕烧录仍由 CPU 完成。小型 llama.cpp 模型可在 64 位手机上运行，但速度受内存、温度和 GPU 驱动程序的限制。对于所有这些，没有一个有用的“手机与 Pi”对比基准。</p>
+
+<p>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/tools/bench.py">用 tools/bench.py 测量自己的手机</a> 并分享结果及其机型和 Android 版本。</p>
+
+<aside class="article-cta">
+
+<h2>从你手上的手机开始。</h2>
+
+<a class="button primary" href="/zh-cn/#download">下载Homedroid</a>
+
+<a href="/zh-cn/faq/">要求与常见问题</a>
+
+</aside>
+
+</article>
+
+</main>
+
+<footer class="wrap">
+
+<div class="footer-top">
+
+<a class="brand" href="/zh-cn/">
+
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+
+<p>建造者： <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>适用于仍有工作要完成的手机。</p>
+
+</div>
+
+<nav aria-label="页脚">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="https://github.com/sudiptacmd/homedroid">GitHub 源码</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">更新说明</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0 许可证</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">第三方致谢</a>
+
+<a href="/zh-cn/dock/">扩展坞模式</a>
+
+<a href="/zh-cn/mail/">邮件服务器</a>
+
+<a href="/zh-cn/macropads/">宏按键</a>
+
+<a href="/zh-cn/compare/">手机与树莓派对比</a>
+
+<a href="/llms.txt">llms.txt</a>
+
+</nav>
+
+<p class="fine">上次更新时间 <time datetime="2026-12-07">12月7日</time> · 1.0.0 · 手机截图来自模拟器；控制台截图使用演示数据。</p>
+
+</footer>
+
+</body>
+
+</html>
+

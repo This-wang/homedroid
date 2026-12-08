@@ -2434,6 +2434,100 @@ const localizedModules = {
     'zh-CN': {description: '可视化工作流自动化平台。通过拖放编辑器连接应用、Webhook、API 和定时任务。先在“连接信息”中使用初始登录信息，首次登录后请修改密码。', note: '空闲时约 400 MB；运行工作流和代码节点时会增加。'},
   },
 };
+
+Object.assign(localizedModules, {
+"adguard": {
+"zh-CN": {
+"description": "全网络广告和跟踪器拦截。DNS 监听 1053 端口；Tailnet 中的设备可直接把手机当作 DNS 服务器。网页界面提供阻止列表、统计和查询日志。",
+"name": "AdGuard Home",
+"note": "阻止列表越大，内存占用越高。"
+}
+},
+"aria2": {
+"zh-CN": {
+"description": "轻量 BT 下载客户端，内存占用约 10 MB；没有独立网页，可作为 qBittorrent 的替代。下载内容进入媒体库的 Downloads 文件夹，做种至分享率 1。Radarr、Sonarr 和 Prowlarr 通过 6800 端口的 RPC 使用它；可通过 SSH 添加：torrent 'magnet:?…'",
+"name": "aria2",
+"note": "随活动种子数量增加；没有独立网页需要常驻内存。"
+}
+},
+"homeassistant": {
+"zh-CN": {
+"description": "家庭自动化中心。网络和云集成可用；USB 无线电和蓝牙需要 Root。",
+"name": "Home Assistant",
+"note": "取决于你的集成；多数家庭占用较低。"
+}
+},
+"immich": {
+"zh-CN": {
+"description": "通过 Immich 手机应用备份照片和视频。人脸和物体识别已关闭：对手机来说负担太重。",
+"name": "Immich",
+"note": "上传后的缩略图和视频转换会占满所有核心，随后稳定。人脸和物体识别保持关闭。"
+}
+},
+"jellyfin": {
+"zh-CN": {
+"description": "将电影、剧集和音乐串流到任何设备。使用手机的硬件视频编码器。",
+"name": "Jellyfin",
+"note": "设备直接播放文件时占用较低。转码会在软件中解码视频，可能占满所有核心。"
+}
+},
+"prowlarr": {
+"zh-CN": {
+"description": "集中管理 BT 索引器，并同步给 Radarr 和 Sonarr，每个站点只需添加一次。会自动连接 Radarr、Sonarr 和 qBittorrent。",
+"name": "Prowlarr",
+"note": "每次搜索时会繁忙几秒。"
+}
+},
+"qbittorrent": {
+"zh-CN": {
+"description": "BT 下载客户端。下载内容按顺序进入媒体库的 Downloads 文件夹（可边下边播），并持续做种。可通过 SSH 添加：torrent 'magnet:?…'",
+"name": "qBittorrent",
+"note": "随活动种子数量增加。校验完成的下载时会短暂繁忙。"
+}
+},
+"radarr": {
+"zh-CN": {
+"description": "自动查找、下载并归档电影。下载交给 qBittorrent，完成的电影归入 Movies，Jellyfin 会将其显示为独立媒体库。",
+"name": "Radarr",
+"note": "导入下载或重新扫描大型媒体库时更繁忙。"
+}
+},
+"seerr": {
+"zh-CN": {
+"description": "用于查找和请求电影、剧集的友好页面；请求会发送给 Radarr 和 Sonarr。Jellyseerr 现已更名为 Seerr。使用 Jellyfin 账户登录，之后会自动添加 Radarr 和 Sonarr。",
+"name": "Jellyseerr (Seerr)",
+"note": "大多空闲；浏览时查询电影和剧集。"
+}
+},
+"sonarr": {
+"zh-CN": {
+"description": "为剧集做同样的事：监视新剧集，通过 qBittorrent 下载，并按剧名和季归入 Shows（Jellyfin 媒体库）。这是 Sonarr 5 测试版；Sonarr 4 无法在 Android 上运行。",
+"name": "Sonarr",
+"note": "导入下载或重新扫描大型媒体库时更繁忙。"
+}
+},
+"stalwart": {
+"zh-CN": {
+"description": "自己的电子邮件：SMTP、IMAP 和 JMAP，带网页管理。在控制台打开“邮件”获取设置向导、需要添加的 DNS 记录和邮件应用设置。家庭宽带通常封锁 25 端口；请先阅读邮件指南。",
+"name": "邮件服务器（Stalwart）",
+"note": "垃圾邮件检查会为每封邮件增加少量开销。"
+}
+},
+"syncthing": {
+"zh-CN": {
+"description": "在此手机与电脑、其他手机之间直接、加密地同步文件夹，无需云账户。使用此手机的设备 ID 添加其他设备（在其网页界面中操作 → 显示 ID）；新文件夹放在 Synced folders 中。同步端口 22000。",
+"name": "Syncthing",
+"note": "随同步文件数量增加。扫描和哈希新文件或变更文件会让一个核心繁忙一段时间。"
+}
+},
+"vaultwarden": {
+"zh-CN": {
+"description": "自托管的 Bitwarden 密码管理器。可配合 Bitwarden 手机、桌面和浏览器应用使用。打开设置指南配置 HTTPS 访问。",
+"name": "Vaultwarden",
+"note": "空闲约 32 MB；Argon2 登录或密码库同步时会短暂升高。"
+}
+}
+});
 const APP_LOGIN_COPY = {
   en: {
     button: 'Set up login',
@@ -3239,13 +3333,143 @@ const GUIDES = {
       <li>Once you have saved the initial admin token safely, delete <span class="mono">/var/lib/vaultwarden/.admin-token</span> inside <span class="mono">alpine</span> (<span class="mono">rm -f /var/lib/vaultwarden/.admin-token</span>). More in ${ext('https://github.com/sudiptacmd/homedroid/blob/main/docs/guides/vaultwarden.md', 'the Vaultwarden guide')}.</li></ul>`},
   ]},
 };
+
+const GUIDES_ZH = {
+  tunnel: {title: '设置 Cloudflare Tunnel', steps: [
+    {title: '你需要什么', html: () => `
+      <p>Cloudflare Tunnel 为你的应用提供类似 <span class="mono">https://media.example.com</span> 的公共地址。手机会主动连接 Cloudflare，因此可在移动数据和 CGNAT 后使用，无需端口转发，并自带 HTTPS。</p>
+      <ul><li>一个免费的 ${ext('https://dash.cloudflare.com/sign-up', 'Cloudflare 账户')}。</li>
+      <li>一个使用 Cloudflare DNS 的域名（在 <b>网站 → 添加域名</b> 中添加，并在注册商处修改名称服务器）。</li></ul>`},
+    {title: '创建隧道', html: () => `
+      <ol><li>打开 ${ext('https://one.dash.cloudflare.com/', 'Cloudflare Zero Trust')} 并选择你的账户。首次使用时，设置团队名称并选择免费方案。</li>
+      <li>进入 <b>网络 → 隧道</b>，点击 <b>创建隧道</b>。</li>
+      <li>选择 <b>Cloudflared</b>，命名（例如 <span class="mono">homedroid</span>），然后点击 <b>保存隧道</b>。</li></ol>`},
+    {title: '复制隧道令牌', html: () => `
+      <ol><li>Cloudflare 会显示 <b>安装并运行连接器</b>。选择任意操作系统标签都可以；你不会真的运行该命令。</li>
+      <li>复制命令，只保留 <span class="mono">--token</span> 后面的长字符串。它以 <span class="mono">eyJ</span> 开头。</li>
+      <li>保持页面打开；稍后还要回来添加主机名。</li></ol>
+      <p class="hint">该令牌相当于隧道的密码。如果泄露，请在 Cloudflare 中打开隧道并刷新令牌。</p>`},
+    {title: '在 Homedroid 中开启', img: 'tunnel-on.png', html: () => `
+      <p>在 <b>模块</b> 中开启 <b>Cloudflare Tunnel</b>，粘贴令牌并点击 <b>开启</b>。</p>
+      <p>几秒后模块会显示 <b>运行中</b>，Cloudflare 中会出现连接器，隧道变为 <b>健康</b>。在那里点击 <b>下一步</b>。</p>`},
+    {title: '发布应用', html: () => `
+      <ol><li>在隧道中打开 <b>公共主机名</b>（新版控制台中称为 <b>已发布的应用路由</b>），点击 <b>添加</b>。</li>
+      <li>选择一个子域名和你的域名，例如 <span class="mono">media</span> + <span class="mono">example.com</span>。</li>
+      <li>将服务类型设为 <b>HTTP</b>，URL 设为应用的本地地址：</li></ol>
+      ${portTable()}
+      <p>保存后，应用会在一分钟内上线到 <span class="mono">https://media.example.com</span>。每个应用重复一次。</p>`},
+    {title: '保持私有内容私有', html: () => `
+      <ul><li>你发布的所有内容都在公共互联网上。请使用应用自己的登录和强密码。</li>
+      <li>如果要发布控制台（8800 端口），请在前面加上 ${ext('https://one.dash.cloudflare.com/', 'Cloudflare Access')}：<b>Access → 应用 → 添加应用 → 自托管</b>，并设置只允许你的邮箱访问的策略。</li>
+      <li>SSH（端口 ${sshPort()}）不能在没有 Access 的情况下通过公共主机名暴露；如需私有访问所有内容，请改用 <b>Tailscale</b> 模块。</li></ul>`},
+  ]},
+  tailscale: {title: '设置 Tailscale', steps: [
+    {title: '你能得到什么', html: () => `
+      <p>Tailscale 会把手机加入你的私有网络（<b>tailnet</b>）。你可以从笔记本或其他手机通过 <span class="mono">http://homedroid:&lt;port&gt;</span> 打开每个应用，并通过 SSH 连接到 <span class="mono">homedroid</span>，随时随地访问，无需把任何内容发布到互联网。</p>
+      <ul><li>无需端口转发；可在移动数据和 CGNAT 后使用。</li>
+      <li>Homedroid 以用户态模式运行 Tailscale：无需 Root，也不会占用手机的 VPN 槽位，因此其他 VPN 应用仍可使用。</li>
+      <li>免费的 Personal 方案就足够。</li></ul>`},
+    {title: '在其他设备上安装 Tailscale', html: () => `
+      <ol><li>在 ${ext('https://login.tailscale.com/start', 'tailscale.com')} 创建账户（可使用 Google、Microsoft、GitHub 或 Apple 登录）。</li>
+      <li>在你将要连接<b>来源</b>的电脑和手机上安装 ${ext('https://tailscale.com/download', 'Tailscale')}，并使用同一账户登录。</li></ol>
+      <p class="hint">Homedroid 手机上不需要安装 Tailscale 应用；Homedroid 自带。</p>`},
+    {title: '选择手机登录方式', html: () => `
+      <p><b>登录链接（最简单）：</b>将认证密钥留空。Homedroid 会显示 <b>登录 Tailscale</b> 按钮；打开它，登录并点击 <b>连接</b>。</p>
+      <p><b>认证密钥（无需点击，适合重建手机）：</b></p>
+      <ol><li>在 ${ext('https://login.tailscale.com/admin/settings/keys', '管理控制台，设置 → 密钥')} 中点击 <b>生成认证密钥</b>。</li>
+      <li>关闭 <b>可重复使用</b> 和 <b>临时</b>。如果你的 tailnet 需要设备批准，请开启 <b>预先批准</b>。</li>
+      <li>复制密钥（<span class="mono">tskey-auth-…</span>）。它只显示一次。</li></ol>`},
+    {title: '在 Homedroid 中开启', img: 'tailscale-settings.png', html: () => `
+      <p>在 <b>模块</b> 中开启 <b>Tailscale</b>。选择设备名称（它会成为手机地址），粘贴认证密钥或留空，然后点击 <b>开启</b>。其他选项可以稍后设置；随时可在 <b>设置</b> 中修改。</p>`},
+    {title: '登录', img: 'tailscale-login.png', html: () => `
+      <p>如果没有认证密钥，卡片会显示 <b>登录 Tailscale</b>。打开它，登录并点击 <b>连接</b>。几秒后卡片会显示 <b>已连接</b>，并显示手机的 <span class="mono">100.x.y.z</span> 地址和名称。</p>
+      <p class="hint">如果你的 tailnet 需要批准，请在 ${ext('https://login.tailscale.com/admin/machines', '设备')} 中批准该手机。</p>`},
+    {title: '从其他设备连接', html: () => `
+      <p>在任何已登录 Tailscale 的设备上：</p>
+      <ul><li>控制台：<span class="mono">http://homedroid:8800</span></li>
+      <li>应用：<span class="mono">http://homedroid:&lt;port&gt;</span>，例如 Jellyfin 的 8096</li>
+      <li>SSH 和 SFTP：<span class="mono">ssh -p ${sshPort()} homedroid</span></li></ul>
+      <p>Tailscale 默认会在 180 天后将设备登出。在 ${ext('https://login.tailscale.com/admin/machines', '设备')} 中打开手机的 <b>…</b> 菜单，选择 <b>禁用密钥过期</b>，让它保持连接。</p>`},
+    {title: '可选功能', html: () => `
+      <ul><li><b>HTTPS 控制台：</b>在设置中选择 <i>仅 Tailnet</i>，获得 <span class="mono">https://homedroid.&lt;tailnet&gt;.ts.net</span> 地址。请先在 ${ext('https://login.tailscale.com/admin/dns', 'DNS 页面')} 开启 <b>MagicDNS</b> 和 <b>HTTPS 证书</b>。</li>
+      <li><b>Funnel</b> 会让该地址公开。tailnet 策略必须允许 Funnel；如果不允许，卡片会显示开启链接。</li>
+      <li><b>出口节点</b> 和 <b>子网路由</b> 需要在“设备”中的手机 <b>编辑路由设置</b> 里批准。</li>
+      <li><b>本地代理</b> 让手机上的程序（例如 Alpine 中）通过 <span class="mono">127.0.0.1:1055</span> 访问其他设备。</li></ul>`},
+  ]},
+  adguard: {title: '用 AdGuard Home 拦截广告', steps: [
+    {title: '工作原理', html: () => `
+      <p>AdGuard Home 会回答设备的 DNS 查询，并拒绝广告和跟踪器服务器的查询，因此使用它的每个应用和浏览器中的广告都会消失。</p>
+      <p>设备通常通过 53 端口查询 DNS，而 Android 不允许未 Root 的应用使用 1024 以下的端口。因此 AdGuard Home 监听 <span class="mono">1053</span>，你可以通过后续页面中的任一方式让设备指向它。通过 Tailscale 只需两步。</p>`},
+    {title: '登录并测试', html: () => `
+      <p>点击 AdGuard Home 卡片上的 <b>打开</b>（3000 端口）。登录信息显示在卡片上。你可以在那里选择阻止列表、查看被拦截的内容并添加自己的规则。</p>
+      <p>在同一网络的电脑上，被阻止的域名应返回 <span class="mono">0.0.0.0</span>：</p>
+      <pre class="mono">dig @${esc(lanIp())} -p 1053 doubleclick.net</pre>`},
+    {title: 'Tailscale 上的每台设备', html: () => `
+      <p>这是最简单的方式，在移动数据下也能用：</p>
+      <ol><li>开启 <b>Tailscale</b> 模块并连接手机。</li>
+      <li>在 ${ext('https://login.tailscale.com/admin/dns', 'Tailscale 管理控制台，DNS')} 的 <b>名称服务器</b> 下选择 <b>添加名称服务器 → 自定义</b>，输入手机的 Tailscale 地址${tsIp() ? `：<span class="mono">${esc(tsIp())}</span>` : '（100.x.y.z，显示在 Tailscale 卡片上）'}。</li>
+      <li>开启 <b>覆盖 DNS 服务器</b>。</li></ol>
+      <p>所有开启 Tailscale 的设备现在都会拦截广告。Homedroid 的 Tailscale 会把 53 端口转发到 AdGuard Home 的 1053，因此不需要其他端口。查询日志会将这些设备显示为 <span class="mono">127.0.0.1</span>。</p>`},
+    {title: '整个家庭网络', html: () => `
+      <p>这需要路由器能把 DNS 发送到另一台服务器的<b>指定端口</b>。大多数运营商路由器只接受地址，这总是意味着 53 端口，无法使用。</p>
+      <ul><li><b>OpenWrt</b> 或任何使用 dnsmasq 的系统：<span class="mono">server=${esc(lanIp())}#1053</span> 和 <span class="mono">no-resolv</span>。</li>
+      <li><b>pfSense / OPNsense</b>（Unbound 转发）：<span class="mono">${esc(lanIp())}@1053</span>。</li>
+      <li><b>使用 systemd-resolved 的 Linux 电脑</b>：在 <span class="mono">/etc/systemd/resolved.conf</span> 中设置 <span class="mono">DNS=${esc(lanIp())}:1053</span>。</li></ul>
+      <p>在路由器中为手机设置固定地址（DHCP 保留），以免地址变化。</p>`},
+    {title: '须知', html: () => `
+      <ul><li>如果手机关机，指向它的设备将无法解析域名。手机不在时，请在 Tailscale（或路由器设置）中关闭 <b>覆盖 DNS 服务器</b>。</li>
+      <li>与内容由同一服务器提供的广告（例如 YouTube）无法通过 DNS 拦截。</li>
+      <li>某些应用和浏览器使用自己的加密 DNS，会绕过 AdGuard Home。如果希望它们也被过滤，请关闭浏览器设置中的加密 DNS。</li>
+      <li>AdGuard Home 的加密 DNS（8443 上的 DNS-over-HTTPS、8853 上的 DNS-over-TLS）需要域名证书，可在其网页界面的 <b>设置 → 加密</b> 中配置。</li></ul>`},
+  ]},
+  vaultwarden: {title: '配合 Vaultwarden 使用 Bitwarden', steps: [
+    {title: '为什么 Bitwarden 需要 HTTPS', html: () => `
+      <p>Vaultwarden 监听回环地址（<span class="mono">127.0.0.1:8000</span>），因此密码和管理员登录不会通过未加密的局域网 HTTP 传输。Bitwarden Web Vault（<span class="mono">2026.10.1</span>）和所有 Bitwarden 应用都严格要求 <span class="mono">https://</span>，即使是 <span class="mono">http://localhost:8000</span> 也会被拒绝并提示 <i>Insecure URL not allowed</i>。</p>
+      <ul><li><b>方案 A — Cloudflare Tunnel（推荐）：</b>持久、受信任的 <span class="mono">https://vault.example.com</span>，可供 Bitwarden 手机、桌面、浏览器扩展和 Web Vault 在任何地方使用。</li>
+      <li><b>方案 B — Tailscale Serve（私有，无需域名）：</b>私有 tailnet 的 <span class="mono">https://</span> 地址。</li>
+      <li><b>方案 C — 用 Homedroid 的 Caddy 做回环 HTTPS 测试（仅限一次性测试凭据）：</b>通过 SSH 或 ADB（不是默认的 HTTP Web 终端）运行：<pre class="mono">caddy reverse-proxy --from https://127.0.0.1:8443 --to http://127.0.0.1:8000 --internal-certs --disable-redirects</pre>然后通过 SSH（<span class="mono">ssh -L 8443:127.0.0.1:8443 -p ${sshPort()} ${esc(lanIp())}</span>）或 <span class="mono">adb forward tcp:8443 tcp:8443</span> 转发，并打开 <span class="mono">https://127.0.0.1:8443</span>。不要为真实密码接受未验证的局域网证书警告（请先验证 Caddy 的根 CA，或使用方案 A / B；手机应用需要方案 A 或 B）。</li></ul>`},
+    {title: '方案 A：使用 Cloudflare Tunnel 的 HTTPS', html: () => `
+      <p>这能让 iOS、Android、桌面和浏览器上的官方 Bitwarden 应用获得受信任证书，而不会出现自签名警告：</p>
+      <ol><li>在 <b>模块</b> 中设置并开启 <b>Cloudflare Tunnel</b>（见其设置指南）。</li>
+      <li><b>在公开路由前关闭注册：</b>先通过方案 B 或 SSH 隧道中的方案 C 私下创建账户，并在 <span class="mono">/admin</span> 中取消勾选 <b>允许新注册</b>；或者添加覆盖主机名的 <b>Cloudflare Access</b> 策略，直到设置锁定。</li>
+      <li>在 Cloudflare Zero Trust 中打开隧道的 <b>公共主机名</b>，点击 <b>添加</b>：设置主机名如 <span class="mono">vault.example.com</span>，服务类型 <b>HTTP</b>，URL 为 <span class="mono">http://127.0.0.1:8000</span>。</li></ol>
+      <p class="hint">在注册开启时，任何能访问公共 URL 的人都可以注册。请检查 <span class="mono">/admin → 用户</span>，并用令牌或 Cloudflare Access 保护 <span class="mono">/admin</span>。</p>`},
+    {title: '方案 B：使用 Tailscale 的私有 HTTPS', html: () => `
+      <p>让 Vaultwarden 不暴露在公共互联网上，同时为所有 Tailscale 设备提供有效的 HTTPS 证书：</p>
+      <ol><li>开启 <b>Tailscale</b> 模块并登录。</li>
+      <li>在 ${ext('https://login.tailscale.com/admin/dns', 'Tailscale 管理控制台，DNS')} 中同时开启 <b>MagicDNS</b> 和 <b>HTTPS 证书</b>。</li>
+      <li>通过 SSH 或终端，用 HTTPS 暴露回环 8000 端口：<pre class="mono">tailscale serve --bg --https=8443 http://127.0.0.1:8000</pre></li></ol>
+      <p>现在，tailnet 中的设备可通过 <span class="mono">https://${esc(tsDns() || 'homedroid.<tailnet>.ts.net')}:8443</span> 访问你的密码库。</p>
+      <p class="hint">当 Tailscale 的<i>此控制台 HTTPS 地址</i>为 <b>关闭</b> 或 <b>仅 Tailnet</b> 时，Homedroid 会在服务器重启或安装应用时运行 <span class="mono">serve reset</span> / <span class="mono">funnel reset</span>，只恢复控制台路由，并清除 <span class="mono">8443</span> 端口。重启后请重新运行 <span class="mono">tailscale serve --bg --https=8443 http://127.0.0.1:8000</span>（不要运行 reset 命令），或使用 Cloudflare Tunnel 获得持久 HTTPS。</p>`},
+    {title: '创建账户并锁定注册', html: () => `
+      <ol><li>打开你的私有（或受 Access 保护的）<span class="mono">https://...</span> Vaultwarden 地址，使用强主密码点击 <b>创建账户</b>。</li>
+      <li>通过 <b>SSH</b>（<span class="mono">ssh -p ${sshPort()} ${esc(lanIp())}</span>，然后输入 <span class="mono">alpine</span>）、<b>ADB</b> 或 <b>HTTPS 控制台</b> 连接——避免使用默认的 <span class="mono">http://</span> Web 终端，因为 <span class="mono">ws://</span> 会通过局域网明文发送终端输出——并读取初始管理员令牌：<pre class="mono">cat /var/lib/vaultwarden/.admin-token</pre></li>
+      <li>打开 <span class="mono">&lt;your-https-url&gt;/admin</span>，用该令牌登录。</li>
+      <li>在 <b>常规设置</b> 中，将 <b>域名 URL</b> 设为真实的 <span class="mono">https://...</span> 地址，取消勾选 <b>允许新注册</b>，确认 <b>用户</b> 中只有你的账户，并在打开任何公共主机名前保存。</li></ol>`},
+    {title: '连接 Bitwarden 应用', html: () => `
+      <p>官方 Bitwarden 客户端可直接连接你的手机：</p>
+      <ol><li>在 Android/iOS、桌面或浏览器扩展中安装 Bitwarden 应用。</li>
+      <li>在登录界面打开 <b>登录到</b>（服务器 URL），选择 <b>自托管</b>。</li>
+      <li>输入你的 Vaultwarden URL（例如 <span class="mono">https://vault.example.com</span> 或 <span class="mono">https://${esc(tsDns() || 'homedroid.<tailnet>.ts.net')}:8443</span>）并保存。</li>
+      <li>用邮箱和主密码登录，然后在 Bitwarden 应用中开启自动填充和生物识别/PIN 解锁。</li></ol>`},
+    {title: '备份与须知', html: () => `
+      <ul><li>所有密码库数据都在 Alpine 内的 <span class="mono">/var/lib/vaultwarden</span>（<span class="mono">db.sqlite3</span>、<span class="mono">rsa_key.pem</span>、<span class="mono">attachments</span>、<span class="mono">config.json</span>）。请定期使用 <b>工具 → 导出密码库</b>（受密码保护的 JSON），并在手机之外保留副本。</li>
+      <li>默认未配置邮件服务器，因此除非在 <span class="mono">/admin</span> 中添加 SMTP 设置，密码提示和邮件验证将保持关闭。</li>
+      <li>请记住主密码：Vaultwarden 和 Homedroid 都无法在不丢失加密密码库的情况下重置它。</li>
+      <li>安全保存初始管理员令牌后，在 <span class="mono">alpine</span> 中删除 <span class="mono">/var/lib/vaultwarden/.admin-token</span>（<span class="mono">rm -f /var/lib/vaultwarden/.admin-token</span>）。更多内容见 ${ext('https://github.com/sudiptacmd/homedroid/blob/main/docs/guides/vaultwarden.md', 'Vaultwarden 指南')}。</li></ul>`},
+  ]},
+};
+function guideFor(id) {
+  return moduleConnectionLocale() === 'zh-CN' ? (GUIDES_ZH[id] || GUIDES[id]) : GUIDES[id];
+}
+
 /** The address this dashboard was opened on, if it's an IPv4 address; the guides show it. */
 const lanIp = () => /^\d+\.\d+\.\d+\.\d+$/.test(location.hostname) && location.hostname !== '127.0.0.1' ? location.hostname : '<phone-ip>';
 const tsIp = () => (modules?.core.find(x => x.id === 'tailscale')?.tailscale?.status?.ips || []).find(ip => !ip.includes(':'));
 const tsDns = () => modules?.core.find(x => x.id === 'tailscale')?.tailscale?.status?.dnsName || '';
 const guide = {id: null, i: 0};
 function showGuide(id, i = 0) {
-  const g = GUIDES[id]; guide.id = id; guide.i = Math.max(0, Math.min(i, g.steps.length - 1));
+  const g = guideFor(id); guide.id = id; guide.i = Math.max(0, Math.min(i, g.steps.length - 1));
   const st = g.steps[guide.i], dlg = $('#guide');
   $('#guideTitle').textContent = g.title;
   $('#guideBody').innerHTML = `<div class="guide-step">Step ${guide.i + 1} of ${g.steps.length} ${videoGuideLink(id)}</div><h4>${esc(st.title)}</h4>${st.html()}
@@ -4448,7 +4672,7 @@ const ACT = {
   guide: b => showGuide(b.dataset.id),
   guideGo: b => showGuide(guide.id, +b.dataset.i),
   guideStep(b) {
-    const last = guide.i === GUIDES[guide.id].steps.length - 1;
+    const last = guide.i === guideFor(guide.id).steps.length - 1;
     if (+b.dataset.d > 0 && last) $('#guide').close(); else showGuide(guide.id, guide.i + +b.dataset.d);
   },
   closeGuide: () => $('#guide').close(),
@@ -8766,6 +8990,482 @@ $('#announceForm').onsubmit = async e => {
   await renderCamera();
 };
 
+
+const FULL_ZH = {
+"(Gmail, Outlook, iCloud and Fastmail all offer one in their security settings). Nothing is marked as read, and email only goes to cloud models in routines where you allow it.": "（Gmail、Outlook、iCloud和Fastmail都在其安全设置中提供此功能）。没有任何内容被标记为已读，并且电子邮件仅在你允许的例程中才会发送到云模型。",
+"(install the ntfy app and subscribe to a hard-to-guess topic) or a": "（安装ntfy应用并订阅一个难以猜测的主题）或",
+"(it asks for camera permission and keeps a notification while it is ready). Then pick the phone as the camera in Homedroid Desktop. Stop IPCam capture first: only one of them can use the camera at a time. The webcam can’t be turned on from this dashboard because the phone has to grant camera access itself.": "（它会请求摄像头权限，并在准备就绪时显示通知）。然后，在Homedroid Desktop中选择手机作为摄像头。请先停止IPCam录制：一次只能有一个应用使用摄像头。无法从此控制台开启网络摄像头，因为手机必须自行授予摄像头访问权限。",
+"(or create one with": "（或使用以下方式创建：",
+"(sometimes": "有时",
+") in the computer's BIOS or UEFI settings.": "）在计算机的 BIOS 或 UEFI 设置中。",
+"). Then connect with": "）。然后使用",
+"+ Home network": "+ 家庭网络",
+"+ My address": "+ 我的地址",
+", or browse": "，或浏览",
+", or follow the written steps below.": "，或按照以下书面步骤操作。",
+", so you can’t lock yourself out of the phone.": "，因此你不会把自己锁在手机之外。",
+". Enter the phone address and six-digit code; the code expires after five minutes.": ". 输入手机地址和六位数验证码；验证码将在五分钟后失效。",
+". Mac:": "。Mac：",
+". Open Terminal in the dashboard, choose Alpine Linux and run, for example,": ". 在控制台中打开终端，选择 Alpine Linux 并运行，例如，",
+". Over SSH, type": ". 在 SSH 中，键入",
+". Remove one with": "。移除一个，替换为",
+". The apps you install keep their own settings: Homedroid turns off the usage reporting of Radarr, Sonarr, Prowlarr and Syncthing for you.": "。你安装的应用会保留其自身的设置：Homedroid 会为你关闭 Radarr、Sonarr、Prowlarr 和 Syncthing 的使用情况报告。",
+". Turning off": "。关闭",
+"01 / MEDIA & STORAGE": "媒体和存储",
+"02 / YOUR FILES": "02 / 你的文件",
+"03 / HOME & NETWORK": "03 / 家庭和网络",
+"04 / REMOTE ACCESS": "远程访问",
+"05 / HOSTING": "05 / 出租/开展体验",
+"06 / COMPUTE & CONTROL": "06 / 计算与控制",
+"07 / MAIL": "07 / 邮件",
+"08 / SHARING": "08 / 分享",
+"09 / THE DESK": "09 / 书桌",
+"1.0.0 is here": "1.0.0 版本已上线",
+"1.0.0 release notes": "更新说明",
+"1024–65535. Changing this restarts SSH; reconnect with the new port.": "1024–65535。更改此设置将重启 SSH；请使用新端口重新连接。",
+"123456:ABC…": "123456:ABC…",
+"16k tokens": "16k 词元",
+"20–40 MB idle, 100–250 MB while checking": "空闲时 20–40 MB，检查时 100–250 MB",
+"2k tokens": "2k 词元",
+"32-bit ARM": "32 位 ARM",
+"40-pin header and full Linux hardware access": "40 针插头和完整的 Linux 硬件访问权限",
+"404 / PAGE NOT FOUND": "404 - 没有找到页面",
+"4k tokens": "4k 词元",
+"5 clock faces": "5种表盘",
+"5–15 MB (estimate)": "5–15 MB（估算值）",
+"7 December 2026": "12月7日",
+"8k tokens": "8k 词元",
+"A 64-bit phone for Sonarr and Seerr. Use sources and media you have the right to download.": "适用于 Sonarr 和 Seerr 的 64 位手机。使用你有权下载的来源和媒体。",
+"A NAS for USB drives and SD cards": "适用于 USB 驱动器和 SD 卡的 NAS",
+"A Wi-Fi repeater through a proxy": "通过代理的 Wi-Fi 中继器",
+"A Wi-Fi repeater.": "Wi-Fi 中继。",
+"A board, power supply, storage and an OS": "一块主板、一个电源、一个存储设备和一个操作系统",
+"A browser’s own encrypted DNS may bypass this setup. Review that browser setting if its requests never appear in the query log.": "浏览器自身的加密 DNS 可能会绕过此设置。如果浏览器的请求从未出现在查询日志中，请检查该浏览器的设置。",
+"A built-in store of free-form JSON documents in collections, for scripts and apps that need somewhere to keep data.": "内置的自由格式 JSON 文档存储，以集合形式存储，适用于需要存储数据的脚本和应用。",
+"A computer on the same trusted network. A 64-bit phone is recommended; apps and models download separately.": "位于同一受信任网络上的计算机。建议使用 64 位手机；应用和模型需单独下载。",
+"A domain whose DNS you can edit, a running Homedroid server and an app, deployment or folder to serve.": "一个你可以编辑其 DNS 的域名、一个正在运行的 Homedroid 服务器以及一个要提供服务的应用、部署或文件夹。",
+"A domain you can edit DNS for, a running Homedroid server and storage for mail. Phones with 2 GB of RAM or less may struggle.": "一个你可以编辑其 DNS 的域名、一台正在运行的 Homedroid 服务器以及用于存储邮件的存储空间。RAM 为 2 GB 或更少的手机可能无法正常运行。",
+"A free port at or above 1024. For CI or GitHub webhooks, the runner or GitHub must be able to reach the phone through the access route you set up.": "1024 或以上的空闲端口。对于 CI 或 GitHub Webhook，Runner 或 GitHub 必须能够通过你设置的访问路由访问手机。",
+"A home server that feels": "一款感觉像",
+"A job is running": "有任务正在运行",
+"A larger context also needs memory. If the model repeatedly crashes, try a smaller model or context and inspect Logs.": "更大的上下文也需要内存。如果模型反复崩溃，请尝试使用较小的模型或上下文，并检查日志。",
+"A little more while copying files over SFTP.": "通过 SFTP 复制文件时，请再稍等片刻。",
+"A live view from every phone in the cluster. Each phone streams one camera at a time.": "来自集群中每部手机的实时视图。每部手机一次只传输一个摄像头。",
+"A new app and dashboard.": "全新App和控制台。",
+"A personal file server without a PC running 24/7": "无需 24 小时全天候运行电脑的个人文件服务器",
+"A phone asks to join": "有手机请求加入",
+"A phone with 3 GB of RAM runs the file server, Jellyfin, qBittorrent and a few small services comfortably. The whole media automation set wants 4 GB; Immich or a local AI model want 6 GB or more. Modules you turn off use nothing.": "配备 3 GB RAM 的手机可以轻松运行文件服务器、Jellyfin、qBittorrent 和一些小型服务。整个媒体自动化套件需要 4 GB；Immich 或本地 AI 模型需要 6 GB 或更多。你关闭的模块不占用任何资源。",
+"A phone you already own includes a screen, camera, Wi-Fi and battery. A Raspberry Pi is a better fit for GPIO, USB radios and full Linux administration. Homedroid runs inside Android’s app sandbox, with proot overhead for Linux apps and no privileged ports or raw hardware access.": "你已拥有的手机包括屏幕、摄像头、Wi-Fi和电池。Raspberry Pi 更适合 GPIO、USB 无线电和完整的 Linux 管理。Homedroid在Android的应用沙盒内运行，为Linux应用提供proot开销，且没有特权端口或原始硬件访问权限。",
+"A pipeline step that fails stops the deployment and leaves the previous version running. Check the failed step’s output before retrying.": "如果某个管道步骤失败，则会停止部署并使上一个版本继续运行。在重试之前，请检查失败步骤的输出。",
+"A public IP, but port 25 blocked or Gmail rejects you": "公用IP，但端口25被阻止或Gmail拒绝你",
+"A public IP, port 25 open both ways, and a provider that sets reverse DNS": "一个公用IP，双向开放25端口，以及一个设置反向DNS的提供商",
+"A route for incoming mail: a public IP with inbound port 25 available, or a VPS that forwards mail to the phone. For sending, you may need SMTP relay credentials.": "用于接收邮件的路由：具有可用入站端口 25 的公有 IP，或将邮件转发到手机的 VPS。对于发送，你可能需要 SMTP 中继凭据。",
+"A running Homedroid server and a dashboard login.": "正在运行的Homedroid服务器和控制台登录。",
+"A running Homedroid server and an MCP client that can reach its dashboard address.": "正在运行的Homedroid服务器和一个可以访问其控制台地址的MCP客户端。",
+"A running Homedroid server and dashboard login.": "正在运行的Homedroid服务器和控制台登录。",
+"A running Homedroid server and internet for the runtime and model downloads. No cloud account is needed for local inference.": "一台正在运行的 Homedroid 服务器和互联网连接，用于运行时和模型下载。本地推理不需要云账户。",
+"A running Homedroid server and room for AdGuard Home’s blocklists.": "正在运行的 Homedroid 服务器和用于 AdGuard Home 阻止列表的空间。",
+"A running Homedroid server and the dashboard open in a browser. Nothing to install.": "正在运行的 Homedroid 服务器和在浏览器中打开的控制台。无需安装任何内容。",
+"A running Homedroid server with internet access.": "一台正在运行的Homedroid服务器，且具备互联网接入。",
+"A running Homedroid server, dashboard access and internet for package downloads.": "正在运行的Homedroid服务器、控制台访问权限以及用于软件包下载的互联网连接。",
+"A shell on the phone in your browser, the keys that may log in over SSH, and who did.": "浏览器中手机上的Shell、可能通过SSH登录的密钥以及登录者。",
+"AI models": "AI 模型",
+"API address": "API 地址",
+"API key": "API 密钥",
+"Action": "操作",
+"Actions": "动作",
+"Add a device": "添加设备",
+"Add a domain": "添加域名",
+"Add a phone": "添加手机",
+"Add a public key": "添加公钥",
+"Add a widget": "添加小组件",
+"Add an entry": "添加条目",
+"Add key": "添加密钥",
+"Address or range": "地址或范围",
+"Address to test": "测试地址",
+"Advanced": "高级",
+"All cameras": "所有摄像头",
+"All hosts": "所有主机",
+"All up to date": "全部为最新",
+"Allow rule": "允许规则",
+"Alpine": "Alpine",
+"Alpine Linux": "Alpine Linux",
+"Announce": "播报",
+"App DNS servers": "应用 DNS 服务器",
+"App password": "应用密码",
+"App updates": "应用更新",
+"Appearance": "外观",
+"Applies to": "适用于",
+"Apps & Services": "应用与服务",
+"Ask about your phone…": "询问你的手机…",
+"Ask anything…": "问点什么…",
+"Audit log": "审计日志",
+"Auto (fastest)": "自动（最快）",
+"Auto-refresh": "自动刷新",
+"Automatic": "自动",
+"Battery guard": "电池保护装置",
+"Briefs": "简报",
+"Browse the SQLite databases your apps keep: tables and relations, rows, and a SQL console. Read-only unless you switch changes on.": "浏览你的应用所保留的 SQLite 数据库：表和关系、行以及 SQL 控制台。除非你启用更改，否则为只读。",
+"Built-in": "内置",
+"CPU threads": "CPU 线程",
+"Camera settings": "摄像头设置",
+"Cameras, microphone and announcements from your phone.": "手机的摄像头、麦克风和播报。",
+"Cancel": "取消",
+"Capture storage": "录制存储",
+"Change": "更改",
+"Chat with a model on this phone or a cloud service you connect, and use them from your other apps.": "在此手机上或你连接的云服务上与模型聊天，并从你的其他应用中使用它们。",
+"Checking…": "检查中…",
+"Choose which addresses may open the dashboard and your web sites.": "选择哪些地址可以打开控制台和你的网站。",
+"Clear data": "清除数据",
+"Close navigation": "关闭导航",
+"Cloud models send your messages to that company.": "云模型会将你的消息发送给该公司。",
+"Cloud services": "云服务",
+"Cluster": "集群",
+"Collapse sidebar": "收起侧边栏",
+"Colour mode": "配色模式",
+"Colour mode: system, light or dark": "配色模式：系统、浅色或深色",
+"Confirm new password": "确认新密码",
+"Connect": "连接",
+"Connect a client": "连接客户端",
+"Connect to open a shell on the phone.": "连接以在手机上打开 Shell。",
+"Connection preferences, startup and dashboard access.": "连接偏好、启动和控制台访问权限。",
+"Connections": "连接",
+"Context": "上下文",
+"Current password": "当前密码",
+"Customize": "自定义",
+"Customize sections": "自定义区块",
+"Customize the dashboard": "自定义控制台",
+"Customize…": "自定义…",
+"Dashboard": "控制台",
+"Dashboard password": "控制台密码",
+"Dashboards": "控制台",
+"Databases": "数据库",
+"Delete": "删除",
+"Deny rule": "拒绝规则",
+"Deployments": "部署",
+"Desktop & MacroPads": "桌面端与 MacroPads",
+"Devices": "设备",
+"Devices on this network": "此网络中的设备",
+"Diagnostics from the selected phone.": "来自所选手机的诊断信息。",
+"Direct Share": "直接分享",
+"Disconnect": "断开连接",
+"Discover": "发现",
+"Documents": "文档",
+"Domains": "域名",
+"Download": "下载",
+"Download your layout, theme and widgets as a file": "将布局、主题和小组件下载为文件",
+"Drop files or folders on the list to upload them into the open folder. Folders download as zip files.": "将文件或文件夹拖放到列表中，即可将其上传到打开的文件夹中。文件夹将以 zip 文件形式下载。",
+"Dynamic DNS": "动态 DNS",
+"Dynamic DNS only keeps the name current. To be reachable from outside you still have to": "动态DNS仅使名称保持最新。要从外部访问，你仍然需要",
+"Email address": "电子邮箱地址",
+"Email and push settings for routines": "例程的电子邮件和推送通知设置",
+"Email is read over IMAP with an": "电子邮件通过 IMAP 读取，使用",
+"Enable Desktop webcam": "启用桌面端摄像头",
+"Enable IPCam access in the phone app, then you can turn the display off. Android privacy indicators stay active. Video and microphone audio are saved separately.": "在手机应用中启用IPCam访问权限，然后你就可以关闭屏幕。Android 隐私指示器保持活动状态。视频和麦克风音频将分别保存。",
+"Enter a message to speak on the phone": "输入要在手机上播报的消息",
+"Enter the dashboard password shown in the Homedroid app on your phone.": "在手机上输入 Homedroid 应用中显示的控制台密码。",
+"Export": "导出",
+"Fast startup": "快速启动",
+"Files & Data": "文件与数据",
+"Firewall": "防火墙",
+"For a phone that stays plugged in: a smart plug switches the charger so the battery stays between two levels instead of sitting at 100%.": "对于一直插着电源的手机：智能插头会切换充电器，使电池电量保持在两个电量水平之间，而不是一直保持在 100%。",
+"Found by": "发现方式",
+"From scripts and phone shortcuts:": "来自脚本和手机快捷方式：",
+"Getting a computer ready for Wake on LAN": "为“网络唤醒”功能做好计算机准备工作",
+"Google Gemini": "Google Gemini",
+"History": "历史",
+"How many": "数量",
+"How rules are checked, in plain words:": "用通俗的语言来说，规则是如何被检查的：",
+"IMAP server": "IMAP 服务器",
+"IP / name": "IP / 名称",
+"IPCam access must be enabled on the phone after each restart.": "每次重启后，都必须在手机上启用IPCam访问。",
+"If app installs fail with DNS errors, try 1.1.1.1, 9.9.9.9. Up to three IP addresses, separated by commas. Leave empty for automatic DNS.": "如果应用安装因 DNS 错误而失败，请尝试 1.1.1.1、9.9.9.9。最多三个 IP 地址，以逗号分隔。留空以使用自动 DNS。",
+"If there are": "如果有",
+"Import": "导入",
+"Includes videos, photos and microphone recordings. When space fills up, the phone deletes the oldest completed captures automatically. Active recordings are protected. Reducing the limit also removes old captures; download anything you want to keep first.": "包括视频、照片和麦克风录音。当空间用完时，手机会自动删除最早完成的录制内容。正在进行的录制将受到保护。降低限制也会删除旧的录制内容；请先下载你想要保留的所有内容。",
+"Inside the app": "应用内部",
+"Install": "安装",
+"Intelligence": "智能",
+"Jump to a page or action": "跳转到页面或操作",
+"Jump to…": "跳转到…",
+"Keep a DuckDNS or Cloudflare name pointed at your home’s public address, even when your provider changes it.": "即使你的提供商更改了你家中的公有地址，也请保留指向该地址的 DuckDNS 或 Cloudflare 名称。",
+"Key name": "密钥名称",
+"Last 100": "最近 100 条",
+"Last 1000": "最近 1000 条",
+"Last 250": "最近 250 条",
+"Last 500": "最近 500 条",
+"Last seen": "最后发现",
+"Latest 100 captures. Saved in the app’s camera folder; download files to keep a copy. Clip duration follows that camera’s saved settings. Continued motion starts a new clip when the maximum length is reached.": "最近 100 个录制。已保存在应用的摄像头文件夹中；请下载文件以保留副本。片段时长遵循摄像头的已保存设置。当达到最大时长时，持续的运动将开始一个新的片段。",
+"Latest captures": "最新录制",
+"Layouts, 13 themes, fonts, widgets and OLED burn-in care. Saved on this phone, so every browser gets the same look.": "布局、13 个主题、字体、小组件和 OLED 烧屏防护。已保存在此手机上，因此每个浏览器都具有相同的外观。",
+"Leave blank to keep current password": "留空以保留当前密码",
+"Leave the cluster": "退出集群",
+"Let AI assistants such as Claude, Cursor and VS Code look after this phone through the Model Context Protocol, or ask the built-in agent yourself.": "让 Claude、Cursor 和 VS Code 等 AI 助手通过模型上下文协议（Model Context Protocol）管理此手机，或者你自己询问内置代理。",
+"Linux:": "Linux：",
+"Listen": "监听",
+"Live camera view": "实时摄像头画面",
+"Live inspector": "实时检查器",
+"Live status": "实时状态",
+"Load": "加载",
+"Loading SSH connection…": "正在加载 SSH 连接…",
+"Location": "地点",
+"Log in": "登录",
+"Log out": "退出登录",
+"Logs": "日志",
+"Look back (hours)": "回溯（小时）",
+"MacroPads": "MacroPads",
+"MacroPads deck": "MacroPads 面板",
+"Main navigation": "主导航",
+"Manage modules": "管理模块",
+"Memory": "内存",
+"Menu": "菜单",
+"Message": "消息",
+"Microphone": "麦克风",
+"Model download URL": "模型下载 URL",
+"Model to run": "运行模型",
+"Models are kept": "模型保存在",
+"Models run on the phone's CPU with llama.cpp. Bigger models answer better but slower, use more memory and make the phone warm. You can also upload a .gguf file to": "模型通过llama.cpp在手机的CPU上运行。较大的模型回答效果更好，但速度更慢，占用更多内存，并使手机发热。你还可以将 .gguf 文件上传到",
+"Modified": "修改时间",
+"Modules": "模块",
+"Move an app to run it on another phone: its settings and database go with it, and its library if you choose. Deployments are rebuilt from Git on the new phone.": "将应用移至另一部手机上运行：其设置和数据库将随之迁移，如果你选择，其库也会随之迁移。部署在新手机上从 Git 重新构建。",
+"Move files between this device and the phone.": "在此设备和手机之间移动文件。",
+"Name (optional), e.g. Work laptop": "名称（可选），例如“工作笔记本”",
+"Network": "网络",
+"Network & Access": "网络与访问",
+"New chat": "新建对话",
+"New collection": "新建集合",
+"New deployment": "新建部署",
+"New folder": "新建文件夹",
+"New password": "新密码",
+"New routine": "新建例程",
+"No matching modules": "没有匹配的模块",
+"Not connected": "未连接",
+"Not installed": "未安装",
+"Not set": "未设置",
+"On this phone": "此手机上",
+"On your computer:": "在你的电脑上：",
+"Open": "打开",
+"Open AI": "打开 AI",
+"Open IPCam": "打开 IPCam",
+"Open TCP ports": "开放 TCP 端口",
+"Open navigation": "打开导航",
+"Open the page menu": "打开页面菜单",
+"OpenAI": "OpenAI",
+"OpenAI-compatible (OpenRouter, Groq, Ollama, LM Studio…)": "兼容 OpenAI（OpenRouter、Groq、Ollama、LM Studio……）",
+"Or paste a Hugging Face link to a .gguf file": "或粘贴 Hugging Face 的 .gguf 文件链接",
+"Overview": "概览",
+"POST /api/wol/wake": "POST /api/wol/wake",
+"Pages and actions": "页面和操作",
+"Pair a computer": "配对电脑",
+"Pair a computer, then on the phone open": "配对电脑，然后在手机上打开",
+"Pair your computers with the phone: run MacroPads keys on them, and use the phone’s camera as a webcam.": "将你的电脑与手机配对：在电脑上运行 MacroPad 按键，并使用手机摄像头作为网络摄像头。",
+"Password": "密码",
+"Phone shell": "手机终端",
+"Phone to manage": "要管理的手机",
+"Phones find each other on the same Wi-Fi network. Traffic between them is encrypted, and each phone only trusts the others it was paired with.": "手机在同一 Wi-Fi 网络上相互发现。它们之间的流量经过加密，每部手机只信任与其配对的其他手机。",
+"Phones in the cluster": "集群中的手机",
+"Port": "端口",
+"Power Management": "电源管理",
+"Power on by PCI-E": "PCI-E 唤醒",
+"Presets": "预设",
+"Push to your own phone, also away from home:": "推送至你的手机，即使不在家：",
+"Record microphone": "录制麦克风",
+"Refresh": "刷新",
+"Remove": "移除",
+"Request logs": "请求日志",
+"Revert": "还原",
+"Routines": "例程",
+"Run iperf3 server": "运行 iperf3 服务器",
+"Run on": "运行于",
+"Runs while this page is open and asks for it. Other devices can connect to this phone on port 5201.": "在此页面打开并发出请求时运行。其他设备可以通过端口5201连接到此手机。",
+"SSH keys": "SSH 密钥",
+"SSH port": "SSH 端口",
+"Save": "保存",
+"Save rules": "保存规则",
+"Save settings": "保存设置",
+"Save storage limit": "保存存储上限",
+"Saved captures": "已保存录制",
+"Scheduled tasks: read news, the weather, your phones and unread email, then brief you by voice, in Briefs below, or as a push to your phone. Routines only read; they can't send email or act for you.": "定时任务：阅读新闻、天气、你的手机和未读电子邮件，然后通过语音、下方的简报或推送至你的手机向你简要汇报。例程仅能读取；它们无法发送电子邮件或代你执行操作。",
+"Scroll the menu down": "向下滚动菜单",
+"Search modules": "搜索模块",
+"Search pages and actions": "搜索页面和操作",
+"Sections": "区块",
+"See what your current (unsaved) rules do for any address.": "查看你当前的（未保存）规则对任何地址的作用。",
+"Serve your own domain names from this phone: each name points at a deployment, an app, a folder or a port.": "从此手机提供你自己的域名：每个域名指向一个部署、一个应用、一个文件夹或一个端口。",
+"Server addresses": "服务器地址",
+"Service": "服务",
+"Services": "服务",
+"Sessions": "会话",
+"Set up": "设置",
+"Settings": "设置",
+"Settings are saved on the phone separately for each camera. One camera can monitor continuously at a time, even with this page closed. Stop monitoring before taking a manual photo or video. Supported hardware sizes and frame rates may differ from your preset.": "每个摄像头的设置都会分别保存在手机上。即使关闭此页面，一次也只能有一台摄像头持续监控。在手动拍摄照片或视频之前，请停止监控。支持的硬件尺寸和帧率可能与你的预设值不同。",
+"Setup guide": "设置指南",
+"Several phones, one dashboard. Each phone runs its own modules; manage any of them from here.": "多部手机，一个控制台。每部手机都运行自己的模块；你可在此处管理其中任何一个模块。",
+"Share this phone’s internet with other devices through its own Wi-Fi network and a built-in proxy. No root needed.": "通过其自身的 Wi-Fi 网络和内置代理，将此手机的互联网与其它设备共享。无需 Root。",
+"Skip to content": "跳转到文章内容",
+"Start server when the phone boots": "手机开机时启动服务器",
+"Starting the camera…": "正在启动摄像头…",
+"Status": "状态",
+"Stop microphone": "停止麦克风",
+"System": "系统",
+"Telegram": "Telegram",
+"Telegram bot token": "Telegram 机器人令牌",
+"Telegram chat id": "Telegram 聊天 ID",
+"Terminal & SSH": "终端与 SSH",
+"The key is checked, then stored only on this phone; the dashboard never shows it again.": "密钥经过检查，然后仅存储在此手机上；控制台永远不会再次显示该密钥。",
+"The newest photos, videos and recordings from every phone. Open a phone's IPCam page for recording, monitoring and its settings.": "来自每部手机的最新照片、视频和录音。打开手机的 IPCam 页面，以进行录制、监控及其设置。",
+"Theme, layout and fonts": "主题、布局和字体",
+"This phone": "此手机",
+"This phone itself (and a tunnel running on it) is": "这款手机本身（以及其上运行的隧道）是",
+"This phone's network": "此手机的网络",
+"Total space for all captures (MB)": "所有录制的总空间（MB）",
+"Try an address": "测试地址",
+"Turn on": "开启",
+"Up to date": "已是最新",
+"Update": "更新",
+"Update all": "全部更新",
+"Update available": "有可用更新",
+"Upload": "上传",
+"Upload a folder": "上传文件夹",
+"Upload folder": "上传文件夹",
+"Use 12–128 characters. The current password remains visible in the phone app. Changing it signs out other browser sessions.": "请使用 12–128 个字符。当前密码仍会在手机应用中显示。更改密码将使其他浏览器会话退出。",
+"Use Stop microphone to end remote access; Stop listening only mutes this browser. Audio recordings stop after 30 minutes. Use headphones when listening to avoid feedback.": "使用“停止麦克风”可结束远程访问；“停止监听”只会将此浏览器静音。录音将在 30 分钟后停止。聆听时请使用耳机，以避免回声。",
+"Use a network cable if you can; few computers wake over Wi-Fi. The MAC address is the wired adapter's (": "如果可以，请使用网线；很少有电脑可以通过 Wi-Fi 唤醒。MAC 地址是有线适配器的 (",
+"Use from other apps": "从其他应用使用",
+"Use the phone as a webcam": "把手机当作摄像头",
+"Uses the phone’s text-to-speech voice, media volume and current audio output.": "使用手机的文本转语音功能、媒体音量和当前音频输出。",
+"Uses the same tools. Anything that changes something asks you first.": "使用相同的工具。任何会造成变更的操作都会先征求你的同意。",
+"Video guide": "视频指南",
+"Wake computers at home from anywhere: the phone sends the magic packet on your network.": "从任何地方唤醒家里的电脑：手机会在你的网络上发送唤醒数据包。",
+"Wake for network access": "网络访问唤醒",
+"Wake on LAN": "局域网唤醒",
+"Wake on Magic Packet": "Magic Packet 唤醒",
+"Web apps from Git, built and run on the phone: Node.js, Python and static sites.": "来自 Git 的 Web 应用，在手机上构建和运行：Node.js、Python 和静态网站。",
+"Web sites": "网站",
+"When the model on this phone can't answer (not running, or the phone is too hot)": "当此手机上的模型无法回答时（未运行或手机过热）",
+"Where apps run": "应用运行位置",
+"Where would you like to go?": "你想去哪里？",
+"Who is visiting your sites: the newest requests Web hosting has served.": "谁在访问你的网站：Web 托管服务过的最新请求。",
+"Wi-Fi repeater": "Wi-Fi 中继",
+"Windows: in Device Manager, open the network adapter's": "Windows：在“设备管理器”中，打开网络适配器的",
+"Workspace": "工作区",
+"Your address": "你的地址",
+"Your computers": "你的电脑",
+"Your own email on this phone: a mail server for your domain, with the DNS records, accounts and mail app settings to go with it.": "你在此手机上使用的专属电子邮件：你域名的邮件服务器，以及与之配套的 DNS 记录、账户和邮件应用设置。",
+"Your server, built around you. Enable services and install apps as you need them.": "你的服务器，以你为中心而打造。根据需要启用服务并安装应用。",
+"alpine": "alpine",
+"always let in": "始终允许",
+"and choose": "并选择",
+"and the dashboard password as a Bearer token.": "并将控制台密码作为 Bearer 令牌。",
+"app password": "应用密码",
+"bot (create one with @BotFather, then message it once; the chat id is your user id, from @userinfobot).": "机器人（使用 @BotFather 创建一个，然后向其发送一条消息；聊天 ID 即为你的用户 ID，来自 @userinfobot）。",
+"ethtool -s <interface> wol g": "ethtool -s <interface> wol g",
+"forward the port on your router": "在路由器上转发端口",
+"helps a shut-down PC wake.": "有助于唤醒关机的电脑。",
+"homedroid-7f3k2q": "homedroid-7f3k2q",
+"http://192.168.1.10:11434/v1": "http://192.168.1.10:11434/v1",
+"imap.gmail.com": "imap.gmail.com",
+"in Energy settings.": "在“节能”设置中。",
+"in Files.": "在“文件”中。",
+"in the phone shell for Linux, or pick Alpine above.": "在手机终端的 Linux 中，或选择上方的 Alpine。",
+"inside the app": "应用内部",
+"ip link": "ip link",
+"ipconfig /all": "ipconfig /all",
+"iperf3 server :5201": "iperf3 server :5201",
+"mDNS, SSDP and TCP checks of the phone's local /24 or smaller. Devices that stay quiet may not be found.": "对手机本地/24或更小范围的mDNS、SSDP和TCP检查。可能无法找到保持静默的设备。",
+"ntfy server": "ntfy 服务器",
+"ntfy token (optional)": "ntfy 令牌（可选）",
+"ntfy topic": "ntfy 主题",
+"off": "已关闭",
+"rule matches a visitor’s address, they are blocked. Deny always wins, so the order of the rules doesn’t matter.": "规则与访客的地址匹配，则该访客会被阻止。拒绝始终优先，因此规则的顺序并不重要。",
+"rules for a part (dashboard or web sites), only addresses matching one of them get in. With no Allow rules, everyone who isn’t denied gets in.": "针对某个部分（控制台或网站）的规则，只有与其中一个匹配的地址才能进入。如果没有“允许”规则，则所有未被拒绝的人都可以进入。",
+"rules guard the sites and domains Caddy serves (port 8080).": "规则保护Caddy所服务的网站和域名（端口8080）。",
+"rules guard this page (port 8800).": "规则保护此页面（端口 8800）。",
+"ssh-keygen -t ed25519": "ssh-keygen -t ed25519",
+"tabs and allow": "标签页并允许",
+"to this phone, or use a Cloudflare Tunnel under Domains instead.": "到此手机，或在“域名”下改用 Cloudflare Tunnel。",
+"{\"id\": \"…\"}": "{\"id\": \"…\"}",
+"{\"mac\": \"…\"}": "{\"mac\": \"…\"}",
+"↑ ↓ to navigate · Enter to open · Esc to close": "↑ ↓ 导航 · Enter 打开 · Esc 关闭"
+};
+
+// Full-page Simplified Chinese layer for strings that are still literals in the dashboard.
+// Exact matches cover static HTML and dynamically rendered labels; rules cover values.
+Object.assign(FULL_ZH, {"running": "运行中", "starting": "启动中", "stopping": "停止中", "stopped": "已停止", "installing": "安装中", "downloading": "下载中", "uploading": "上传中", "updating": "更新中", "checking": "检查中", "queued": "排队中", "building": "构建中", "sending": "发送中", "waiting": "等待中", "approved": "已批准", "confirm": "待确认", "done": "完成", "error": "错误", "failed": "失败", "backoff": "退避中", "unsupported": "不支持", "on": "已开启", "off": "已关闭", "running · 1 restart": "运行中 · 重启 1 次"});
+Object.assign(FULL_ZH, {"Back": "上一步", "Done": "完成", "Next": "下一步", "Close": "关闭", "Step": "步骤"});
+Object.assign(FULL_ZH, {"low": "低", "medium": "中", "high": "高", "check failed": "检查失败", "timeout": "超时", "unreachable": "无法访问", "redirect": "重定向", "refused": "拒绝"});
+const ZH_RULES = [
+  [/^Port (\d+) stays closed until a login is set\. Create the admin username and password here and Homedroid will open (.+) on your network automatically\.$/, (m,p,n) => `在设置登录前，端口 ${p} 保持关闭。在此创建管理员用户名和密码，Homedroid 会自动在你的网络中开放 ${n}。`],
+  [/^Port (\d+) stays closed until you set up the admin login in Homedroid\.$/, (m,p) => `在 Homedroid 中设置管理员登录前，端口 ${p} 保持关闭。`],
+  [/^Couldn't check for updates: (.+)$/, (m,e) => `无法检查更新：${e}`],
+  [/^Step (\d+) of (\d+)$/, (m,a,b) => `第 ${a} 步，共 ${b} 步`],
+  [/^Step (\d+): (.+)$/, (m,a,b) => `第 ${a} 步：${b}`],
+  [/^Turn (on|off)$/, (m,s) => s === 'on' ? '开启' : '关闭'],
+  [/^Port (\d+)$/, (m,p) => `端口 ${p}`],
+  [/^(.+) · (\d+) restarts?$/, (m,s,n) => `${FULL_ZH[s] || s} · 重启 ${n} 次`],
+  [/^Typical use: memory (.+), CPU (.+)$/, (m,r,c) => `典型占用：内存 ${r}，CPU ${c}`],
+  [/^(.+) on$/, (m,n) => `${n} 已开启`],
+];
+function zhText(value) {
+  const key = value.trim();
+  if (!key) return value;
+  let out = FULL_ZH[key];
+  if (out === undefined) {
+    for (const [re, fn] of ZH_RULES) {
+      const m = key.match(re);
+      if (m) { out = fn(...m); break; }
+    }
+  }
+  if (out === undefined || out === key) return value;
+  return value.replace(key, () => out);
+}
+const ZH_SKIP = 'script,style,code,pre,textarea,[data-no-i18n],.mono,#log';
+let zhBusy = false;
+function zhLocale() { return typeof moduleConnectionLocale === 'function' ? moduleConnectionLocale() : 'en'; }
+function zhApply(root = document.body) {
+  if (zhLocale() !== 'zh-CN' || zhBusy || !root) return;
+  zhBusy = true;
+  try {
+    if (root.nodeType === 1) {
+      for (const el of [root, ...root.querySelectorAll('[placeholder],[aria-label],[title],[alt]')]) {
+        for (const attr of ['placeholder', 'aria-label', 'title', 'alt']) {
+          const old = el.getAttribute?.(attr);
+          if (!old) continue;
+          const next = zhText(old);
+          if (next !== old) el.setAttribute(attr, next);
+        }
+      }
+    }
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const parent = node.parentElement;
+        if (!parent || parent.closest(ZH_SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) node.nodeValue = zhText(node.nodeValue);
+  } finally { zhBusy = false; }
+}
+function zhStart() {
+  if (typeof document === 'undefined' || typeof MutationObserver === 'undefined' || zhLocale() !== 'zh-CN') return;
+  if (!document.body) return;
+  document.documentElement.lang = 'zh-CN';
+  zhApply();
+  new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'childList') for (const node of record.addedNodes) {
+        if (node.nodeType === 1) zhApply(node);
+        else if (node.parentElement) zhApply(node.parentElement);
+      }
+      else if (record.type === 'characterData' && record.target.parentElement) zhApply(record.target.parentElement);
+      else if (record.type === 'attributes') zhApply(record.target);
+    }
+  }).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title', 'alt']});
+}
+zhStart();
 
 api('status', {local: true}).then(showApp).catch(showLogin);
 </script>

@@ -1,0 +1,277 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>如何通过 MCP 将 Claude、Cursor 或 VS Code 连接到 Homedroid | Homedroid</title>
+
+<meta name="description" content="通过 MCP 将 Claude、Cursor 或 VS Code 连接到 Homedroid。复制端点和令牌，测试只读工具，并选择助手是否可以更改。">
+
+<link rel="canonical" href="https://homedroid.seltiv.com/zh-cn/guides/mcp/">
+
+<meta name="theme-color" content="#0a100f">
+
+<meta property="og:type" content="website">
+
+<meta property="og:site_name" content="Homedroid">
+
+<meta property="og:title" content="如何通过 MCP 将 Claude、Cursor 或 VS Code 连接到 Homedroid | Homedroid">
+
+<meta property="og:description" content="通过 MCP 将 Claude、Cursor 或 VS Code 连接到 Homedroid。复制端点和令牌，测试只读工具，并选择助手是否可以更改。">
+
+<meta property="og:url" content="https://homedroid.seltiv.com/zh-cn/guides/mcp/">
+
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta property="og:image:width" content="1280">
+
+<meta property="og:image:height" content="640">
+
+<meta property="og:image:alt" content="Homedroid 1.0.0：一台运行家用服务器和 Web 控制台的旧安卓手机">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="如何通过 MCP 将 Claude、Cursor 或 VS Code 连接到 Homedroid | Homedroid">
+
+<meta name="twitter:description" content="通过 MCP 将 Claude、Cursor 或 VS Code 连接到 Homedroid。复制端点和令牌，测试只读工具，并选择助手是否可以更改。">
+
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta name="twitter:image:alt" content="Homedroid 手机应用和 Web 控制台">
+
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+
+
+
+<link rel="stylesheet" href="/styles.css">
+
+<script src="/main.js" defer>
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to connect Claude, Cursor or VS Code to Homedroid with MCP",
+  "description": "Connect Claude, Cursor or VS Code to your Android home server through Homedroid’s MCP page. Assistants can read status and logs with a separate token; you decide whether to let them restart services or redeploy apps.",
+  "url": "https://homedroid.seltiv.com/guides/mcp/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/mcp/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Enable MCP",
+      "text": "Open MCP in the dashboard and turn on MCP server. It starts off. Leave Allow changes off for an initial read-only connection.",
+      "url": "https://homedroid.seltiv.com/guides/mcp/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Copy the endpoint and token",
+      "text": "Choose the address the assistant can reach. Copy the MCP token; it is separate from the dashboard password. The local endpoint is http://<phone-ip>:8800/mcp.",
+      "url": "https://homedroid.seltiv.com/guides/mcp/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Choose your client instructions",
+      "text": "Select Claude Code, Claude Desktop, Cursor or VS Code on the MCP page. Reveal the token to fill it into the displayed snippet, then copy the command or configuration to the client as directed.",
+      "url": "https://homedroid.seltiv.com/guides/mcp/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Test a read-only request",
+      "text": "Connect the client and ask which services are running. Check the tool list and audit entries in MCP to see what it called.",
+      "url": "https://homedroid.seltiv.com/guides/mcp/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Allow changes only when needed",
+      "text": "Turn on Allow changes if the external assistant should restart services, redeploy or wake computers. The dashboard’s own agent asks for approval before changes even when this option is on.",
+      "url": "https://homedroid.seltiv.com/guides/mcp/#step-5"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/mcp/#video",
+  "name": "Let Claude, Cursor or VS Code manage the server",
+  "description": "Turn on the MCP server, copy the connection settings, and decide which tools assistants may use.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-mcp.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-mcp.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/guides/mcp/#video"
+}
+</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/mcp/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/guides/mcp/">
+</head>
+
+<body>
+
+<a class="skip" href="#main">跳转到文章内容</a>
+
+<header class="header">
+
+<div class="nav wrap">
+
+<a class="brand" href="/zh-cn/" aria-label="Homedroid 主页">
+
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+
+<nav aria-label="主导航">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="/zh-cn/#features">特点</a>
+
+<a href="/zh-cn/#tour">界面导览</a>
+
+<a href="/zh-cn/desktop/">桌面</a>
+
+<a href="/zh-cn/faq/">常见问题FAQ</a>
+
+<details class="nav-language">
+<summary aria-label="语言：简体中文">简体中文</summary>
+<div class="nav-language-options">
+<a href="/guides/mcp/" lang="en">English</a>
+<a href="/zh-cn/guides/mcp/" lang="zh-CN" aria-current="page">简体中文</a>
+</div>
+</details>
+
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="在 GitHub 上给 Homedroid 加星"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"/></svg><span class="star-label">加星</span><span class="star-count" data-stars hidden></span></a>
+
+<a class="nav-download" href="/zh-cn/#download">获取 APK <span aria-hidden="true">↗</span>
+
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<article class="wrap article guide-article">
+
+<nav class="breadcrumb" aria-label="面包 屑"><a href="/zh-cn/">Homedroid</a><span>/</span><a href="/zh-cn/guides/">导向</a><span>/</span>让 Claude、Cursor 或 VS Code 管理服务器</nav>
+
+<span class="eyebrow">视频指南 / 控制台</span>
+
+<h1>如何使用MCP将Claude、Cursor或VS Code连接到Homedroid</h1>
+
+<p class="lead">通过Homedroid的MCP页面，将Claude、Cursor或VS Code连接到您的Android家庭服务器。助手可以使用单独的令牌读取状态和日志；您可以决定是否允许他们重启服务或重新部署应用。</p>
+
+<figure class="guide-video" id="video">
+
+<video controls playsinline preload="none" poster="/media/guide-mcp.webp" width="1280" height="800" aria-label="让 Claude、Cursor 或 VS Code 管理服务器">
+
+<source src="/media/guide-mcp.webm" type="video/webm">
+
+<p><a href="/media/guide-mcp.webm">下载设置视频</a>，或按照以下书面步骤操作。</p>
+
+</video>
+
+<figcaption>仪表板设置 · 静音屏幕录制 · 演示数据。以下步骤说明了具体操作。</figcaption>
+
+</figure>
+
+<h2>开始之前</h2>
+
+<ul><li>正在运行的Homedroid服务器和一个可以访问其仪表板地址的MCP客户端。</li><li>如需在离家时访问，请使用私有 Tailscale 连接或合适的 HTTPS 隧道。MCP 已内置；只需连接外部助手，无需下载模型。</li></ul>
+
+<h2>如何使用MCP将Claude、Cursor或VS Code连接到Homedroid：分步指南</h2>
+
+<ol class="guide-steps">
+
+<li id="step-1"><h3>启用 MCP</h3><p>在控制台打开 MCP 并开启 MCP 服务器。它默认关闭。初次只读连接请保持“允许更改”关闭。</p></li>
+
+<li id="step-2"><h3>复制端点和令牌</h3><p>选择助手可以访问的地址。复制 MCP 令牌；它不同于控制台密码。本地端点是 http://&lt;phone-ip&gt;:8800/mcp。</p></li>
+
+<li id="step-3"><h3>选择您的客户须知</h3><p>在 MCP 页面选择 Claude Code、Claude Desktop、Cursor 或 VS Code。显示令牌以填入所示片段，然后按提示将命令或配置复制到客户端。</p></li>
+
+<li id="step-4"><h3>测试只读请求</h3><p>连接客户端并询问正在运行哪些服务。检查 MCP 中的工具列表和审计条目，看看它调用了什么。</p></li>
+
+<li id="step-5"><h3>仅在需要时允许更改</h3><p>如果外部助手需要重启服务、重新部署或唤醒电脑，请开启“允许更改”。即使开启此选项，控制台自带的助手在更改前仍会请求批准。</p></li>
+
+</ol>
+
+<h2>须知事项和故障排除</h2>
+
+<ul><li>较早的文字指南把该控件称为“允许写入”，并将 MCP 放在“设置”中。当前控制台有独立的 MCP 页面，控件名为“允许更改”。</li><li>“重新生成…”会替换令牌并断开使用旧令牌的客户端。之后请更新它们的配置。</li><li>Homedroid 不会单独发布 MCP 的内存或 CPU 估算值。仪表板代理使用的可选本地模型有其自身的 AI 内存成本。</li></ul>
+
+<p><a href="https://github.com/sudiptacmd/homedroid/blob/main/docs/guides/mcp.md">阅读 GitHub 上的文字指南</a> 了解更多。</p>
+
+<aside class="article-cta"><h2>相关指南</h2><ul><li><a href="/zh-cn/guides/ai/">在手机上运行本地 AI 模型</a></li>
+
+<li><a href="/zh-cn/guides/remote-access/">随时随地访问服务器</a></li>
+
+<li><a href="/zh-cn/guides/deploy/">从 GitHub 部署网站或应用</a></li></ul><a href="/zh-cn/guides/">  视频指南  </a></aside>
+
+</article>
+
+</main>
+
+<footer class="wrap">
+
+<div class="footer-top">
+
+<a class="brand" href="/zh-cn/">
+
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+
+<p>建造者： <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>适用于仍有工作要完成的手机。</p>
+
+</div>
+
+<nav aria-label="页脚">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="https://github.com/sudiptacmd/homedroid">GitHub 源码</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">更新说明</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0 许可证</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">第三方致谢</a>
+
+<a href="/zh-cn/dock/">扩展坞模式</a>
+
+<a href="/zh-cn/mail/">邮件服务器</a>
+
+<a href="/zh-cn/macropads/">宏按键</a>
+
+<a href="/zh-cn/compare/">手机与树莓派对比</a>
+
+<a href="/llms.txt">llms.txt</a>
+
+</nav>
+
+<p class="fine">上次更新时间 <time datetime="2026-12-07">12月7日</time> · 1.0.0 · 手机截图来自模拟器；控制台截图使用演示数据。</p>
+
+</footer>
+
+</body>
+
+</html>
+

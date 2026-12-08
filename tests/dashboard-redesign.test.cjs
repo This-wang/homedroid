@@ -552,3 +552,21 @@ test('pending loginSetup shows Set up login, hides Open on both LAN and loopback
   assert.equal(refreshed, 3);
   assert.equal(toasts[3].bad, true);
 });
+
+test('full Chinese catalogue covers every module card and setup guide', () => {
+  const apps = JSON.parse(fs.readFileSync('app/src/main/assets/apps.json', 'utf8'));
+  const start = script.indexOf('const localizedModules = {');
+  const end = script.indexOf('const APP_LOGIN_COPY = {');
+  assert.ok(start > 0 && end > start);
+  const ctx = vm.createContext({});
+  vm.runInContext(script.slice(start, end) + '\nthis.m = localizedModules;', ctx);
+  for (const app of apps) {
+    if (app.id === 'mosquitto') continue; // its card copy lives in moduleConnectionCopy
+    assert.ok(ctx.m[app.id]?.['zh-CN']?.description, `${app.id} has no zh-CN card`);
+  }
+  assert.match(script, /const FULL_ZH = \{/);
+  assert.match(script, /const GUIDES_ZH = \{/);
+  for (const id of ['tunnel', 'tailscale', 'adguard', 'vaultwarden']) assert.match(script, new RegExp(`\\b${id}: \\{title:`), id);
+  assert.match(script, /function guideFor\(id\)/);
+  assert.match(script, /moduleConnectionLocale\(\) === 'zh-CN'/);
+});

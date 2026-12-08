@@ -138,7 +138,7 @@ When changing `apps.json`, `media-stack.sh`, or module endpoints:
    relevant catalog tests. Bundle its dashboard logo under `app/src/main/assets/module-icons/<id>.png`
    (and list it in `MODULE_LOGOS` in `dashboard.html`, `THIRD_PARTY.md`, and `app/src/main/assets/module-icons/LICENSES.txt`).
    Update the README service and resource tables and describe first-run setup, media paths and
-   access requirements. Keep the English and PT-BR homepage copy in sync and follow `docs/i18n.md`
+   access requirements. Keep the English, PT-BR and zh-CN site copy in sync and follow `docs/i18n.md`
    for any Android or dashboard strings.
 3. **Exercise the shipped install path.** Use `tools/setup-dev.sh --emulator` if needed, then
    `source tools/dev.sh && ./gradlew assembleDebug`. Install the debug APK on a test emulator,

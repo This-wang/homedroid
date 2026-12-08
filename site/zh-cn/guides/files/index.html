@@ -1,0 +1,283 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>如何将旧的安卓手机用作NAS | Homedroid</title>
+
+<meta name="description" content="使用 Homedroid 把旧安卓手机用作 NAS。浏览和上传文件，连接 USB 或 SD 存储，并设置 SFTP。包含视频和文字步骤。">
+
+<link rel="canonical" href="https://homedroid.seltiv.com/zh-cn/guides/files/">
+
+<meta name="theme-color" content="#0a100f">
+
+<meta property="og:type" content="website">
+
+<meta property="og:site_name" content="Homedroid">
+
+<meta property="og:title" content="如何将旧的安卓手机用作NAS | Homedroid">
+
+<meta property="og:description" content="使用 Homedroid 把旧安卓手机用作 NAS。浏览和上传文件，连接 USB 或 SD 存储，并设置 SFTP。包含视频和文字步骤。">
+
+<meta property="og:url" content="https://homedroid.seltiv.com/zh-cn/guides/files/">
+
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta property="og:image:width" content="1280">
+
+<meta property="og:image:height" content="640">
+
+<meta property="og:image:alt" content="Homedroid 1.0.0：一台运行家用服务器和 Web 控制台的旧安卓手机">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="如何将旧的安卓手机用作NAS | Homedroid">
+
+<meta name="twitter:description" content="使用 Homedroid 把旧安卓手机用作 NAS。浏览和上传文件，连接 USB 或 SD 存储，并设置 SFTP。包含视频和文字步骤。">
+
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+
+<meta name="twitter:image:alt" content="Homedroid 手机应用和 Web 控制台">
+
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+
+
+
+<link rel="stylesheet" href="/styles.css">
+
+<script src="/main.js" defer>
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use an old Android phone as a NAS",
+  "description": "Use an old Android phone as a NAS with Homedroid’s file browser and SFTP. Upload folders from your browser, preview media and reach supported USB drives or microSD cards through the phone.",
+  "url": "https://homedroid.seltiv.com/guides/files/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/files/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Choose a location",
+      "text": "Open Files and select the storage location from Location. The page shows free space and the files in the current folder.",
+      "url": "https://homedroid.seltiv.com/guides/files/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Upload files or a folder",
+      "text": "Select Upload or Upload folder, or drop files onto the list. Use New folder to make a destination before uploading.",
+      "url": "https://homedroid.seltiv.com/guides/files/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Preview or download",
+      "text": "Open a supported image, PDF or media file to preview it. Use Download to save a file; a folder downloads as a ZIP. Share that downloaded copy with the intended recipient.",
+      "url": "https://homedroid.seltiv.com/guides/files/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Set up SFTP",
+      "text": "Enable SSH in Modules. Open Terminal & SSH, paste your public key under Add a public key and select Add key. Keep the private key on your computer.",
+      "url": "https://homedroid.seltiv.com/guides/files/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Connect from your computer",
+      "text": "Use sftp -P 8022 <phone-ip>, or the SSH port shown if you changed it. Accessible external volumes appear under /storage/<volume-id>. Use an SFTP client such as WinSCP or Cyberduck to browse them.",
+      "url": "https://homedroid.seltiv.com/guides/files/#step-5"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/files/#video",
+  "name": "Use the phone as a NAS",
+  "description": "Browse, upload, download and share files in the browser, and reach them over SFTP.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-files.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-files.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/guides/files/#video"
+}
+</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/files/">
+<link rel="alternate" hreflang="zh-CN" href="https://homedroid.seltiv.com/zh-cn/guides/files/">
+</head>
+
+<body>
+
+<a class="skip" href="#main">跳转到文章内容</a>
+
+<header class="header">
+
+<div class="nav wrap">
+
+<a class="brand" href="/zh-cn/" aria-label="Homedroid 主页">
+
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+
+<nav aria-label="主导航">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="/zh-cn/#features">特点</a>
+
+<a href="/zh-cn/#tour">界面导览</a>
+
+<a href="/zh-cn/desktop/">桌面</a>
+
+<a href="/zh-cn/faq/">常见问题FAQ</a>
+
+<details class="nav-language">
+<summary aria-label="语言：简体中文">简体中文</summary>
+<div class="nav-language-options">
+<a href="/guides/files/" lang="en">English</a>
+<a href="/zh-cn/guides/files/" lang="zh-CN" aria-current="page">简体中文</a>
+</div>
+</details>
+
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="在 GitHub 上给 Homedroid 加星"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"/></svg><span class="star-label">加星</span><span class="star-count" data-stars hidden></span></a>
+
+<a class="nav-download" href="/zh-cn/#download">获取 APK <span aria-hidden="true">↗</span>
+
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<article class="wrap article guide-article">
+
+<nav class="breadcrumb" aria-label="面包 屑"><a href="/zh-cn/">Homedroid</a><span>/</span><a href="/zh-cn/guides/">导向</a><span>/</span>把手机当作 NAS</nav>
+
+<span class="eyebrow">视频指南 / 控制台</span>
+
+<h1>如何将旧的安卓手机用作 NAS</h1>
+
+<p class="lead">使用 Homedroid 的文件浏览器和 SFTP 把旧安卓手机当作 NAS。从浏览器上传文件夹、预览媒体，并通过手机访问支持的 USB 驱动器或 microSD 卡。</p>
+
+<figure class="guide-video" id="video">
+
+<video controls playsinline preload="none" poster="/media/guide-files.webp" width="1280" height="800" aria-label="把手机当作 NAS">
+
+<source src="/media/guide-files.webm" type="video/webm">
+
+<p><a href="/media/guide-files.webm">下载设置视频</a>，或按照以下书面步骤操作。</p>
+
+</video>
+
+<figcaption>仪表板设置 · 静音屏幕录制 · 演示数据。以下步骤说明了具体操作。</figcaption>
+
+</figure>
+
+<h2>开始之前</h2>
+
+<ul><li>正在运行的Homedroid服务器和仪表板登录。</li><li>对于 USB 或 SD 存储，需要将受支持的驱动器连接到手机，并允许 Homedroid 访问存储。对于 SFTP，需要您计算机的 SSH 公钥。</li></ul>
+
+<h2>如何将旧的安卓手机用作NAS：分步指南</h2>
+
+<ol class="guide-steps">
+
+<li id="step-1"><h3>选择一个位置</h3><p>打开“文件”，在“位置”中选择存储位置。页面会显示可用空间和当前文件夹中的文件。</p></li>
+
+<li id="step-2"><h3>上传文件或文件夹</h3><p>选择“上传”或“上传文件夹”，或将文件拖到列表上。上传前可用“新建文件夹”创建目标位置。</p></li>
+
+<li id="step-3"><h3>预览或下载</h3><p>打开支持的图片、PDF 或媒体文件进行预览。使用“下载”保存文件；文件夹会以 ZIP 下载。将下载的副本分享给目标接收者。</p></li>
+
+<li id="step-4"><h3>设置 SFTP</h3><p>在“模块”中启用 SSH。打开“终端与 SSH”，在“添加公钥”下粘贴公钥并选择“添加密钥”。私钥保留在你的电脑上。</p></li>
+
+<li id="step-5"><h3>从您的电脑连接</h3><p>使用 sftp -P 8022 &lt;phone-ip&gt;，或使用更改后的 SSH 端口。可访问的外部卷显示在 /storage/&lt;volume-id&gt; 下。可使用 WinSCP 或 Cyberduck 等 SFTP 客户端浏览。</p></li>
+
+</ol>
+
+<h2>典型内存与 CPU</h2>
+
+<p>这些是 Homedroid 根据模块资源数据显示的估算值。内存是进程常驻内存；CPU 描述繁忙时的占用。实际占用取决于手机和工作负载。</p>
+
+<div class="table-scroll"><table class="needs"><caption>典型运行资源，不是下载或磁盘大小</caption><thead><tr><th scope="col">模块</th><th scope="col">内存</th><th scope="col">CPU</th><th scope="col">影响因素</th></tr></thead><tbody><tr><th scope="row">SSH / SFTP</th><td>约 10 MB</td><td><span class="cpu low">低</span></td><td>通过 SFTP 复制文件时，请再稍等片刻。</td></tr></tbody></table></div>
+
+<h2>须知事项和故障排除</h2>
+
+<ul><li>这里提供浏览器和 SFTP 访问；不要假设手机会公布 Windows SMB 共享或匿名公开文件链接。</li><li>FAT32 的每个文件大小上限为 4 GB。在 Android 11 及更高版本上，“所有文件访问”权限允许 Homedroid 文件夹可见；在 Android 10 上，卸载应用时，应用拥有的外部文件夹会被删除。</li><li>如果某个卷不存在，请检查 Android 是否能看到该卷，以及 Homedroid 是否有访问权限。请保留无法替换的文件的另一份副本。</li></ul>
+
+<p><a href="https://github.com/sudiptacmd/homedroid/blob/main/README.md#usb-drives-and-sd-cards-as-a-nas">阅读 GitHub 上的文字指南</a> 了解更多。</p>
+
+<aside class="article-cta"><h2>相关指南</h2><ul><li><a href="/zh-cn/guides/apps/">安装应用程序并选择其数据的存储位置</a></li>
+
+<li><a href="/zh-cn/guides/alpine-packages/">使用 APK 安装其他 Linux 软件</a></li>
+
+<li><a href="/zh-cn/guides/remote-access/">随时随地访问服务器</a></li></ul><a href="/zh-cn/guides/">  视频指南  </a></aside>
+
+</article>
+
+</main>
+
+<footer class="wrap">
+
+<div class="footer-top">
+
+<a class="brand" href="/zh-cn/">
+
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+
+<p>建造者： <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>适用于仍有工作要完成的手机。</p>
+
+</div>
+
+<nav aria-label="页脚">
+
+<a href="/zh-cn/guides/">导向</a>
+
+<a href="https://github.com/sudiptacmd/homedroid">GitHub 源码</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0">更新说明</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0 许可证</a>
+
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">第三方致谢</a>
+
+<a href="/zh-cn/dock/">扩展坞模式</a>
+
+<a href="/zh-cn/mail/">邮件服务器</a>
+
+<a href="/zh-cn/macropads/">宏按键</a>
+
+<a href="/zh-cn/compare/">手机与树莓派对比</a>
+
+<a href="/llms.txt">llms.txt</a>
+
+</nav>
+
+<p class="fine">上次更新时间 <time datetime="2026-12-07">12月7日</time> · 1.0.0 · 手机截图来自模拟器；控制台截图使用演示数据。</p>
+
+</footer>
+
+</body>
+
+</html>
+
